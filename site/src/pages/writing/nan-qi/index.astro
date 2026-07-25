@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../components/BaseLayout.astro';
+import NanQiArticle from '../../../components/NanQiArticle.astro';
+import { NAN_QI_META } from '../../../content/nanQi.mjs';
+import nanQiCss from '../../../styles/nanQi.css?inline';
+import nanQiModesCss from '../../../styles/nanQiModes.css?inline';
+---
+
+<BaseLayout
+  title={`${NAN_QI_META.title} - ${NAN_QI_META.author}`}
+  description={NAN_QI_META.description}
+  inlineStyles={[
+    {
+      id: 'nan-qi',
+      css: `${nanQiCss}\n${nanQiModesCss}`,
+    },
+  ]}
+>
+  <NanQiArticle />
+</BaseLayout>

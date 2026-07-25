@@ -1,0 +1,123 @@
+@media (max-width: 720px) {
+  body:has(.nan-qi) .nav-inner {
+    width: min(1120px, calc(100% - 20px));
+    gap: 10px;
+  }
+
+  body:has(.nan-qi) .language-switcher {
+    flex-shrink: 0;
+  }
+
+  body:has(.nan-qi)
+    .language-switcher > span {
+    white-space: nowrap;
+  }
+
+  body:has(.nan-qi)
+    .language-switcher select {
+    max-width: 8.5rem;
+  }
+
+  .nan-qi__hero {
+    min-height: 680px;
+  }
+
+  .nan-qi__hero-copy {
+    width: min(100% - 40px, 1120px);
+    padding: 116px 0 146px;
+  }
+
+  .nan-qi__title {
+    font-size: clamp(4.2rem, 24vw, 6.2rem);
+    letter-spacing: 0.1em;
+  }
+
+  .nan-qi__hero-line {
+    margin-top: 56px;
+    font-size: 1.08rem;
+  }
+
+  .nan-qi__poem-inner,
+  .nan-qi__interpretation-inner,
+  .nan-qi__copyright-inner {
+    width: min(100% - 40px, 1040px);
+  }
+
+  .nan-qi__poem-inner {
+    width: min(100% - 40px, 620px);
+    padding: 120px 0 132px;
+  }
+
+  .nan-qi__interpretation {
+    padding: 88px 0 96px;
+  }
+
+  .nan-qi__interpretation-header {
+    grid-template-columns: 1fr;
+  }
+
+  .nan-qi__interpretation-grid {
+    margin-top: 58px;
+  }
+
+  .nan-qi__reading-note {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 38px 0;
+  }
+
+  .nan-qi__closing {
+    min-height: 460px;
+    padding: 88px 20px;
+  }
+
+  .nan-qi__copyright {
+    padding: 76px 0 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nan-qi__ice {
+    animation: none;
+  }
+
+  .nan-qi__hero::before,
+  .nan-qi__hero::after {
+    animation: none;
+  }
+}
+
+@media print {
+  .nan-qi {
+    color: #111;
+    background: #fff;
+  }
+
+  .nan-qi__ice {
+    display: none;
+  }
+
+  .nan-qi__hero,
+  .nan-qi__poem-section,
+  .nan-qi__interpretation,
+  .nan-qi__closing,
+  .nan-qi__copyright {
+    color: #111;
+    background: #fff;
+  }
+
+  .nan-qi__hero {
+    min-height: auto;
+  }
+
+  .nan-qi__hero-copy {
+    padding: 72px 0;
+    text-shadow: none;
+  }
+
+  .nan-qi__kicker,
+  .nan-qi__date,
+  .nan-qi__hero-line {
+    color: #111;
+  }
+}

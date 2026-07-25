@@ -1,0 +1,118 @@
+---
+import {
+  NAN_QI_COPYRIGHT,
+  NAN_QI_INTERPRETATION,
+  NAN_QI_META,
+  NAN_QI_STANZAS,
+} from '../content/nanQi.mjs';
+---
+
+<article class="nan-qi" lang="zh-Hans">
+  <header class="nan-qi__hero">
+    <div
+      class="nan-qi__ice"
+      data-ice
+      aria-hidden="true"
+    ></div>
+    <div class="nan-qi__hero-copy">
+      <p class="nan-qi__kicker">
+        {NAN_QI_META.author} · 原创诗作
+      </p>
+      <h1 class="nan-qi__title">
+        {NAN_QI_META.title}
+      </h1>
+      <p class="nan-qi__date">
+        {NAN_QI_META.createdAtDisplay}
+      </p>
+      <p class="nan-qi__hero-line">
+        不知道多少度，才能使水温暖。
+      </p>
+    </div>
+  </header>
+
+  <section
+    class="nan-qi__poem-section"
+    aria-labelledby="nan-qi-poem-heading"
+  >
+    <div class="nan-qi__poem-inner">
+      <h2
+        id="nan-qi-poem-heading"
+        class="nan-qi__section-label"
+      >
+        原诗
+      </h2>
+      <div class="nan-qi__poem">
+        {
+          NAN_QI_STANZAS.map((stanza) => (
+            <div class="nan-qi__stanza">
+              {stanza.map((line) => <p>{line}</p>)}
+            </div>
+          ))
+        }
+      </div>
+      <p class="nan-qi__signature">
+        {NAN_QI_META.author} · {
+          NAN_QI_META.createdAtDisplay
+        }
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="nan-qi__interpretation"
+    aria-labelledby="nan-qi-interpretation-heading"
+  >
+    <div class="nan-qi__interpretation-inner">
+      <div class="nan-qi__interpretation-header">
+        <h2 id="nan-qi-interpretation-heading">
+          作品解读
+        </h2>
+        <p>{NAN_QI_INTERPRETATION.lead}</p>
+      </div>
+      <div class="nan-qi__interpretation-grid">
+        {
+          NAN_QI_INTERPRETATION.sections.map(
+            (section) => (
+              <section class="nan-qi__reading-note">
+                <p class="nan-qi__note-index">
+                  {section.index} · {section.eyebrow}
+                </p>
+                <h3>{section.title}</h3>
+                <p>{section.body}</p>
+              </section>
+            )
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="nan-qi__closing"
+    aria-label="作品解读结语"
+  >
+    <blockquote class="nan-qi__closing-copy">
+      {NAN_QI_INTERPRETATION.closing}
+    </blockquote>
+  </section>
+
+  <section
+    class="nan-qi__copyright"
+    aria-labelledby="nan-qi-copyright-heading"
+  >
+    <div class="nan-qi__copyright-inner">
+      <h2 id="nan-qi-copyright-heading">
+        版权声明
+      </h2>
+      <p>{NAN_QI_COPYRIGHT.notice}</p>
+      <p>{NAN_QI_COPYRIGHT.terms}</p>
+      <p>
+        授权联系：<a
+          href={`mailto:${NAN_QI_COPYRIGHT.email}`}
+        >
+          {NAN_QI_COPYRIGHT.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</article>
