@@ -202,7 +202,7 @@ test(
 
 for (const locale of locales) {
   test(
-    `${locale} 外壳保留雪满楼中文原文`,
+    `${locale} 外壳保留雪满楼中文原文和本地化系列链接`,
     async ({ page }) => {
       await page.goto(`/${locale}${articlePath}`);
 
@@ -218,6 +218,25 @@ for (const locale of locales) {
           name: '作品解读',
         })
       ).toBeVisible();
+      const seriesNav = page.locator(
+        '.poem-series-nav'
+      );
+      await expect(
+        seriesNav.getByRole('link', {
+          name: '返回《枫花雪月》',
+        })
+      ).toHaveAttribute(
+        'href',
+        `/${locale}/writing/feng-hua-xue-yue/`
+      );
+      await expect(
+        seriesNav.getByRole('link', {
+          name: '下一篇 · 难弃',
+        })
+      ).toHaveAttribute(
+        'href',
+        `/${locale}/writing/nan-qi/`
+      );
     }
   );
 }
@@ -265,17 +284,25 @@ test(
 
     for (const entry of entries) {
       await page.goto(entry.pagePath);
-      const card = page
-        .locator('.article-card')
-        .filter({ hasText: '雪满楼' });
+      const teaser = page.locator(
+        '.poetry-collection-teaser'
+      );
 
-      await expect(card).toBeVisible();
-      await expect(card).toContainText(
-        '一场从天地辽阔，回到一人思念的雪。'
+      await expect(teaser).toBeVisible();
+      await expect(teaser).toContainText(
+        '卷首代表作'
       );
       await expect(
-        card.getByRole('link')
+        teaser.getByRole('link', {
+          name: '卷首代表作 雪满楼',
+          exact: true,
+        })
       ).toHaveAttribute('href', entry.articleHref);
+      await expect(
+        page
+          .locator('.article-card')
+          .filter({ hasText: '雪满楼' })
+      ).toHaveCount(0);
     }
   }
 );

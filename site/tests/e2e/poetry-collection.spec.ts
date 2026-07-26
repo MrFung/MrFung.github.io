@@ -1,4 +1,8 @@
-import { expect, test } from '@playwright/test';
+import {
+  expect,
+  test,
+  type Page,
+} from '@playwright/test';
 
 const collectionPath = '/writing/feng-hua-xue-yue/';
 const locales = [
@@ -15,8 +19,169 @@ const locales = [
   'ru',
   'ar',
 ];
+const teaserWorks = [
+  {
+    name: '卷首代表作 雪满楼',
+    path: '/writing/snow-full-tower/',
+  },
+  {
+    name: '难弃',
+    path: '/writing/nan-qi/',
+  },
+  {
+    name: '秋',
+    path: '/writing/autumn/',
+  },
+];
 
 test.use({ javaScriptEnabled: false });
+
+async function expectPoetryCollectionTeaser(
+  page: Page,
+  localePrefix = ''
+) {
+  const teaser = page.locator(
+    '.poetry-collection-teaser'
+  );
+
+  await expect(teaser).toBeVisible();
+  await expect(teaser).toHaveAttribute(
+    'lang',
+    'zh-Hans'
+  );
+  await expect(teaser).toHaveAttribute('dir', 'ltr');
+  await expect(teaser).toContainText(
+    '郭清枫 · 原创诗集'
+  );
+  await expect(teaser).toContainText('枫花雪月');
+  await expect(teaser).toContainText(
+    '诗在岁月中生长，逐篇发布'
+  );
+  await expect(teaser).toContainText('卷首代表作');
+  await expect(
+    teaser.getByRole('link', {
+      name: '进入诗集',
+    })
+  ).toHaveAttribute(
+    'href',
+    `${localePrefix}${collectionPath}`
+  );
+
+  for (const work of teaserWorks) {
+    await expect(
+      teaser.getByRole('link', {
+        name: work.name,
+        exact: true,
+      })
+    ).toHaveAttribute(
+      'href',
+      `${localePrefix}${work.path}`
+    );
+  }
+
+  await expect(
+    page
+      .locator('.article-card')
+      .filter({ hasText: /雪满楼|难弃|秋/ })
+  ).toHaveCount(0);
+}
+
+test(
+  '首页和文章目录展示统一诗集入口',
+  async ({ page }) => {
+    const entries = [
+      {
+        pagePath: '/',
+        articleTitles: [
+          '怪兽小太阳驿站设计',
+          '自我介绍：把工程、AICoding 和耐力运动放在一起',
+        ],
+      },
+      {
+        pagePath: '/writing/',
+        articleTitles: [
+          'Kotlin Multiplatform 三端高频数据 Core：iOS、Android 与 HarmonyOS 的性能实测与工程选型',
+          '怪兽小太阳驿站设计',
+          '自我介绍：把工程、AICoding 和耐力运动放在一起',
+        ],
+      },
+    ];
+
+    for (const entry of entries) {
+      await page.goto(entry.pagePath);
+      await expectPoetryCollectionTeaser(page);
+
+      await expect(
+        page.locator('.article-card h2, .article-card h3')
+      ).toHaveText(entry.articleTitles);
+    }
+  }
+);
+
+for (const locale of locales) {
+  test(
+    `${locale} 首页和文章目录使用本地化诗集入口`,
+    async ({ page }) => {
+      const localePrefix = `/${locale}`;
+
+      for (const pagePath of ['/', '/writing/']) {
+        await page.goto(`${localePrefix}${pagePath}`);
+        await expectPoetryCollectionTeaser(
+          page,
+          localePrefix
+        );
+      }
+    }
+  );
+}
+
+test(
+  '诗集专题入口在移动端、键盘和暗色模式可用',
+  async ({ page }) => {
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+    await page.emulateMedia({
+      colorScheme: 'dark',
+    });
+    await page.goto('/ar/');
+
+    const teaser = page.locator(
+      '.poetry-collection-teaser'
+    );
+    const teaserBounds = await teaser.boundingBox();
+    const teaserColors = await teaser.evaluate(
+      (element) => {
+        const style = getComputedStyle(element);
+        return {
+          backgroundImage: style.backgroundImage,
+          color: style.color,
+        };
+      }
+    );
+
+    expect(teaserBounds).not.toBeNull();
+    expect(teaserBounds!.x).toBeGreaterThanOrEqual(-1);
+    expect(
+      teaserBounds!.x + teaserBounds!.width
+    ).toBeLessThanOrEqual(391);
+    expect(teaserColors.backgroundImage).not.toBe(
+      'none'
+    );
+    expect(teaserColors.color).not.toBe('');
+
+    const featured = teaser.getByRole('link', {
+      name: '卷首代表作 雪满楼',
+    });
+    await featured.focus();
+    await expect(featured).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(
+      '/ar/writing/snow-full-tower/'
+    );
+  }
+);
 
 test(
   '枫花雪月突出雪满楼并列出已发布作品',
