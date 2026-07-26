@@ -171,9 +171,45 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .autumn-poem__geese-group,
-  .autumn-poem__leaf {
+  .autumn-poem__geese-group {
     animation: none;
+    opacity: 0.42;
+  }
+
+  .autumn-poem__geese-group--one {
+    right: 8%;
+    left: auto;
+  }
+
+  .autumn-poem__geese-group--two {
+    right: auto;
+    left: 8%;
+    opacity: 0.3;
+  }
+
+  .autumn-poem__leaf:nth-child(n) {
+    animation: none;
+    opacity: 0;
+  }
+
+  .autumn-poem__leaf.autumn-poem__leaf--2 {
+    top: 18%;
+    opacity: 0.3;
+  }
+
+  .autumn-poem__leaf.autumn-poem__leaf--5 {
+    top: 52%;
+    opacity: 0.24;
+  }
+
+  .autumn-poem__leaf.autumn-poem__leaf--7 {
+    top: 68%;
+    opacity: 0.28;
+  }
+
+  .autumn-poem__leaf.autumn-poem__leaf--9 {
+    top: 26%;
+    opacity: 0.22;
   }
 }
 
@@ -189,10 +225,7 @@
   }
 
   .autumn-poem__back {
-    position: static;
-    display: inline-block;
-    margin: 24px 0;
-    color: #111;
+    display: none;
   }
 
   .autumn-poem__hero,

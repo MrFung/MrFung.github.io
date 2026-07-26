@@ -83,6 +83,23 @@
 }
 
 @media print {
+  .mf-static-page:has(
+      > :is(
+          .autumn-poem,
+          .nan-qi,
+          .snow-full-tower
+        )
+    )
+    > .site-nav,
+  :is(
+      .autumn-poem,
+      .nan-qi,
+      .snow-full-tower
+    )
+    ~ .site-footer {
+    display: none;
+  }
+
   .poem-ai-reading,
   .poem-series-nav {
     color: #111;
@@ -101,10 +118,6 @@
   }
 
   .poem-series-nav {
-    padding: 36px 0;
-  }
-
-  .poem-series-nav a {
-    color: #111;
+    display: none;
   }
 }

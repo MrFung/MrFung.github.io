@@ -282,7 +282,7 @@ test(
 );
 
 test(
-  '秋的雁阵和落叶支持减少动态效果',
+  '秋的雁阵和落叶在减少动态效果时静止且可见',
   async ({ page }) => {
     await page.emulateMedia({
       reducedMotion: 'reduce',
@@ -295,14 +295,100 @@ test(
     await expect(
       page.locator('[data-autumn-leaves]')
     ).toHaveAttribute('aria-hidden', 'true');
+    const reducedDecorations = await page
+      .locator('.autumn-poem__hero')
+      .evaluate((hero) => {
+        const heroBox = hero.getBoundingClientRect();
+        const readState = (selector: string) =>
+          [...hero.querySelectorAll(selector)].map(
+            (element) => {
+              const box =
+                element.getBoundingClientRect();
+              const style = getComputedStyle(element);
+
+              return {
+                animationName: style.animationName,
+                opacity: Number.parseFloat(style.opacity),
+                isVisibleInHero:
+                  style.display !== 'none' &&
+                  box.width > 0 &&
+                  box.height > 0 &&
+                  box.top >= heroBox.top &&
+                  box.bottom <= heroBox.bottom,
+              };
+            }
+          );
+
+        return {
+          geese: readState(
+            '.autumn-poem__geese-group'
+          ),
+          leaves: readState('.autumn-poem__leaf'),
+        };
+      });
+
+    expect(
+      reducedDecorations.geese.every(
+        ({ animationName, opacity, isVisibleInHero }) =>
+          animationName === 'none' &&
+          opacity > 0.15 &&
+          isVisibleInHero
+      )
+    ).toBe(true);
+    expect(
+      reducedDecorations.leaves.every(
+        ({ animationName }) => animationName === 'none'
+      )
+    ).toBe(true);
+    expect(
+      reducedDecorations.leaves.filter(
+        ({ opacity, isVisibleInHero }) =>
+          opacity > 0 && isVisibleInHero
+      ).length
+    ).toBeGreaterThanOrEqual(3);
+  }
+);
+
+test(
+  '秋的打印样式隐藏导航与装饰并保留正文日期和版权',
+  async ({ page }) => {
+    await page.emulateMedia({
+      media: 'print',
+      reducedMotion: 'reduce',
+    });
+    await page.goto(articlePath);
+
+    await expect(page.locator('.site-nav')).toBeHidden();
+    await expect(page.locator('.site-footer')).toBeHidden();
     await expect(
-      page
-        .locator('.autumn-poem__geese-group')
-        .first()
-    ).toHaveCSS('animation-name', 'none');
+      page.locator('.autumn-poem__back')
+    ).toBeHidden();
     await expect(
-      page.locator('.autumn-poem__leaf').first()
-    ).toHaveCSS('animation-name', 'none');
+      page.locator('.poem-series-nav')
+    ).toBeHidden();
+    await expect(
+      page.locator('[data-autumn-geese]')
+    ).toBeHidden();
+    await expect(
+      page.locator('[data-autumn-leaves]')
+    ).toBeHidden();
+    await expect(
+      page.getByText(
+        '乙未年十一月初七（2015 年 12 月 17 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.locator('.autumn-poem__poem')
+    ).toBeVisible();
+    await expect(
+      page.locator('.autumn-poem__interpretation')
+    ).toBeVisible();
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).toBeVisible();
+    await expect(
+      page.locator('.autumn-poem__copyright')
+    ).toBeVisible();
   }
 );
 
