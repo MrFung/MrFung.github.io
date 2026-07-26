@@ -35,6 +35,18 @@ function xmlBlockContaining(
   return blocks.find((block) => block.includes(marker));
 }
 
+function xmlMetadataBeforeFirst(
+  xml: string,
+  entryTagName: string
+) {
+  const firstEntryIndex = xml.indexOf(
+    `<${entryTagName}>`
+  );
+
+  expect(firstEntryIndex).toBeGreaterThanOrEqual(0);
+  return xml.slice(0, firstEntryIndex);
+}
+
 test.use({ javaScriptEnabled: false });
 
 test(
@@ -403,14 +415,22 @@ test(
       '/zh-Hans/writing/nan-qi/',
       '/zh-Hans/writing/snow-full-tower/',
     ];
+    const rssMetadata = xmlMetadataBeforeFirst(
+      rss,
+      'item'
+    );
+    const atomMetadata = xmlMetadataBeforeFirst(
+      atom,
+      'entry'
+    );
 
-    expect(rss).toContain(
+    expect(rssMetadata).toContain(
       `<lastBuildDate>${rssDate}</lastBuildDate>`
     );
-    expect(rss).toContain(
+    expect(rssMetadata).toContain(
       `<pubDate>${rssDate}</pubDate>`
     );
-    expect(atom).toContain(
+    expect(atomMetadata).toContain(
       `<updated>${atomDate}</updated>`
     );
 
