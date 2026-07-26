@@ -100,6 +100,32 @@ test(
 );
 
 test(
+  '秋的 AI 解读按顺序完整展示情绪轨迹',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const aiReading = page.locator(
+      '.poem-ai-reading'
+    );
+    const trajectories = aiReading.locator(
+      '.poem-ai-reading__trajectory'
+    );
+
+    await expect(trajectories).toHaveCount(1);
+    await expect(trajectories).toHaveText(
+      '风起 → 行走 → 落叶碎 → 停步 → 回首 → 日暮 → 归途'
+    );
+    expect(
+      await trajectories.evaluateAll((elements) =>
+        elements.every((element) =>
+          Boolean(element.textContent?.trim())
+        )
+      )
+    ).toBe(true);
+  }
+);
+
+test(
   '秋的 hero 只展示约定的署名、标题和双日期',
   async ({ page }) => {
     await page.goto(articlePath);

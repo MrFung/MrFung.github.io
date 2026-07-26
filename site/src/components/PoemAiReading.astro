@@ -46,7 +46,7 @@ const title = Array.isArray(reading)
                   )
                   : (
                     <p class="poem-ai-reading__trajectory">
-                      {block.text}
+                      {block.text ?? block.steps?.join(' → ')}
                     </p>
                   )
         ))
