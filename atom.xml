@@ -3,12 +3,36 @@
   <title>MrFung</title>
   <link href="https://www.mrfung.cn/atom.xml" rel="self"/>
   <link href="https://www.mrfung.cn/"/>
-  <updated>2026-07-25T00:00:00+08:00</updated>
+  <updated>2026-07-26T00:00:00+08:00</updated>
   <id>https://www.mrfung.cn/</id>
   <author>
     <name>MrFung</name>
     <email>MrFung1231@icloud.com</email>
   </author>
+  <entry>
+    <title>秋</title>
+    <link href="https://www.mrfung.cn/zh-Hans/writing/autumn/"/>
+    <id>https://www.mrfung.cn/zh-Hans/writing/autumn/</id>
+    <updated>2026-07-26T00:00:00+08:00</updated>
+    <author>
+      <name>郭清枫</name>
+      <email>MrFung1231@icloud.com</email>
+    </author>
+    <rights>© 郭清枫。保留所有权利。未经授权不得转载或使用。</rights>
+    <summary>从风起、回首到日暮归途，写下追不上时光以后仍重新迈步。</summary>
+  </entry>
+  <entry>
+    <title>枫花雪月｜郭清枫原创诗集</title>
+    <link href="https://www.mrfung.cn/zh-Hans/writing/feng-hua-xue-yue/"/>
+    <id>https://www.mrfung.cn/zh-Hans/writing/feng-hua-xue-yue/</id>
+    <updated>2026-07-26T00:00:00+08:00</updated>
+    <author>
+      <name>郭清枫</name>
+      <email>MrFung1231@icloud.com</email>
+    </author>
+    <rights>© 郭清枫。保留所有权利。未经授权不得转载或使用。</rights>
+    <summary>以枫、花、雪、月为意象，收录《雪满楼》《难弃》《秋》等原创诗作。</summary>
+  </entry>
   <entry>
     <title>难弃</title>
     <link href="https://www.mrfung.cn/zh-Hans/writing/nan-qi/"/>
