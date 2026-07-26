@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../components/BaseLayout.astro';
+import PoetryCollectionArticle from '../../../components/PoetryCollectionArticle.astro';
+import { POETRY_COLLECTION_META } from '../../../content/poetryCollection.mjs';
+import poetryCollectionCss from '../../../styles/poetryCollection.css?inline';
+import poetryCollectionModesCss from '../../../styles/poetryCollectionModes.css?inline';
+---
+
+<BaseLayout
+  title={`${POETRY_COLLECTION_META.title} - ${POETRY_COLLECTION_META.author}`}
+  description={POETRY_COLLECTION_META.summary}
+  inlineStyles={[
+    {
+      id: 'poetry-collection',
+      css: `${poetryCollectionCss}\n${poetryCollectionModesCss}`,
+    },
+  ]}
+>
+  <PoetryCollectionArticle />
+</BaseLayout>

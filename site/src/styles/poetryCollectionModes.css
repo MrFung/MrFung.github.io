@@ -1,0 +1,251 @@
+@media (max-width: 720px) {
+  .poetry-collection__hero {
+    min-height: min(650px, calc(100svh - 58px));
+    padding: 4.5rem 1.25rem;
+  }
+
+  .poetry-collection__four-scenes {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .poetry-collection__four-scenes span {
+    font-size: clamp(6rem, 31vw, 9rem);
+    writing-mode: initial;
+  }
+
+  .poetry-collection__hero h1 {
+    font-size: clamp(3.65rem, 18vw, 5rem);
+  }
+
+  .poetry-collection__tagline {
+    letter-spacing: 0.1em;
+  }
+
+  .poetry-collection__hero-featured {
+    margin-top: 2.5rem;
+  }
+
+  .poetry-collection__preface {
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    padding: 4.5rem 1.25rem;
+  }
+
+  .poetry-collection__section-mark {
+    font-size: 2.4rem;
+  }
+
+  .poetry-collection__featured-section {
+    padding: 5rem 1.25rem 4rem;
+  }
+
+  .poetry-collection__featured-section
+    > .poetry-collection__section-mark {
+    left: 1.25rem;
+    top: 1.5rem;
+  }
+
+  .poetry-collection__featured {
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  .poetry-collection__featured::before {
+    opacity: 0.5;
+    width: 48%;
+  }
+
+  .poetry-collection__dates div {
+    gap: 0.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  .poetry-collection__read-mark {
+    bottom: 1.75rem;
+    left: 1.5rem;
+    right: auto;
+  }
+
+  .poetry-collection__works {
+    padding: 4.5rem 1.25rem;
+  }
+
+  .poetry-collection__works-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .poetry-collection__works-heading
+    .poetry-collection__section-mark {
+    order: initial;
+  }
+
+  .poetry-collection__work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poetry-collection__work {
+    min-height: 28rem;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  .poetry-collection__ongoing {
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    padding: 4.5rem 1.25rem;
+  }
+
+  .poetry-collection__ongoing > p {
+    font-size: 2.5rem;
+  }
+
+  .poetry-collection__copyright {
+    padding: 4rem 1.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .poetry-collection {
+    --collection-ink: #e3ebeb;
+    --collection-muted: #bcc8c9;
+    --collection-paper: #172428;
+    --collection-line: rgba(226, 235, 235, 0.18);
+    --collection-maple: #e1a096;
+    --collection-maple-soft: #c98579;
+    --collection-snow: #43585b;
+    --collection-cyan: #a9c9cb;
+    --collection-moon: #223237;
+    background: var(--collection-paper);
+    color: var(--collection-ink);
+  }
+
+  .poetry-collection__hero {
+    background:
+      radial-gradient(
+        circle at 78% 20%,
+        rgba(239, 232, 216, 0.36) 0 8%,
+        transparent 28%
+      ),
+      linear-gradient(
+        128deg,
+        #71362f,
+        #4f4442 33%,
+        #35494d 65%,
+        #253b40
+      );
+  }
+
+  .poetry-collection__hero-action {
+    background: rgba(16, 28, 32, 0.94);
+  }
+
+  .poetry-collection__featured-section {
+    background: linear-gradient(
+      135deg,
+      #273a3f,
+      #1d2d31
+    );
+  }
+
+  .poetry-collection__featured {
+    background: linear-gradient(
+      115deg,
+      rgba(42, 59, 64, 0.98),
+      rgba(52, 74, 79, 0.82)
+    );
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  }
+
+  .poetry-collection__work--water {
+    background: linear-gradient(
+      155deg,
+      #30464b,
+      #223438
+    );
+  }
+
+  .poetry-collection__work--autumn {
+    background: linear-gradient(
+      155deg,
+      #4e4038,
+      #322d2c
+    );
+  }
+
+  .poetry-collection__copyright {
+    background: #101b1e;
+  }
+}
+
+@media print {
+  .mf-static-page:has(> .poetry-collection)
+    > .site-nav,
+  .poetry-collection ~ .site-footer {
+    display: none;
+  }
+
+  .poetry-collection {
+    --collection-ink: #111;
+    --collection-muted: #333;
+    --collection-line: #aaa;
+    background: #fff;
+    color: #111;
+    overflow: visible;
+  }
+
+  .poetry-collection__hero {
+    background: #fff;
+    min-height: 0;
+    padding: 2rem 0;
+  }
+
+  .poetry-collection__hero::after,
+  .poetry-collection__four-scenes,
+  .poetry-collection__hero-action,
+  .poetry-collection__read-mark,
+  .poetry-collection__section-mark,
+  .poetry-collection__featured::before {
+    display: none;
+  }
+
+  .poetry-collection__hero h1 {
+    font-size: 3rem;
+  }
+
+  .poetry-collection__preface,
+  .poetry-collection__works,
+  .poetry-collection__ongoing,
+  .poetry-collection__copyright {
+    background: #fff;
+    color: #111;
+    display: block;
+    max-width: none;
+    padding: 2rem 0;
+  }
+
+  .poetry-collection__featured-section {
+    background: #fff;
+    padding: 2rem 0;
+  }
+
+  .poetry-collection__featured,
+  .poetry-collection__work {
+    background: #fff;
+    break-inside: avoid;
+    box-shadow: none;
+    color: #111;
+    min-height: 0;
+    padding: 1.5rem;
+  }
+
+  .poetry-collection__work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .poetry-collection__copyright h2,
+  .poetry-collection__copyright a {
+    color: #111;
+  }
+}

@@ -1,0 +1,184 @@
+---
+import {
+  POETRY_COLLECTION_ENTRIES,
+  POETRY_COLLECTION_META,
+} from '../content/poetryCollection.mjs';
+import { POETRY_COPYRIGHT } from '../content/poetryShared.mjs';
+
+const { hrefFor = (path) => path } = Astro.props;
+const featured = POETRY_COLLECTION_ENTRIES.find(
+  (entry) => entry.featured
+);
+const otherWorks = POETRY_COLLECTION_ENTRIES.filter(
+  (entry) => !entry.featured
+);
+const preface =
+  '以枫、花、雪、月为意象，收录写于不同年月的诗。每一首保留自己的景象与情绪，也共同组成一条可以回望的创作路径。这部诗集仍在生长，旧稿与新作将陆续整理发布。';
+---
+
+<article
+  class="poetry-collection"
+  dir="ltr"
+  lang="zh-Hans"
+>
+  <header class="poetry-collection__hero">
+    <div
+      aria-hidden="true"
+      class="poetry-collection__four-scenes"
+    >
+      <span>枫</span>
+      <span>花</span>
+      <span>雪</span>
+      <span>月</span>
+    </div>
+    <div class="poetry-collection__hero-copy">
+      <p class="poetry-collection__eyebrow">
+        {POETRY_COLLECTION_META.author} · 原创诗集
+      </p>
+      <h1>{POETRY_COLLECTION_META.title}</h1>
+      <p class="poetry-collection__tagline">
+        诗在岁月中生长，逐篇发布
+      </p>
+      <p class="poetry-collection__hero-featured">
+        卷首代表作 · {featured.meta.title}
+      </p>
+      <a
+        class="poetry-collection__hero-action"
+        href={hrefFor(featured.meta.path)}
+      >
+        开始阅读
+      </a>
+    </div>
+  </header>
+
+  <section
+    class="poetry-collection__preface"
+    aria-labelledby="poetry-collection-preface-heading"
+  >
+    <p class="poetry-collection__section-mark">
+      序
+    </p>
+    <div>
+      <h2 id="poetry-collection-preface-heading">
+        诗集短序
+      </h2>
+      <p>{preface}</p>
+    </div>
+  </section>
+
+  <section
+    class="poetry-collection__featured-section"
+    aria-labelledby="poetry-collection-featured-heading"
+  >
+    <p class="poetry-collection__section-mark">
+      雪
+    </p>
+    <a
+      class="poetry-collection__featured"
+      data-featured-poem
+      href={hrefFor(featured.meta.path)}
+    >
+      <span class="poetry-collection__role">
+        {featured.role}
+      </span>
+      <h2 id="poetry-collection-featured-heading">
+        {featured.meta.title}
+      </h2>
+      <p class="poetry-collection__featured-summary">
+        天地辽阔，仍不及一缕思念。
+      </p>
+      <dl class="poetry-collection__dates">
+        <div>
+          <dt>创作于</dt>
+          <dd>{featured.meta.dates.created.display}</dd>
+        </div>
+        <div>
+          <dt>发布于</dt>
+          <dd>{featured.meta.dates.published.display}</dd>
+        </div>
+      </dl>
+      <span
+        aria-hidden="true"
+        class="poetry-collection__read-mark"
+      >
+        入卷阅读 →
+      </span>
+    </a>
+  </section>
+
+  <section
+    class="poetry-collection__works"
+    aria-labelledby="poetry-collection-works-heading"
+  >
+    <div class="poetry-collection__works-heading">
+      <p class="poetry-collection__section-mark">
+        花 · 月
+      </p>
+      <h2 id="poetry-collection-works-heading">
+        其他已发布作品
+      </h2>
+    </div>
+    <div class="poetry-collection__work-grid">
+      {
+        otherWorks.map((entry) => (
+          <a
+            class={`poetry-collection__work poetry-collection__work--${entry.tone}`}
+            href={hrefFor(entry.meta.path)}
+          >
+            <span class="poetry-collection__role">
+              {entry.role}
+            </span>
+            <h3>{entry.meta.title}</h3>
+            <p>{entry.meta.summary}</p>
+            <dl class="poetry-collection__dates">
+              <div>
+                <dt>创作于</dt>
+                <dd>{entry.meta.dates.created.display}</dd>
+              </div>
+              <div>
+                <dt>发布于</dt>
+                <dd>{entry.meta.dates.published.display}</dd>
+              </div>
+            </dl>
+            <span
+              aria-hidden="true"
+              class="poetry-collection__read-mark"
+            >
+              阅读作品 →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="poetry-collection__ongoing">
+    <p aria-hidden="true">枫花雪月</p>
+    <div>
+      <h2>这部诗集仍在生长</h2>
+      <p>新作与旧稿会逐步整理发布。</p>
+    </div>
+  </section>
+
+  <section
+    class="poetry-collection__copyright"
+    aria-labelledby="poetry-collection-copyright-heading"
+  >
+    <p class="poetry-collection__signature">
+      {POETRY_COLLECTION_META.author} · 《{
+        POETRY_COLLECTION_META.title
+      }》
+    </p>
+    <h2 id="poetry-collection-copyright-heading">
+      版权声明
+    </h2>
+    <p>{POETRY_COPYRIGHT.notice}</p>
+    <p>{POETRY_COPYRIGHT.terms}</p>
+    <p>
+      授权联系：
+      <a href={`mailto:${POETRY_COPYRIGHT.email}`}>
+        {POETRY_COPYRIGHT.email}
+      </a>
+    </p>
+  </section>
+</article>
