@@ -15,8 +15,10 @@
 - 《怪兽小太阳驿站设计》是确定设计的持续展示页，不保留方案比选、选定过程等过程性文案
 - 最终设计文章完整展示 A-01 至 A-13 正式图册与 13 张最终效果图，后续修订沿用现有页面地址
 - KMP 三端性能技术白皮书以中文原文发布，公开真机数据、工程边界和选型结论
-- 原创诗作《雪满楼》以中文原文发布，包含中性作品解读、原创矢量雪景、减少动态效果兼容和郭清枫完整版权声明
-- 原创诗作《难弃》采用“寒水成冰”视觉方案，以中文原文发布，包含完整创作日期、中性作品解读、减少动态效果兼容和郭清枫完整版权声明
+- 《枫花雪月》作为郭清枫原创诗集的统一入口，以《雪满楼》为卷首代表作，并收录《难弃》和《秋》
+- 《雪满楼》《难弃》《秋》均以中文原文发布，依次展示作品解读和明确标注“由 OpenAI Codex 基于作品文本生成”的 AI 解读
+- 三篇诗作分别展示创作时间与发布日期，并同时标明农历干支日期和公历日期
+- 《雪满楼》采用原创矢量雪景，《难弃》采用“寒水成冰”视觉，《秋》采用含大雁、落叶动画的“晚秋归途”视觉，均兼容减少动态效果
 - 原创作品未经郭清枫事先书面授权不得转载、复制、改编、商业使用或用于人工智能模型训练、语料库和数据集
 - 技术文章的图表使用原生 HTML/CSS 与内联数据，不依赖第三方图表库或 CDN
 - 设计文章按 640 / 1200 / 1800 像素生成响应式 WebP；首屏仅立即加载总览图，其余图片按滚动位置延迟加载，点击可查看大图
@@ -26,8 +28,14 @@
 
 - `site/`：Astro 源码项目
 - `site/src/pages/`：页面源码
-- `site/src/content/snowFullTower.mjs`：锁定《雪满楼》原诗、作品解读和版权信息
-- `site/src/content/nanQi.mjs`：锁定《难弃》原诗、完整日期、作品解读和版权信息
+- `site/src/content/poetryCollection.mjs`：锁定《枫花雪月》元数据和《雪满楼》《难弃》《秋》的诗集编排
+- `site/src/content/autumn.mjs`、`site/src/content/snowFullTower.mjs`、`site/src/content/nanQi.mjs`：锁定三篇诗作的原诗、双日期、作品解读和 AI 解读
+- `site/src/content/poetryShared.mjs`：集中维护 AI 标识和郭清枫完整版权信息
+- `site/src/components/PoetryCollectionArticle.astro`、`site/src/components/AutumnArticle.astro`：渲染诗集入口和《秋》的沉浸式作品页
+- `site/src/components/PoemDateMeta.astro`、`site/src/components/PoemAiReading.astro`、`site/src/components/PoemSeriesNav.astro`：渲染双日期、AI 解读和诗集导航
+- `site/src/components/PoetryCollectionTeaser.astro`：渲染首页与文章目录共用的诗集专题入口
+- `site/src/pages/writing/feng-hua-xue-yue/index.astro`、`site/src/pages/writing/autumn/index.astro`：无前缀兼容入口
+- `site/src/pages/[locale]/[...path].astro`：生成诗集与诗作的 12 种语言页面地址
 - `site/public/`：构建时复制到发布目录的静态资源
 - `site/public/assets/img/monster-sun-station-design/`：怪兽小太阳驿站设计文章图纸与现场图片
 - `site/scripts/buildMonsterSunAssets.mjs`：从最终设计总包生成网站响应式图片资源

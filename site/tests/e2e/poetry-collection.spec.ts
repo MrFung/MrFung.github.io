@@ -522,3 +522,32 @@ test(
     await expect(collectionStyles()).toHaveCount(1);
   }
 );
+
+test(
+  'sitemap 完整收录枫花雪月与秋的十二种语言地址且没有重复',
+  async ({ page }) => {
+    const sitemap = await (
+      await page.request.get('/sitemap.txt')
+    ).text();
+    const sitemapLines = sitemap.trim().split('\n');
+
+    expect(new Set(sitemapLines).size).toBe(
+      sitemapLines.length
+    );
+
+    for (const routePath of [
+      '/writing/feng-hua-xue-yue/',
+      '/writing/autumn/',
+    ]) {
+      const expectedUrls = locales.map(
+        (locale) =>
+          `https://www.mrfung.cn/${locale}${routePath}`
+      );
+      const publishedUrls = sitemapLines.filter((url) =>
+        url.endsWith(routePath)
+      );
+
+      expect(publishedUrls).toEqual(expectedUrls);
+    }
+  }
+);

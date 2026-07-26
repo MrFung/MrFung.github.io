@@ -18,6 +18,23 @@ const locales = [
   'ar',
 ];
 
+function xmlBlockContaining(
+  xml: string,
+  tagName: string,
+  marker: string
+) {
+  const blocks = [
+    ...xml.matchAll(
+      new RegExp(
+        `<${tagName}>[\\s\\S]*?</${tagName}>`,
+        'g'
+      )
+    ),
+  ].map(([block]) => block);
+
+  return blocks.find((block) => block.includes(marker));
+}
+
 test.use({ javaScriptEnabled: false });
 
 test(
@@ -362,5 +379,112 @@ test(
 
     await page.goto('/de/writing/autumn/');
     await expect(articleStyles()).toHaveCount(1);
+  }
+);
+
+test(
+  '订阅源按发布日期收录秋与枫花雪月并保留既有诗作日期',
+  async ({ page }) => {
+    const rss = await (
+      await page.request.get('/rss.xml')
+    ).text();
+    const atom = await (
+      await page.request.get('/atom.xml')
+    ).text();
+    const rssDate =
+      'Sun, 26 Jul 2026 00:00:00 +0800';
+    const atomDate = '2026-07-26T00:00:00+08:00';
+    const newPaths = [
+      '/zh-Hans/writing/autumn/',
+      '/zh-Hans/writing/feng-hua-xue-yue/',
+    ];
+    const publicationOrder = [
+      ...newPaths,
+      '/zh-Hans/writing/nan-qi/',
+      '/zh-Hans/writing/snow-full-tower/',
+    ];
+
+    expect(rss).toContain(
+      `<lastBuildDate>${rssDate}</lastBuildDate>`
+    );
+    expect(rss).toContain(
+      `<pubDate>${rssDate}</pubDate>`
+    );
+    expect(atom).toContain(
+      `<updated>${atomDate}</updated>`
+    );
+
+    for (const path of newPaths) {
+      const canonicalUrl = `https://www.mrfung.cn${path}`;
+      const rssItem = xmlBlockContaining(
+        rss,
+        'item',
+        `<link>${canonicalUrl}</link>`
+      );
+      const atomEntry = xmlBlockContaining(
+        atom,
+        'entry',
+        `<link href="${canonicalUrl}"/>`
+      );
+
+      expect(rssItem).toBeDefined();
+      expect(rssItem).toContain(
+        '<author>MrFung1231@icloud.com (郭清枫)</author>'
+      );
+      expect(rssItem).toContain(
+        `<pubDate>${rssDate}</pubDate>`
+      );
+      expect(rssItem).toContain(
+        '© 郭清枫。保留所有权利。未经授权不得转载或使用。'
+      );
+
+      expect(atomEntry).toBeDefined();
+      expect(atomEntry).toContain(
+        '<name>郭清枫</name>'
+      );
+      expect(atomEntry).toContain(
+        `<updated>${atomDate}</updated>`
+      );
+      expect(atomEntry).toContain(
+        '<rights>© 郭清枫。保留所有权利。未经授权不得转载或使用。</rights>'
+      );
+    }
+
+    for (const feed of [rss, atom]) {
+      const positions = publicationOrder.map((path) =>
+        feed.indexOf(path)
+      );
+
+      expect(positions.every((index) => index >= 0)).toBe(
+        true
+      );
+      expect(positions).toEqual(
+        [...positions].sort((left, right) => left - right)
+      );
+    }
+
+    for (const path of [
+      '/zh-Hans/writing/nan-qi/',
+      '/zh-Hans/writing/snow-full-tower/',
+    ]) {
+      const canonicalUrl = `https://www.mrfung.cn${path}`;
+      const rssItem = xmlBlockContaining(
+        rss,
+        'item',
+        `<link>${canonicalUrl}</link>`
+      );
+      const atomEntry = xmlBlockContaining(
+        atom,
+        'entry',
+        `<link href="${canonicalUrl}"/>`
+      );
+
+      expect(rssItem).toContain(
+        '<pubDate>Sat, 25 Jul 2026 00:00:00 +0800</pubDate>'
+      );
+      expect(atomEntry).toContain(
+        '<updated>2026-07-25T00:00:00+08:00</updated>'
+      );
+    }
   }
 );
