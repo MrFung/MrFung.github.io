@@ -66,7 +66,7 @@ test(
     ).toBeVisible();
     await expect(
       page.getByText('依据原始 DOC 创建时间推定')
-    ).toBeVisible();
+    ).toHaveCount(0);
     await expect(
       page.locator('.nan-qi__interpretation')
     ).not.toContainText(forbiddenInterpretationCopy);

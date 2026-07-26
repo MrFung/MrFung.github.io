@@ -3,13 +3,11 @@ export const NAN_QI_META = Object.freeze({
   author: '郭清枫',
   createdAt: '2013-12-13',
   createdAtDisplay: '二〇一三年十二月十三日',
-  dateBasis: '依据原始 DOC 创建时间推定',
   publishedAt: '2026-07-25',
   dates: Object.freeze({
     created: Object.freeze({
       iso: '2013-12-13',
       display: '癸巳年十一月十一（2013 年 12 月 13 日）',
-      basis: '依据原始 DOC 创建时间推定',
     }),
     published: Object.freeze({
       iso: '2026-07-25',

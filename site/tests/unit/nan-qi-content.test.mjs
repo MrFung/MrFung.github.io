@@ -54,16 +54,12 @@ test('锁定难弃题名、完整日期和原诗', () => {
     NAN_QI_META.createdAtDisplay,
     '二〇一三年十二月十三日'
   );
-  assert.equal(
-    NAN_QI_META.dateBasis,
-    '依据原始 DOC 创建时间推定'
-  );
+  assert.equal('dateBasis' in NAN_QI_META, false);
   assert.equal(NAN_QI_META.path, '/writing/nan-qi/');
   assert.deepEqual(NAN_QI_META.dates, {
     created: {
       iso: '2013-12-13',
       display: '癸巳年十一月十一（2013 年 12 月 13 日）',
-      basis: '依据原始 DOC 创建时间推定',
     },
     published: {
       iso: '2026-07-25',
