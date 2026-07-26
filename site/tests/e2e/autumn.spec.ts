@@ -100,6 +100,30 @@ test(
 );
 
 test(
+  '秋的 hero 只展示约定的署名、标题和双日期',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const heroCopy = page.locator(
+      '.autumn-poem__hero-copy'
+    );
+    await expect(heroCopy).not.toContainText(
+      '在雁声与日暮之间，重新踏上归途。'
+    );
+    await expect(heroCopy).toHaveText(
+      [
+        '郭清枫 · 原创诗作',
+        '秋',
+        '创作于：',
+        '乙未年十一月初七（2015 年 12 月 17 日）',
+        '发布于：',
+        '丙午年六月十三（2026 年 7 月 26 日）',
+      ].join('')
+    );
+  }
+);
+
+test(
   '秋按原诗、作品解读、AI 解读、系列导航和版权排列',
   async ({ page }) => {
     await page.goto(articlePath);
