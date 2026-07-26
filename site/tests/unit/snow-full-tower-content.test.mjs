@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
   SNOW_FULL_TOWER_COPYRIGHT,
+  SNOW_FULL_TOWER_AI_READING,
   SNOW_FULL_TOWER_INTERPRETATION,
   SNOW_FULL_TOWER_META,
   SNOW_FULL_TOWER_STANZAS,
@@ -49,7 +50,24 @@ test('锁定雪满楼原诗、署名和日期', () => {
     SNOW_FULL_TOWER_META.path,
     '/writing/snow-full-tower/'
   );
+  assert.deepEqual(SNOW_FULL_TOWER_META.dates, {
+    created: {
+      iso: '2016-12-07',
+      display: '丙申年十一月初九（2016 年 12 月 7 日）',
+    },
+    published: {
+      iso: '2026-07-25',
+      display: '丙午年六月十二（2026 年 7 月 25 日）',
+    },
+  });
   assert.deepEqual(SNOW_FULL_TOWER_STANZAS, expectedStanzas);
+});
+
+test('AI 解读锁定已确认的完整转变判断', () => {
+  assert.match(
+    JSON.stringify(SNOW_FULL_TOWER_AI_READING),
+    /这种完整的转变，也是我认为它在这些诗里完成度最高的原因/
+  );
 });
 
 test('作品解读保持中性语气', () => {

@@ -4,6 +4,7 @@ import test from 'node:test';
 
 import {
   NAN_QI_COPYRIGHT,
+  NAN_QI_AI_READING,
   NAN_QI_INTERPRETATION,
   NAN_QI_META,
   NAN_QI_STANZAS,
@@ -58,10 +59,28 @@ test('锁定难弃题名、完整日期和原诗', () => {
     '依据原始 DOC 创建时间推定'
   );
   assert.equal(NAN_QI_META.path, '/writing/nan-qi/');
+  assert.deepEqual(NAN_QI_META.dates, {
+    created: {
+      iso: '2013-12-13',
+      display: '癸巳年十一月十一（2013 年 12 月 13 日）',
+      basis: '依据原始 DOC 创建时间推定',
+    },
+    published: {
+      iso: '2026-07-25',
+      display: '丙午年六月十二（2026 年 7 月 25 日）',
+    },
+  });
   assert.deepEqual(
     NAN_QI_STANZAS.flat(),
     expectedLines
   );
+});
+
+test('AI 解读锁定难弃题名说明', () => {
+  const copy = JSON.stringify(NAN_QI_AI_READING);
+
+  assert.match(copy, /题目叫《难弃》，因为全诗不断在写“想要放下却无法放下”/);
+  assert.doesNotMatch(copy, /题目叫《几十载人生》/);
 });
 
 test('作品解读保持中性且结构完整', () => {
