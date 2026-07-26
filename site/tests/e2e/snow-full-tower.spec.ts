@@ -140,6 +140,46 @@ test(
 );
 
 test(
+  '雪满楼打印时隐藏导航与装饰并保留日期正文双解读和版权',
+  async ({ page }) => {
+    await page.emulateMedia({
+      media: 'print',
+    });
+    await page.goto(articlePath);
+
+    await expect(page.locator('.site-nav')).toBeHidden();
+    await expect(page.locator('.site-footer')).toBeHidden();
+    await expect(
+      page.locator('.poem-series-nav')
+    ).toBeHidden();
+    await expect(
+      page.locator('[data-snow-landscape]')
+    ).toBeHidden();
+    await expect(
+      page.locator('.snow-full-tower__flake').first()
+    ).toBeHidden();
+    await expect(
+      page.locator('.poem-date-meta > div')
+    ).toHaveCount(2);
+    await expect(
+      page.locator('.poem-date-meta')
+    ).toBeVisible();
+    await expect(
+      page.locator('.snow-full-tower__poem')
+    ).toBeVisible();
+    await expect(
+      page.locator('.snow-full-tower__interpretation')
+    ).toBeVisible();
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).toBeVisible();
+    await expect(
+      page.locator('.snow-full-tower__copyright')
+    ).toBeVisible();
+  }
+);
+
+test(
   '雪满楼页面在移动端没有横向滚动',
   async ({ page }) => {
     await page.setViewportSize({

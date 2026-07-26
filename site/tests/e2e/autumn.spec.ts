@@ -373,9 +373,10 @@ test(
       page.locator('[data-autumn-leaves]')
     ).toBeHidden();
     await expect(
-      page.getByText(
-        '乙未年十一月初七（2015 年 12 月 17 日）'
-      )
+      page.locator('.poem-date-meta > div')
+    ).toHaveCount(2);
+    await expect(
+      page.locator('.poem-date-meta')
     ).toBeVisible();
     await expect(
       page.locator('.autumn-poem__poem')

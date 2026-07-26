@@ -116,6 +116,70 @@ test(
 );
 
 test(
+  '难弃打印时隐藏导航与水纹并保留日期正文双解读和版权',
+  async ({ page }) => {
+    await page.emulateMedia({
+      media: 'print',
+    });
+    await page.goto(articlePath);
+
+    await expect(page.locator('.site-nav')).toBeHidden();
+    await expect(page.locator('.site-footer')).toBeHidden();
+    await expect(
+      page.locator('.poem-series-nav')
+    ).toBeHidden();
+    await expect(
+      page.locator('[data-ice]')
+    ).toBeHidden();
+
+    const heroDecorations = await page
+      .locator('.nan-qi__hero')
+      .evaluate((hero) =>
+        ['::before', '::after'].map((pseudoElement) => {
+          const style = getComputedStyle(
+            hero,
+            pseudoElement
+          );
+
+          return {
+            display: style.display,
+            animationName: style.animationName,
+          };
+        })
+      );
+
+    expect(heroDecorations).toEqual([
+      {
+        display: 'none',
+        animationName: 'none',
+      },
+      {
+        display: 'none',
+        animationName: 'none',
+      },
+    ]);
+    await expect(
+      page.locator('.poem-date-meta > div')
+    ).toHaveCount(2);
+    await expect(
+      page.locator('.poem-date-meta')
+    ).toBeVisible();
+    await expect(
+      page.locator('.nan-qi__poem')
+    ).toBeVisible();
+    await expect(
+      page.locator('.nan-qi__interpretation')
+    ).toBeVisible();
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).toBeVisible();
+    await expect(
+      page.locator('.nan-qi__copyright')
+    ).toBeVisible();
+  }
+);
+
+test(
   '难弃页面在移动端没有横向滚动',
   async ({ page }) => {
     await page.setViewportSize({

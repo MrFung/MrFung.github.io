@@ -97,6 +97,12 @@
     display: none;
   }
 
+  .nan-qi__hero::before,
+  .nan-qi__hero::after {
+    display: none;
+    animation: none;
+  }
+
   .nan-qi__hero,
   .nan-qi__poem-section,
   .nan-qi__interpretation,
