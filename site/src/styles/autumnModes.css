@@ -108,11 +108,6 @@
     max-width: 8.5rem;
   }
 
-  .autumn-poem__back {
-    top: 104px;
-    left: 20px;
-  }
-
   .autumn-poem__hero {
     min-height: 680px;
   }
@@ -222,10 +217,6 @@
   .autumn-poem {
     color: #111;
     background: #fff;
-  }
-
-  .autumn-poem__back {
-    display: none;
   }
 
   .autumn-poem__hero,

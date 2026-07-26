@@ -413,6 +413,30 @@ test(
   }
 );
 
+test(
+  'Arabic 外壳中的秋正文保持从左到右排版',
+  async ({ page }) => {
+    await page.goto(`/ar${articlePath}`);
+
+    const article = page.locator(
+      'article.autumn-poem[lang="zh-Hans"]'
+    );
+    await expect(article).toHaveAttribute('dir', 'ltr');
+
+    const directions = await article.evaluate((element) =>
+      [
+        element,
+        element.querySelector('.autumn-poem__poem'),
+        element.querySelector('.poem-ai-reading'),
+      ].map((target) =>
+        target ? getComputedStyle(target).direction : null
+      )
+    );
+
+    expect(directions).toEqual(['ltr', 'ltr', 'ltr']);
+  }
+);
+
 for (const locale of locales) {
   test(
     `${locale} 外壳保留秋中文原文和本地化系列链接`,

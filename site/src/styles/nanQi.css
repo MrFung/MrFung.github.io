@@ -5,6 +5,9 @@
   --nan-qi-ice-shadow: #78909a;
   --nan-qi-ink: #edf4f5;
   --nan-qi-muted: #9db0b8;
+  --poem-top-return-color: rgba(237, 244, 245, 0.88);
+  --poem-top-return-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.42);
   overflow: hidden;
   color: var(--nan-qi-ink);
   background: var(--nan-qi-deep);

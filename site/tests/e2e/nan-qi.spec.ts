@@ -116,6 +116,36 @@ test(
 );
 
 test(
+  '难弃顶部返回在 hero 前可见且可键盘访问',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const article = page.locator('article.nan-qi');
+    const topReturn = article.locator(
+      ':scope > a.poem-top-return'
+    );
+
+    await expect(topReturn).toBeVisible();
+    await expect(topReturn).toHaveAttribute(
+      'href',
+      '/writing/feng-hua-xue-yue/'
+    );
+    await topReturn.focus();
+    await expect(topReturn).toBeFocused();
+    expect(
+      await article.evaluate((element) => [
+        element.firstElementChild?.matches(
+          'a.poem-top-return'
+        ),
+        element.firstElementChild?.nextElementSibling?.matches(
+          'header.nan-qi__hero'
+        ),
+      ])
+    ).toEqual([true, true]);
+  }
+);
+
+test(
   '难弃打印时隐藏导航与水纹并保留日期正文双解读和版权',
   async ({ page }) => {
     await page.emulateMedia({
@@ -255,6 +285,25 @@ for (const locale of locales) {
       const seriesNav = page.locator(
         '.poem-series-nav'
       );
+      const article = page.locator('article.nan-qi');
+      const topReturn = article.locator(
+        ':scope > a.poem-top-return'
+      );
+      await expect(topReturn).toBeVisible();
+      await expect(topReturn).toHaveAttribute(
+        'href',
+        `/${locale}/writing/feng-hua-xue-yue/`
+      );
+      expect(
+        await article.evaluate((element) => [
+          element.firstElementChild?.matches(
+            'a.poem-top-return'
+          ),
+          element.firstElementChild?.nextElementSibling?.matches(
+            'header.nan-qi__hero'
+          ),
+        ])
+      ).toEqual([true, true]);
       await expect(
         seriesNav.getByRole('link', {
           name: '返回《枫花雪月》',

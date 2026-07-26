@@ -5,6 +5,9 @@
   --snow-paper-deep: #eeeae0;
   --snow-wood: #382f2a;
   --snow-gold: #9b7952;
+  --poem-top-return-color: rgba(249, 251, 252, 0.88);
+  --poem-top-return-shadow:
+    0 2px 12px rgba(12, 17, 20, 0.42);
   overflow: hidden;
   color: var(--snow-ink);
   background: var(--snow-paper);

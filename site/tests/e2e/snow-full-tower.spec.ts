@@ -88,9 +88,11 @@ test(
       page.locator('.poem-ai-reading')
     ).toContainText('我理解的《雪满楼》');
     await expect(
-      page.getByRole('link', {
-        name: '返回《枫花雪月》',
-      })
+      page
+        .locator('.poem-series-nav')
+        .getByRole('link', {
+          name: '返回《枫花雪月》',
+        })
     ).toHaveAttribute(
       'href',
       '/writing/feng-hua-xue-yue/'
@@ -111,6 +113,38 @@ test(
       'href',
       'mailto:MrFung1231@icloud.com'
     );
+  }
+);
+
+test(
+  '雪满楼顶部返回在 hero 前可见且可键盘访问',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const article = page.locator(
+      'article.snow-full-tower'
+    );
+    const topReturn = article.locator(
+      ':scope > a.poem-top-return'
+    );
+
+    await expect(topReturn).toBeVisible();
+    await expect(topReturn).toHaveAttribute(
+      'href',
+      '/writing/feng-hua-xue-yue/'
+    );
+    await topReturn.focus();
+    await expect(topReturn).toBeFocused();
+    expect(
+      await article.evaluate((element) => [
+        element.firstElementChild?.matches(
+          'a.poem-top-return'
+        ),
+        element.firstElementChild?.nextElementSibling?.matches(
+          'header.snow-full-tower__hero'
+        ),
+      ])
+    ).toEqual([true, true]);
   }
 );
 
@@ -261,6 +295,27 @@ for (const locale of locales) {
       const seriesNav = page.locator(
         '.poem-series-nav'
       );
+      const article = page.locator(
+        'article.snow-full-tower'
+      );
+      const topReturn = article.locator(
+        ':scope > a.poem-top-return'
+      );
+      await expect(topReturn).toBeVisible();
+      await expect(topReturn).toHaveAttribute(
+        'href',
+        `/${locale}/writing/feng-hua-xue-yue/`
+      );
+      expect(
+        await article.evaluate((element) => [
+          element.firstElementChild?.matches(
+            'a.poem-top-return'
+          ),
+          element.firstElementChild?.nextElementSibling?.matches(
+            'header.snow-full-tower__hero'
+          ),
+        ])
+      ).toEqual([true, true]);
       await expect(
         seriesNav.getByRole('link', {
           name: '返回《枫花雪月》',

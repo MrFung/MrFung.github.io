@@ -29,6 +29,11 @@
 }
 
 @media (max-width: 720px) {
+  .poem-top-return {
+    top: 104px;
+    left: 20px;
+  }
+
   .poem-date-meta {
     font-size: 0.8rem;
     letter-spacing: 0.035em;
@@ -83,6 +88,10 @@
 }
 
 @media print {
+  .poem-top-return {
+    display: none;
+  }
+
   .mf-static-page:has(
       > :is(
           .autumn-poem,
