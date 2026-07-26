@@ -1,0 +1,316 @@
+import { expect, test } from '@playwright/test';
+
+const articlePath = '/writing/autumn/';
+const forbiddenInterpretationCopy =
+  /我的理解|我认为|在我看来|我的推荐/;
+const locales = [
+  'en',
+  'zh-Hans',
+  'zh-Hant',
+  'ja',
+  'ko',
+  'es',
+  'fr',
+  'de',
+  'pt-BR',
+  'it',
+  'ru',
+  'ar',
+];
+
+test.use({ javaScriptEnabled: false });
+
+test(
+  '秋展示原诗、双日期、双解读和版权',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    await expect(
+      page.getByRole('heading', {
+        name: '秋',
+        level: 1,
+      })
+    ).toBeVisible();
+    await expect(
+      page.locator(
+        'article.autumn-poem[lang="zh-Hans"]'
+      )
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('.autumn-poem__poem')
+        .getByText('风轻轻吹过', {
+          exact: true,
+        })
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('.autumn-poem__poem')
+        .getByText('缓缓的走着', {
+          exact: true,
+        })
+    ).toBeVisible();
+    await expect(
+      page
+        .locator('.autumn-poem__poem')
+        .getByText('踏上归途', {
+          exact: true,
+        })
+    ).toBeVisible();
+    await expect(page.locator('body')).not.toContainText(
+      '自古多悲秋，时光易逝，往事如烟'
+    );
+    await expect(
+      page.getByText(
+        '创作于：乙未年十一月初七（2015 年 12 月 17 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        '发布于：丙午年六月十三（2026 年 7 月 26 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: '作品解读',
+      })
+    ).toBeVisible();
+    await expect(
+      page.locator('.autumn-poem__interpretation')
+    ).not.toContainText(forbiddenInterpretationCopy);
+    await expect(
+      page.getByRole('heading', {
+        name: 'AI 解读',
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        '由 OpenAI Codex 基于作品文本生成'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: '版权声明',
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByText('© 郭清枫。保留所有权利。')
+    ).toBeVisible();
+  }
+);
+
+test(
+  '秋按原诗、作品解读、AI 解读、系列导航和版权排列',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const sectionOrder = await page
+      .locator('article.autumn-poem')
+      .evaluate((article) => {
+        const selectors = [
+          '.autumn-poem__poem',
+          '.autumn-poem__interpretation',
+          '.poem-ai-reading',
+          '.poem-series-nav',
+          '.autumn-poem__copyright',
+        ];
+
+        return selectors.map((selector) =>
+          Array.from(article.children).findIndex(
+            (element) => element.matches(selector)
+          )
+        );
+      });
+
+    expect(sectionOrder).toEqual(
+      [...sectionOrder].sort((left, right) => left - right)
+    );
+    expect(sectionOrder.every((index) => index >= 0)).toBe(
+      true
+    );
+  }
+);
+
+test(
+  '秋的雁阵和落叶具备正常动画与装饰边界',
+  async ({ page }) => {
+    await page.goto(articlePath);
+
+    const geese = page.locator('[data-autumn-geese]');
+    const leaves = page.locator('[data-autumn-leaves]');
+
+    await expect(geese).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+    await expect(leaves).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+    await expect(
+      geese.locator('path')
+    ).toHaveCount(6);
+    await expect(
+      geese.locator('image')
+    ).toHaveCount(0);
+    await expect(
+      page.locator('.autumn-poem__leaf')
+    ).toHaveCount(10);
+    await expect(geese).toHaveCSS(
+      'pointer-events',
+      'none'
+    );
+    await expect(leaves).toHaveCSS(
+      'pointer-events',
+      'none'
+    );
+    await expect(
+      page
+        .locator('.autumn-poem__geese-group')
+        .first()
+    ).not.toHaveCSS('animation-name', 'none');
+    const gooseFrame = await page
+      .locator('.autumn-poem__geese-group')
+      .first()
+      .evaluate((group) => {
+        const groupBox = group.getBoundingClientRect();
+        const heroBox = group
+          .closest('.autumn-poem__hero')!
+          .getBoundingClientRect();
+
+        return {
+          isInVisibleHeroBand:
+            groupBox.width > 10 &&
+            groupBox.height > 3 &&
+            groupBox.left > heroBox.left &&
+            groupBox.right < heroBox.right &&
+            groupBox.top >
+              heroBox.top + heroBox.height * 0.1 &&
+            groupBox.bottom <
+              heroBox.bottom - heroBox.height * 0.1,
+          opacity: Number.parseFloat(
+            getComputedStyle(group).opacity
+          ),
+        };
+      });
+
+    expect(gooseFrame.isInVisibleHeroBand).toBe(true);
+    expect(gooseFrame.opacity).toBeGreaterThan(0.15);
+    await expect(
+      page.locator('.autumn-poem__leaf').first()
+    ).not.toHaveCSS('animation-name', 'none');
+  }
+);
+
+test(
+  '秋的雁阵和落叶支持减少动态效果',
+  async ({ page }) => {
+    await page.emulateMedia({
+      reducedMotion: 'reduce',
+    });
+    await page.goto(articlePath);
+
+    await expect(
+      page.locator('[data-autumn-geese]')
+    ).toHaveAttribute('aria-hidden', 'true');
+    await expect(
+      page.locator('[data-autumn-leaves]')
+    ).toHaveAttribute('aria-hidden', 'true');
+    await expect(
+      page
+        .locator('.autumn-poem__geese-group')
+        .first()
+    ).toHaveCSS('animation-name', 'none');
+    await expect(
+      page.locator('.autumn-poem__leaf').first()
+    ).toHaveCSS('animation-name', 'none');
+  }
+);
+
+test(
+  '秋页面在 390×844 没有横向滚动',
+  async ({ page }) => {
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+    await page.goto(articlePath);
+
+    const hasHorizontalOverflow =
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          window.innerWidth
+      );
+
+    expect(hasHorizontalOverflow).toBe(false);
+  }
+);
+
+for (const locale of locales) {
+  test(
+    `${locale} 外壳保留秋中文原文和本地化系列链接`,
+    async ({ page }) => {
+      await page.goto(`/${locale}${articlePath}`);
+
+      await expect(page.locator('html')).toHaveAttribute(
+        'lang',
+        locale
+      );
+      await expect(
+        page.locator('article[lang="zh-Hans"]')
+      ).toContainText('风轻轻吹过');
+      await expect(
+        page
+          .locator('.poem-series-nav')
+          .getByRole('link', {
+            name: '返回《枫花雪月》',
+          })
+      ).toHaveAttribute(
+        'href',
+        `/${locale}/writing/feng-hua-xue-yue/`
+      );
+      await expect(
+        page.getByRole('link', {
+          name: '上一篇 · 难弃',
+        })
+      ).toHaveAttribute(
+        'href',
+        `/${locale}/writing/nan-qi/`
+      );
+    }
+  );
+}
+
+test(
+  '无前缀秋地址沿用浏览器语言跳转',
+  async ({ browser }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: true,
+      locale: 'zh-CN',
+    });
+    const page = await context.newPage();
+
+    await page.goto(articlePath);
+    await expect(page).toHaveURL(
+      '/zh-Hans/writing/autumn/'
+    );
+    await context.close();
+  }
+);
+
+test(
+  '秋专属样式不污染关于页',
+  async ({ page }) => {
+    const articleStyles = () =>
+      page.locator(
+        'style[data-page-stylesheet="autumn"]'
+      );
+
+    await page.goto('/de/about/');
+    await expect(articleStyles()).toHaveCount(0);
+
+    await page.goto('/de/writing/autumn/');
+    await expect(articleStyles()).toHaveCount(1);
+  }
+);

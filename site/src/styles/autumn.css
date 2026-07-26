@@ -1,0 +1,391 @@
+@keyframes autumn-geese-flight {
+  0% { opacity: 0; transform: translate3d(-18vw, 2vh, 0) scale(0.72); }
+  12% { opacity: 0.62; }
+  84% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate3d(118vw, -8vh, 0) scale(0.96); }
+}
+
+@keyframes autumn-leaf-drift-a {
+  0% { opacity: 0; transform: translate3d(-6vw, -12vh, 0) rotate(0deg); }
+  15% { opacity: 0.62; }
+  100% { opacity: 0; transform: translate3d(26vw, 108vh, 0) rotate(420deg); }
+}
+
+@keyframes autumn-leaf-drift-b {
+  0% { opacity: 0; transform: translate3d(8vw, -16vh, 0) rotate(18deg); }
+  18% { opacity: 0.46; }
+  100% { opacity: 0; transform: translate3d(-22vw, 110vh, 0) rotate(-360deg); }
+}
+
+@keyframes autumn-leaf-drift-c {
+  0% { opacity: 0; transform: translate3d(-2vw, -10vh, 0) rotate(-12deg); }
+  16% { opacity: 0.38; }
+  100% { opacity: 0; transform: translate3d(12vw, 112vh, 0) rotate(300deg); }
+}
+
+.autumn-poem {
+  --autumn-ink: #302b27;
+  --autumn-muted: #776b61;
+  --autumn-paper: #f2eadc;
+  --autumn-russet: #8b5136;
+  overflow: hidden;
+  color: var(--autumn-ink);
+  background: #3b302b;
+  font-family:
+    "Songti SC", "STSong", "Noto Serif SC", serif;
+}
+
+.autumn-poem p {
+  margin: 0;
+  color: inherit;
+}
+
+.autumn-poem__back {
+  position: absolute;
+  z-index: 5;
+  top: 112px;
+  left: max(24px, calc((100% - 1120px) / 2));
+  color: rgba(55, 45, 38, 0.78);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-underline-offset: 0.3em;
+}
+
+.autumn-poem__hero {
+  position: relative;
+  display: flex;
+  min-height: 760px;
+  align-items: flex-end;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 78% 28%,
+      rgba(245, 218, 171, 0.46),
+      transparent 27%
+    ),
+    linear-gradient(
+      180deg,
+      #d8d9d4 0%,
+      #c8b7a1 58%,
+      #76513e 100%
+    );
+}
+
+.autumn-poem__hero::before,
+.autumn-poem__hero::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.autumn-poem__hero::before {
+  z-index: 1;
+  right: -16%;
+  bottom: -12%;
+  left: 38%;
+  height: 58%;
+  opacity: 0.64;
+  background: linear-gradient(
+    102deg,
+    transparent 0 18%,
+    rgba(219, 197, 166, 0.7) 18.4% 26%,
+    rgba(73, 52, 42, 0.74) 26.5% 100%
+  );
+  clip-path: polygon(
+    0 100%,
+    16% 64%,
+    28% 45%,
+    45% 30%,
+    100% 0,
+    100% 100%
+  );
+}
+
+.autumn-poem__hero::after {
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 24%;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(89, 61, 47, 0.06),
+      rgba(53, 42, 36, 0.76)
+    );
+  clip-path: polygon(
+    0 34%,
+    18% 22%,
+    42% 40%,
+    62% 16%,
+    82% 34%,
+    100% 20%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.autumn-poem__geese,
+.autumn-poem__leaves {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.autumn-poem__geese {
+  overflow: visible;
+}
+
+.autumn-poem__geese-group {
+  position: absolute;
+  top: var(--autumn-geese-top);
+  left: 0;
+  width: clamp(160px, 22vw, 300px);
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  animation:
+    autumn-geese-flight 34s linear infinite;
+  fill: none;
+  stroke: rgba(63, 55, 49, 0.62);
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  transform-box: border-box;
+  transform-origin: center;
+}
+
+.autumn-poem__geese-group--one {
+  animation-delay: -10s;
+}
+
+.autumn-poem__geese-group--two {
+  animation-delay: -27s;
+  animation-duration: 39s;
+  stroke-width: 1.25;
+}
+
+.autumn-poem__leaves {
+  z-index: 2;
+}
+
+.autumn-poem__leaf {
+  position: absolute;
+  top: -8%;
+  left: var(--leaf-left);
+  color: rgba(119, 65, 38, 0.44);
+  font-size: var(--leaf-size);
+  animation:
+    autumn-leaf-drift-a var(--leaf-duration)
+    linear infinite;
+  animation-delay: var(--leaf-delay);
+  transform: rotate(45deg);
+}
+
+.autumn-poem__leaf:nth-child(3n + 2) {
+  animation-name: autumn-leaf-drift-b;
+}
+
+.autumn-poem__leaf:nth-child(3n) {
+  animation-name: autumn-leaf-drift-c;
+}
+
+.autumn-poem__hero-copy {
+  position: relative;
+  z-index: 3;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 188px 0 132px;
+  text-shadow: 0 6px 24px rgba(255, 246, 232, 0.34);
+}
+
+.autumn-poem__kicker,
+.autumn-poem__note-index {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.autumn-poem__kicker {
+  color: rgba(53, 44, 38, 0.72);
+  font-size: 0.82rem;
+}
+
+.autumn-poem__hero h1 {
+  margin: 28px 0 18px;
+  color: #3b302b;
+  font-size: clamp(5rem, 13vw, 9.4rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: 0.16em;
+}
+
+.autumn-poem__hero-line {
+  max-width: 28em;
+  margin-top: 54px;
+  color: rgba(54, 43, 37, 0.76);
+  font-size: clamp(1.08rem, 2vw, 1.38rem);
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+}
+
+.autumn-poem__poem,
+.autumn-poem__interpretation,
+.autumn-poem__copyright {
+  position: relative;
+  z-index: 3;
+}
+
+.autumn-poem__poem {
+  color: #42372f;
+  background:
+    linear-gradient(
+      180deg,
+      #8d624a 0%,
+      #c5a17d 18%,
+      var(--autumn-paper) 58%
+    );
+}
+
+.autumn-poem__poem-inner {
+  width: min(620px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 154px 0 166px;
+  text-align: center;
+}
+
+.autumn-poem__poem h2 {
+  margin: 0 0 68px;
+  color: var(--autumn-muted);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+}
+
+.autumn-poem__stanza {
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  line-height: 2.16;
+  letter-spacing: 0.08em;
+}
+
+.autumn-poem__stanza + .autumn-poem__stanza {
+  margin-top: 52px;
+}
+
+.autumn-poem__interpretation {
+  padding: 126px 0 134px;
+  color: #39322d;
+  background: #f5efe5;
+}
+
+.autumn-poem__interpretation-inner,
+.autumn-poem__copyright-inner {
+  width: min(1040px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.autumn-poem__interpretation header {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(42px, 8vw, 112px);
+}
+
+.autumn-poem__interpretation h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.7rem, 5.7vw, 4.9rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.05em;
+}
+
+.autumn-poem__interpretation header > p {
+  font-size: clamp(1.06rem, 1.8vw, 1.26rem);
+  line-height: 1.94;
+}
+
+.autumn-poem__interpretation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+  margin-top: 84px;
+  padding-top: 44px;
+  border-top: 1px solid rgba(57, 50, 45, 0.18);
+}
+
+.autumn-poem__interpretation-grid section {
+  min-width: 0;
+}
+
+.autumn-poem__note-index {
+  color: var(--autumn-russet);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.autumn-poem__interpretation-grid h3 {
+  margin: 22px 0 18px;
+  color: inherit;
+  font-size: 1.34rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.autumn-poem__interpretation-grid
+  section > p:last-child {
+  color: #6d635b;
+  line-height: 1.9;
+}
+
+.autumn-poem__interpretation blockquote {
+  max-width: 22em;
+  margin: 104px auto 0;
+  color: #76523f;
+  font-size: clamp(1.7rem, 3.5vw, 3rem);
+  line-height: 1.65;
+  text-align: center;
+}
+
+.autumn-poem__copyright {
+  padding: 94px 0 104px;
+  color: #e9ded2;
+  background:
+    linear-gradient(
+      180deg,
+      #302722,
+      #1f1a18
+    );
+}
+
+.autumn-poem__copyright-inner {
+  max-width: 920px;
+}
+
+.autumn-poem__copyright h2 {
+  margin: 0 0 34px;
+  color: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.autumn-poem__copyright p {
+  line-height: 1.9;
+}
+
+.autumn-poem__copyright p + p {
+  margin-top: 16px;
+}
+
+.autumn-poem__copyright a {
+  color: inherit;
+}

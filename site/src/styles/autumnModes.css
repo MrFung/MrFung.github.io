@@ -1,0 +1,228 @@
+.autumn-poem__leaf--1 {
+  --leaf-left: 7%;
+  --leaf-size: 0.64rem;
+  --leaf-duration: 17s;
+  --leaf-delay: -8s;
+}
+
+.autumn-poem__leaf--2 {
+  --leaf-left: 18%;
+  --leaf-size: 0.48rem;
+  --leaf-duration: 23s;
+  --leaf-delay: -17s;
+}
+
+.autumn-poem__leaf--3 {
+  --leaf-left: 31%;
+  --leaf-size: 0.72rem;
+  --leaf-duration: 19s;
+  --leaf-delay: -4s;
+}
+
+.autumn-poem__leaf--4 {
+  --leaf-left: 43%;
+  --leaf-size: 0.52rem;
+  --leaf-duration: 26s;
+  --leaf-delay: -20s;
+}
+
+.autumn-poem__leaf--5 {
+  --leaf-left: 55%;
+  --leaf-size: 0.76rem;
+  --leaf-duration: 21s;
+  --leaf-delay: -13s;
+}
+
+.autumn-poem__leaf--6 {
+  --leaf-left: 66%;
+  --leaf-size: 0.56rem;
+  --leaf-duration: 28s;
+  --leaf-delay: -7s;
+}
+
+.autumn-poem__leaf--7 {
+  --leaf-left: 76%;
+  --leaf-size: 0.66rem;
+  --leaf-duration: 18s;
+  --leaf-delay: -14s;
+}
+
+.autumn-poem__leaf--8 {
+  --leaf-left: 84%;
+  --leaf-size: 0.46rem;
+  --leaf-duration: 24s;
+  --leaf-delay: -3s;
+}
+
+.autumn-poem__leaf--9 {
+  --leaf-left: 91%;
+  --leaf-size: 0.7rem;
+  --leaf-duration: 20s;
+  --leaf-delay: -18s;
+}
+
+.autumn-poem__leaf--10 {
+  --leaf-left: 96%;
+  --leaf-size: 0.5rem;
+  --leaf-duration: 27s;
+  --leaf-delay: -11s;
+}
+
+@media (prefers-color-scheme: dark) {
+  .autumn-poem__interpretation {
+    color: #e9e0d6;
+    background: #211c19;
+  }
+
+  .autumn-poem__interpretation-grid {
+    border-top-color: rgba(233, 224, 214, 0.18);
+  }
+
+  .autumn-poem__interpretation-grid
+    section > p:last-child {
+    color: #c7bbb0;
+  }
+
+  .autumn-poem__interpretation blockquote {
+    color: #d2aa8e;
+  }
+}
+
+@media (max-width: 720px) {
+  body:has(.autumn-poem) .nav-inner {
+    width: min(1120px, calc(100% - 20px));
+    gap: 10px;
+  }
+
+  body:has(.autumn-poem) .language-switcher {
+    flex-shrink: 0;
+  }
+
+  body:has(.autumn-poem)
+    .language-switcher > span {
+    white-space: nowrap;
+  }
+
+  body:has(.autumn-poem)
+    .language-switcher select {
+    max-width: 8.5rem;
+  }
+
+  .autumn-poem__back {
+    top: 104px;
+    left: 20px;
+  }
+
+  .autumn-poem__hero {
+    min-height: 680px;
+  }
+
+  .autumn-poem__hero::before {
+    left: 20%;
+  }
+
+  .autumn-poem__hero-copy {
+    width: min(100% - 40px, 1120px);
+    padding: 178px 0 112px;
+  }
+
+  .autumn-poem__hero h1 {
+    font-size: clamp(4.7rem, 25vw, 6.5rem);
+    letter-spacing: 0.1em;
+  }
+
+  .autumn-poem__hero-line {
+    margin-top: 46px;
+    font-size: 1.03rem;
+  }
+
+  .autumn-poem__poem-inner,
+  .autumn-poem__interpretation-inner,
+  .autumn-poem__copyright-inner {
+    width: min(100% - 40px, 1040px);
+  }
+
+  .autumn-poem__poem-inner {
+    width: min(100% - 40px, 620px);
+    padding: 116px 0 124px;
+  }
+
+  .autumn-poem__interpretation {
+    padding: 88px 0 96px;
+  }
+
+  .autumn-poem__interpretation header,
+  .autumn-poem__interpretation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .autumn-poem__interpretation-grid {
+    gap: 42px;
+    margin-top: 58px;
+  }
+
+  .autumn-poem__interpretation blockquote {
+    margin-top: 76px;
+  }
+
+  .autumn-poem__copyright {
+    padding: 76px 0 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autumn-poem__geese-group,
+  .autumn-poem__leaf {
+    animation: none;
+  }
+}
+
+@media print {
+  [data-autumn-geese],
+  [data-autumn-leaves] {
+    display: none;
+  }
+
+  .autumn-poem {
+    color: #111;
+    background: #fff;
+  }
+
+  .autumn-poem__back {
+    position: static;
+    display: inline-block;
+    margin: 24px 0;
+    color: #111;
+  }
+
+  .autumn-poem__hero,
+  .autumn-poem__poem,
+  .autumn-poem__interpretation,
+  .autumn-poem__copyright {
+    color: #111;
+    background: #fff;
+  }
+
+  .autumn-poem__hero {
+    min-height: auto;
+  }
+
+  .autumn-poem__hero-copy {
+    padding: 64px 0;
+    text-shadow: none;
+  }
+
+  .autumn-poem__hero::before,
+  .autumn-poem__hero::after {
+    display: none;
+  }
+
+  .autumn-poem__hero h1,
+  .autumn-poem__kicker,
+  .autumn-poem__hero-line,
+  .autumn-poem__interpretation-grid
+    section > p:last-child,
+  .autumn-poem__interpretation blockquote {
+    color: #111;
+  }
+}

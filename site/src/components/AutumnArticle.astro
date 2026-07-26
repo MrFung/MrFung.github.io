@@ -1,0 +1,165 @@
+---
+import PoemAiReading from './PoemAiReading.astro';
+import PoemDateMeta from './PoemDateMeta.astro';
+import PoemSeriesNav from './PoemSeriesNav.astro';
+import {
+  AUTUMN_AI_READING,
+  AUTUMN_INTERPRETATION,
+  AUTUMN_META,
+  AUTUMN_STANZAS,
+} from '../content/autumn.mjs';
+import { POETRY_COPYRIGHT } from '../content/poetryShared.mjs';
+
+const {
+  collectionHref = '/writing/feng-hua-xue-yue/',
+  previous = {
+    href: '/writing/nan-qi/',
+    title: '难弃',
+  },
+} = Astro.props;
+const gooseGroups = [
+  {
+    className:
+      'autumn-poem__geese-group autumn-poem__geese-group--one',
+    y: 42,
+  },
+  {
+    className:
+      'autumn-poem__geese-group autumn-poem__geese-group--two',
+    y: 88,
+  },
+];
+const leaves = Array.from(
+  { length: 10 },
+  (_, index) => index + 1
+);
+---
+
+<article class="autumn-poem" lang="zh-Hans">
+  <a
+    class="autumn-poem__back"
+    href={collectionHref}
+  >
+    返回《枫花雪月》
+  </a>
+  <header class="autumn-poem__hero">
+    <div
+      class="autumn-poem__geese"
+      data-autumn-geese
+      aria-hidden="true"
+    >
+      {
+        gooseGroups.map((group) => (
+          <svg
+            class={group.className}
+            style={`--autumn-geese-top: ${group.y / 2}%`}
+            viewBox="0 0 86 28"
+          >
+            <path d="M0 7 Q8 0 16 7 Q24 0 32 7" />
+            <path d="M22 19 Q30 12 38 19 Q46 12 54 19" />
+            <path d="M48 4 Q56 -3 64 4 Q72 -3 80 4" />
+          </svg>
+        ))
+      }
+    </div>
+    <div
+      class="autumn-poem__leaves"
+      data-autumn-leaves
+      aria-hidden="true"
+    >
+      {
+        leaves.map((index) => (
+          <span
+            class={`autumn-poem__leaf autumn-poem__leaf--${index}`}
+          >
+            ◆
+          </span>
+        ))
+      }
+    </div>
+    <div class="autumn-poem__hero-copy">
+      <p class="autumn-poem__kicker">
+        郭清枫 · 原创诗作
+      </p>
+      <h1>秋</h1>
+      <PoemDateMeta dates={AUTUMN_META.dates} />
+      <p class="autumn-poem__hero-line">
+        在雁声与日暮之间，重新踏上归途。
+      </p>
+    </div>
+  </header>
+  <section
+    class="autumn-poem__poem"
+    aria-labelledby="autumn-poem-heading"
+  >
+    <div class="autumn-poem__poem-inner">
+      <h2 id="autumn-poem-heading">原诗</h2>
+      {
+        AUTUMN_STANZAS.map((stanza) => (
+          <div class="autumn-poem__stanza">
+            {stanza.map((line) => <p>{line}</p>)}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section
+    class="autumn-poem__interpretation"
+    aria-labelledby="autumn-interpretation-heading"
+  >
+    <div class="autumn-poem__interpretation-inner">
+      <header>
+        <h2 id="autumn-interpretation-heading">
+          作品解读
+        </h2>
+        <p>{AUTUMN_INTERPRETATION.lead}</p>
+      </header>
+      <div class="autumn-poem__interpretation-grid">
+        {
+          AUTUMN_INTERPRETATION.sections.map(
+            (section) => (
+              <section>
+                <p class="autumn-poem__note-index">
+                  {section.index} · {section.eyebrow}
+                </p>
+                <h3>{section.title}</h3>
+                <p>{section.body}</p>
+              </section>
+            )
+          )
+        }
+      </div>
+      <blockquote>
+        {AUTUMN_INTERPRETATION.closing}
+      </blockquote>
+    </div>
+  </section>
+  <PoemAiReading
+    id="autumn-ai-reading"
+    reading={AUTUMN_AI_READING}
+  />
+  <PoemSeriesNav
+    collectionHref={collectionHref}
+    previous={previous}
+    next={null}
+  />
+  <section
+    class="autumn-poem__copyright"
+    aria-labelledby="autumn-copyright-heading"
+  >
+    <div class="autumn-poem__copyright-inner">
+      <h2 id="autumn-copyright-heading">
+        版权声明
+      </h2>
+      <p>{POETRY_COPYRIGHT.notice}</p>
+      <p>{POETRY_COPYRIGHT.terms}</p>
+      <p>
+        授权联系：<a
+          href={`mailto:${POETRY_COPYRIGHT.email}`}
+        >
+          {POETRY_COPYRIGHT.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</article>

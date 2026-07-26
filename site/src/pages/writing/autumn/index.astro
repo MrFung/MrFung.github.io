@@ -1,0 +1,28 @@
+---
+import AutumnArticle from '../../../components/AutumnArticle.astro';
+import BaseLayout from '../../../components/BaseLayout.astro';
+import { AUTUMN_META } from '../../../content/autumn.mjs';
+import autumnCss from '../../../styles/autumn.css?inline';
+import autumnModesCss from '../../../styles/autumnModes.css?inline';
+import poetryEditorialCss from '../../../styles/poetryEditorial.css?inline';
+import poetryEditorialModesCss from '../../../styles/poetryEditorialModes.css?inline';
+---
+
+<BaseLayout
+  title={`${AUTUMN_META.title} - ${AUTUMN_META.author}`}
+  description={AUTUMN_META.description}
+  inlineStyles={[
+    {
+      id: 'autumn',
+      css: `${autumnCss}\n${autumnModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
+    },
+  ]}
+>
+  <AutumnArticle
+    collectionHref="/writing/feng-hua-xue-yue/"
+    previous={{
+      href: '/writing/nan-qi/',
+      title: '难弃',
+    }}
+  />
+</BaseLayout>
