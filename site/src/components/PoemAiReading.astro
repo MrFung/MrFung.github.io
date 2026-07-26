@@ -1,0 +1,56 @@
+---
+import { POETRY_AI_DISCLOSURE } from '../content/poetryShared.mjs';
+
+const { id, reading } = Astro.props;
+const blocks = Array.isArray(reading)
+  ? reading
+  : reading.blocks;
+const title = Array.isArray(reading)
+  ? null
+  : reading.title;
+---
+
+<section class="poem-ai-reading" aria-labelledby={id}>
+  <div class="poem-ai-reading__inner">
+    <header>
+      <p class="poem-ai-reading__byline">
+        {POETRY_AI_DISCLOSURE.byline}
+      </p>
+      <h2 id={id}>{POETRY_AI_DISCLOSURE.heading}</h2>
+      <p class="poem-ai-reading__disclaimer">
+        {POETRY_AI_DISCLOSURE.disclaimer}
+      </p>
+      {title && <h3>{title}</h3>}
+    </header>
+    <div class="poem-ai-reading__body">
+      {
+        blocks.map((block) => (
+          block.type === 'paragraph'
+            ? <p>{block.text}</p>
+            : block.type === 'heading'
+              ? <h3>{block.text}</h3>
+              : block.type === 'quote'
+                ? (
+                  <blockquote>
+                    {block.lines.map((line) => <p>{line}</p>)}
+                  </blockquote>
+                )
+                : block.type === 'list'
+                  ? (
+                    <>
+                      {block.text && <p>{block.text}</p>}
+                      <ul>
+                        {block.items.map((item) => <li>{item}</li>)}
+                      </ul>
+                    </>
+                  )
+                  : (
+                    <p class="poem-ai-reading__trajectory">
+                      {block.text}
+                    </p>
+                  )
+        ))
+      }
+    </div>
+  </div>
+</section>

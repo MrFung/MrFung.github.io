@@ -4,6 +4,8 @@ import NanQiArticle from '../../../components/NanQiArticle.astro';
 import { NAN_QI_META } from '../../../content/nanQi.mjs';
 import nanQiCss from '../../../styles/nanQi.css?inline';
 import nanQiModesCss from '../../../styles/nanQiModes.css?inline';
+import poetryEditorialCss from '../../../styles/poetryEditorial.css?inline';
+import poetryEditorialModesCss from '../../../styles/poetryEditorialModes.css?inline';
 ---
 
 <BaseLayout
@@ -12,9 +14,19 @@ import nanQiModesCss from '../../../styles/nanQiModes.css?inline';
   inlineStyles={[
     {
       id: 'nan-qi',
-      css: `${nanQiCss}\n${nanQiModesCss}`,
+      css: `${nanQiCss}\n${nanQiModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
     },
   ]}
 >
-  <NanQiArticle />
+  <NanQiArticle
+    collectionHref="/writing/feng-hua-xue-yue/"
+    previous={{
+      href: '/writing/snow-full-tower/',
+      title: '雪满楼',
+    }}
+    next={{
+      href: '/writing/autumn/',
+      title: '秋',
+    }}
+  />
 </BaseLayout>

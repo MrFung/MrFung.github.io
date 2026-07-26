@@ -35,10 +35,14 @@ test(
       page.locator('article.nan-qi[lang="zh-Hans"]')
     ).toBeVisible();
     await expect(
-      page.getByText('几十载人生', { exact: true })
+      page
+        .locator('.nan-qi__poem')
+        .getByText('几十载人生', { exact: true })
     ).toBeVisible();
     await expect(
-      page.getByText('却从未放弃', { exact: true })
+      page
+        .locator('.nan-qi__poem')
+        .getByText('却从未放弃', { exact: true })
     ).toBeVisible();
     await expect(
       page.getByText(
@@ -50,6 +54,28 @@ test(
         name: '作品解读',
       })
     ).toBeVisible();
+    await expect(
+      page.getByText(
+        '创作于：癸巳年十一月十一（2013 年 12 月 13 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        '发布于：丙午年六月十二（2026 年 7 月 25 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByText('依据原始 DOC 创建时间推定')
+    ).toBeVisible();
+    await expect(
+      page.locator('.nan-qi__interpretation')
+    ).not.toContainText(forbiddenInterpretationCopy);
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).toContainText('《难弃》从“几十载人生”起笔');
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).not.toContainText('题目叫《几十载人生》');
     await expect(
       page.getByRole('heading', {
         name: '版权声明',
@@ -65,9 +91,6 @@ test(
     ).toHaveAttribute(
       'href',
       'mailto:MrFung1231@icloud.com'
-    );
-    await expect(page.locator('body')).not.toContainText(
-      forbiddenInterpretationCopy
     );
   }
 );

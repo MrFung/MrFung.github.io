@@ -1,0 +1,21 @@
+---
+const { dates } = Astro.props;
+---
+
+<dl class="poem-date-meta">
+  <div>
+    <dt>创作于：</dt>
+    <dd>{dates.created.display}</dd>
+    {
+      dates.created.basis && (
+        <dd class="poem-date-meta__basis">
+          {dates.created.basis}
+        </dd>
+      )
+    }
+  </div>
+  <div>
+    <dt>发布于：</dt>
+    <dd>{dates.published.display}</dd>
+  </div>
+</dl>

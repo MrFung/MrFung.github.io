@@ -1,10 +1,20 @@
 ---
+import PoemAiReading from './PoemAiReading.astro';
+import PoemDateMeta from './PoemDateMeta.astro';
+import PoemSeriesNav from './PoemSeriesNav.astro';
 import {
+  NAN_QI_AI_READING,
   NAN_QI_COPYRIGHT,
   NAN_QI_INTERPRETATION,
   NAN_QI_META,
   NAN_QI_STANZAS,
 } from '../content/nanQi.mjs';
+
+const {
+  collectionHref = '/writing/feng-hua-xue-yue/',
+  previous = null,
+  next = null,
+} = Astro.props;
 ---
 
 <article class="nan-qi" lang="zh-Hans">
@@ -21,9 +31,7 @@ import {
       <h1 class="nan-qi__title">
         {NAN_QI_META.title}
       </h1>
-      <p class="nan-qi__date">
-        {NAN_QI_META.createdAtDisplay}
-      </p>
+      <PoemDateMeta dates={NAN_QI_META.dates} />
       <p class="nan-qi__hero-line">
         不知道多少度，才能使水温暖。
       </p>
@@ -95,6 +103,16 @@ import {
       {NAN_QI_INTERPRETATION.closing}
     </blockquote>
   </section>
+
+  <PoemAiReading
+    id="nan-qi-ai-reading"
+    reading={NAN_QI_AI_READING}
+  />
+  <PoemSeriesNav
+    {collectionHref}
+    {previous}
+    {next}
+  />
 
   <section
     class="nan-qi__copyright"

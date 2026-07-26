@@ -2,6 +2,8 @@
 import BaseLayout from '../../../components/BaseLayout.astro';
 import SnowFullTowerArticle from '../../../components/SnowFullTowerArticle.astro';
 import { SNOW_FULL_TOWER_META } from '../../../content/snowFullTower.mjs';
+import poetryEditorialCss from '../../../styles/poetryEditorial.css?inline';
+import poetryEditorialModesCss from '../../../styles/poetryEditorialModes.css?inline';
 import snowFullTowerCss from '../../../styles/snowFullTower.css?inline';
 import snowFullTowerModesCss from '../../../styles/snowFullTowerModes.css?inline';
 ---
@@ -12,9 +14,16 @@ import snowFullTowerModesCss from '../../../styles/snowFullTowerModes.css?inline
   inlineStyles={[
     {
       id: 'snow-full-tower',
-      css: `${snowFullTowerCss}\n${snowFullTowerModesCss}`,
+      css: `${snowFullTowerCss}\n${snowFullTowerModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
     },
   ]}
 >
-  <SnowFullTowerArticle />
+  <SnowFullTowerArticle
+    collectionHref="/writing/feng-hua-xue-yue/"
+    previous={null}
+    next={{
+      href: '/writing/nan-qi/',
+      title: '难弃',
+    }}
+  />
 </BaseLayout>

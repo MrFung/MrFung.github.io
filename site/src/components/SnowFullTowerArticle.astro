@@ -1,10 +1,20 @@
 ---
+import PoemAiReading from './PoemAiReading.astro';
+import PoemDateMeta from './PoemDateMeta.astro';
+import PoemSeriesNav from './PoemSeriesNav.astro';
 import {
+  SNOW_FULL_TOWER_AI_READING,
   SNOW_FULL_TOWER_COPYRIGHT,
   SNOW_FULL_TOWER_INTERPRETATION,
   SNOW_FULL_TOWER_META,
   SNOW_FULL_TOWER_STANZAS,
 } from '../content/snowFullTower.mjs';
+
+const {
+  collectionHref = '/writing/feng-hua-xue-yue/',
+  previous = null,
+  next = null,
+} = Astro.props;
 
 const snowflakes = [
   [4, 5, 12, -5, 42, 0.72],
@@ -156,9 +166,7 @@ const snowflakes = [
         {SNOW_FULL_TOWER_META.author} · 原创诗作
       </p>
       <h1>{SNOW_FULL_TOWER_META.title}</h1>
-      <p class="snow-full-tower__date">
-        {SNOW_FULL_TOWER_META.createdAtDisplay}
-      </p>
+      <PoemDateMeta dates={SNOW_FULL_TOWER_META.dates} />
       <p class="snow-full-tower__hero-line">
         仿似世间唯一人，单手可揽天下。
       </p>
@@ -229,6 +237,16 @@ const snowflakes = [
     </blockquote>
     <p>{SNOW_FULL_TOWER_INTERPRETATION.closingNote}</p>
   </section>
+
+  <PoemAiReading
+    id="snow-full-tower-ai-reading"
+    reading={SNOW_FULL_TOWER_AI_READING}
+  />
+  <PoemSeriesNav
+    {collectionHref}
+    {previous}
+    {next}
+  />
 
   <section
     class="snow-full-tower__copyright"

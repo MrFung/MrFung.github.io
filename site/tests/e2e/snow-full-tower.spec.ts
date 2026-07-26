@@ -37,22 +37,64 @@ test(
       )
     ).toBeVisible();
     await expect(
-      page.getByText(
-        '仿似世间唯一人，',
-        { exact: true }
-      )
+      page
+        .locator('.snow-full-tower__poem')
+        .getByText(
+          '仿似世间唯一人，',
+          { exact: true }
+        )
     ).toBeVisible();
     await expect(
-      page.getByText('不及念你一缕思绪。')
+      page
+        .locator('.snow-full-tower__poem')
+        .getByText('不及念你一缕思绪。')
     ).toBeVisible();
     await expect(
-      page.getByText('来日为你再登楼。')
+      page
+        .locator('.snow-full-tower__poem')
+        .getByText('来日为你再登楼。')
     ).toBeVisible();
     await expect(
       page.getByRole('heading', {
         name: '作品解读',
       })
     ).toBeVisible();
+    await expect(
+      page.getByText(
+        '创作于：丙申年十一月初九（2016 年 12 月 7 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        '发布于：丙午年六月十二（2026 年 7 月 25 日）'
+      )
+    ).toBeVisible();
+    await expect(
+      page.getByRole('heading', {
+        name: 'AI 解读',
+      })
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        '由 OpenAI Codex 基于作品文本生成'
+      )
+    ).toBeVisible();
+    await expect(
+      page.locator(
+        '.snow-full-tower__interpretation'
+      )
+    ).not.toContainText(forbiddenInterpretationCopy);
+    await expect(
+      page.locator('.poem-ai-reading')
+    ).toContainText('我理解的《雪满楼》');
+    await expect(
+      page.getByRole('link', {
+        name: '返回《枫花雪月》',
+      })
+    ).toHaveAttribute(
+      'href',
+      '/writing/feng-hua-xue-yue/'
+    );
     await expect(
       page.getByRole('heading', {
         name: '版权声明',
@@ -68,9 +110,6 @@ test(
     ).toHaveAttribute(
       'href',
       'mailto:MrFung1231@icloud.com'
-    );
-    await expect(page.locator('body')).not.toContainText(
-      forbiddenInterpretationCopy
     );
   }
 );

@@ -1,0 +1,35 @@
+---
+const {
+  collectionHref,
+  previous,
+  next,
+} = Astro.props;
+---
+
+<nav
+  class="poem-series-nav"
+  aria-label="《枫花雪月》诗集导航"
+>
+  <a
+    class="poem-series-nav__collection"
+    href={collectionHref}
+  >
+    返回《枫花雪月》
+  </a>
+  <div class="poem-series-nav__siblings">
+    {
+      previous && (
+        <a href={previous.href}>
+          上一篇 · {previous.title}
+        </a>
+      )
+    }
+    {
+      next && (
+        <a href={next.href}>
+          下一篇 · {next.title}
+        </a>
+      )
+    }
+  </div>
+</nav>

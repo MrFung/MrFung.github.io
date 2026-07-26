@@ -1,0 +1,110 @@
+@media (prefers-color-scheme: dark) {
+  .poem-ai-reading {
+    color: #ebe5dc;
+    background: #1e1c1a;
+  }
+
+  .poem-ai-reading header {
+    border-bottom-color: rgba(235, 229, 220, 0.18);
+  }
+
+  .poem-ai-reading__byline {
+    color: #c7a77f;
+  }
+
+  .poem-ai-reading__disclaimer {
+    color: #b9b0a6;
+  }
+
+  .poem-ai-reading__body blockquote {
+    color: #d3c5b4;
+    border-left-color: #c7a77f;
+  }
+
+  .poem-ai-reading__trajectory {
+    color: #ddcbb4;
+    border-color: rgba(199, 167, 127, 0.38);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+@media (max-width: 720px) {
+  .poem-date-meta {
+    font-size: 0.8rem;
+    letter-spacing: 0.035em;
+  }
+
+  .poem-date-meta > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .poem-date-meta__basis {
+    grid-column: 2;
+    padding: 6px 0 0;
+  }
+
+  .poem-ai-reading {
+    padding: 88px 0 96px;
+  }
+
+  .poem-ai-reading__inner {
+    width: min(100% - 40px, 760px);
+  }
+
+  .poem-ai-reading header {
+    padding-bottom: 34px;
+  }
+
+  .poem-ai-reading__body {
+    padding-top: 42px;
+    line-height: 1.92;
+  }
+
+  .poem-ai-reading__body h3 {
+    padding-top: 18px;
+  }
+
+  .poem-ai-reading__body blockquote {
+    padding-left: 20px;
+  }
+
+  .poem-ai-reading__trajectory {
+    padding: 20px;
+  }
+
+  .poem-series-nav {
+    padding: 48px 20px;
+  }
+
+  .poem-series-nav__siblings {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .poem-ai-reading,
+  .poem-series-nav {
+    color: #111;
+    background: #fff;
+  }
+
+  .poem-ai-reading {
+    padding: 48px 0;
+  }
+
+  .poem-ai-reading__byline,
+  .poem-ai-reading__disclaimer,
+  .poem-ai-reading__body blockquote,
+  .poem-ai-reading__trajectory {
+    color: #111;
+  }
+
+  .poem-series-nav {
+    padding: 36px 0;
+  }
+
+  .poem-series-nav a {
+    color: #111;
+  }
+}
