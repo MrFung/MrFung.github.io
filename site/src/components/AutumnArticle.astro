@@ -16,6 +16,10 @@ const {
     href: '/writing/nan-qi/',
     title: '难弃',
   },
+  next = {
+    href: '/writing/nian/',
+    title: '念',
+  },
 } = Astro.props;
 const gooseGroups = [
   {
@@ -142,7 +146,7 @@ const leaves = Array.from(
   <PoemSeriesNav
     collectionHref={collectionHref}
     previous={previous}
-    next={null}
+    next={next}
   />
   <section
     class="autumn-poem__copyright"

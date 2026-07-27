@@ -5,9 +5,17 @@
     <description>Full-stack, AICoding, independent apps, and BillLoopr support.</description>
     <link>https://www.mrfung.cn/</link>
     <atom:link href="https://www.mrfung.cn/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 26 Jul 2026 00:00:00 +0800</lastBuildDate>
-    <pubDate>Sun, 26 Jul 2026 00:00:00 +0800</pubDate>
+    <lastBuildDate>Mon, 27 Jul 2026 00:00:00 +0800</lastBuildDate>
+    <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
     <ttl>60</ttl>
+    <item>
+      <title><![CDATA[念]]></title>
+      <author>MrFung1231@icloud.com (郭清枫)</author>
+      <description><![CDATA[天地越辽阔，那一颗尘埃越无法放下。© 郭清枫。保留所有权利。未经授权不得转载或使用。]]></description>
+      <link>https://www.mrfung.cn/zh-Hans/writing/nian/</link>
+      <guid isPermaLink="true">https://www.mrfung.cn/zh-Hans/writing/nian/</guid>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
+    </item>
     <item>
       <title><![CDATA[秋]]></title>
       <author>MrFung1231@icloud.com (郭清枫)</author>
@@ -19,10 +27,10 @@
     <item>
       <title><![CDATA[枫花雪月｜郭清枫原创诗集]]></title>
       <author>MrFung1231@icloud.com (郭清枫)</author>
-      <description><![CDATA[以枫、花、雪、月为意象，收录《雪满楼》《难弃》《秋》等原创诗作。© 郭清枫。保留所有权利。未经授权不得转载或使用。]]></description>
+      <description><![CDATA[以枫、花、雪、月为意象，收录《雪满楼》《难弃》《秋》《念》等原创诗作。© 郭清枫。保留所有权利。未经授权不得转载或使用。]]></description>
       <link>https://www.mrfung.cn/zh-Hans/writing/feng-hua-xue-yue/</link>
       <guid isPermaLink="true">https://www.mrfung.cn/zh-Hans/writing/feng-hua-xue-yue/</guid>
-      <pubDate>Sun, 26 Jul 2026 00:00:00 +0800</pubDate>
+      <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
     </item>
     <item>
       <title><![CDATA[难弃]]></title>

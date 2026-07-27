@@ -1,0 +1,149 @@
+---
+import PoemAiReading from './PoemAiReading.astro';
+import PoemDateMeta from './PoemDateMeta.astro';
+import PoemSeriesNav from './PoemSeriesNav.astro';
+import {
+  NIAN_AI_READING,
+  NIAN_INTERPRETATION,
+  NIAN_META,
+  NIAN_STANZAS,
+} from '../content/nian.mjs';
+import { POETRY_COPYRIGHT } from '../content/poetryShared.mjs';
+
+const {
+  collectionHref = '/writing/feng-hua-xue-yue/',
+  previous = { href: '/writing/autumn/', title: '秋' },
+} = Astro.props;
+const stars = Array.from({ length: 18 }, (_, index) => index + 1);
+const fireflies = Array.from({ length: 7 }, (_, index) => index + 1);
+---
+
+<article class="nian-poem" lang="zh-Hans" dir="ltr">
+  <a class="nian-poem__back poem-top-return" href={collectionHref}>
+    返回《枫花雪月》
+  </a>
+  <header class="nian-poem__hero">
+    <div class="nian-poem__stars" data-nian-stars aria-hidden="true">
+      {
+        stars.map((index) => (
+          <span
+            class={`nian-poem__star nian-poem__star--${index}`}
+          ></span>
+        ))
+      }
+    </div>
+    <div
+      class="nian-poem__fireflies"
+      data-nian-fireflies
+      aria-hidden="true"
+    >
+      {
+        fireflies.map((index) => (
+          <span
+            class={`nian-poem__firefly nian-poem__firefly--${index}`}
+          ></span>
+        ))
+      }
+    </div>
+    <div class="nian-poem__orbits" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div
+      class="nian-poem__water"
+      data-nian-water
+      aria-hidden="true"
+    ></div>
+    <svg
+      class="nian-poem__creature"
+      data-nian-creature
+      aria-hidden="true"
+      viewBox="0 0 620 300"
+    >
+      <path
+        d="M18 210 C105 178 114 72 226 80 C328 87 288 225 416 190 C500 168 512 58 604 44"
+      />
+      <path
+        d="M178 92 C146 48 126 34 92 28 M236 88 C278 42 304 36 350 35 M404 188 C446 224 474 238 530 246"
+      />
+      <path
+        d="M214 90 C228 118 232 138 220 164 M422 186 C392 156 378 132 376 98"
+      />
+    </svg>
+    <div class="nian-poem__hero-copy">
+      <p class="nian-poem__kicker">郭清枫 · 原创诗作</p>
+      <h1>念</h1>
+      <PoemDateMeta dates={NIAN_META.dates} />
+      <p class="nian-poem__hero-line">
+        北溟有异兽，九天伏龙凰，仍不慕万般珠华。
+      </p>
+    </div>
+  </header>
+
+  <section
+    class="nian-poem__poem"
+    aria-labelledby="nian-poem-heading"
+  >
+    <div class="nian-poem__poem-inner">
+      <h2 id="nian-poem-heading">原诗</h2>
+      <div class="nian-poem__stanzas">
+        {
+          NIAN_STANZAS.map((stanza) => (
+            <div class="nian-poem__stanza">
+              {stanza.map((line) => <p>{line}</p>)}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="nian-poem__interpretation"
+    aria-labelledby="nian-interpretation-heading"
+  >
+    <div class="nian-poem__interpretation-inner">
+      <header>
+        <h2 id="nian-interpretation-heading">作品解读</h2>
+        <p>{NIAN_INTERPRETATION.lead}</p>
+      </header>
+      <div class="nian-poem__interpretation-grid">
+        {
+          NIAN_INTERPRETATION.sections.map((section) => (
+            <section>
+              <p class="nian-poem__note-index">
+                {section.index} · {section.eyebrow}
+              </p>
+              <h3>{section.title}</h3>
+              <p>{section.body}</p>
+            </section>
+          ))
+        }
+      </div>
+      <blockquote>{NIAN_INTERPRETATION.closing}</blockquote>
+    </div>
+  </section>
+
+  <PoemAiReading id="nian-ai-reading" reading={NIAN_AI_READING} />
+  <PoemSeriesNav
+    collectionHref={collectionHref}
+    previous={previous}
+    next={null}
+  />
+  <section
+    class="nian-poem__copyright"
+    aria-labelledby="nian-copyright-heading"
+  >
+    <div class="nian-poem__copyright-inner">
+      <h2 id="nian-copyright-heading">版权声明</h2>
+      <p>{POETRY_COPYRIGHT.notice}</p>
+      <p>{POETRY_COPYRIGHT.terms}</p>
+      <p>
+        授权联系：<a
+          href={`mailto:${POETRY_COPYRIGHT.email}`}
+        >
+          {POETRY_COPYRIGHT.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</article>

@@ -128,6 +128,13 @@ test(
   }
 );
 
+test('秋的下一篇是念', async ({ page }) => {
+  await page.goto('/zh-Hans/writing/autumn/');
+  await expect(
+    page.getByRole('link', { name: '下一篇 · 念' })
+  ).toHaveAttribute('href', '/zh-Hans/writing/nian/');
+});
+
 test(
   '秋的 AI 解读按顺序完整展示情绪轨迹',
   async ({ page }) => {
@@ -514,15 +521,25 @@ test(
     const atom = await (
       await page.request.get('/atom.xml')
     ).text();
-    const rssDate =
-      'Sun, 26 Jul 2026 00:00:00 +0800';
-    const atomDate = '2026-07-26T00:00:00+08:00';
-    const newPaths = [
-      '/zh-Hans/writing/autumn/',
-      '/zh-Hans/writing/feng-hua-xue-yue/',
+    const latestRssDate =
+      'Mon, 27 Jul 2026 00:00:00 +0800';
+    const latestAtomDate =
+      '2026-07-27T00:00:00+08:00';
+    const publishedEntries = [
+      {
+        path: '/zh-Hans/writing/autumn/',
+        rssDate: 'Sun, 26 Jul 2026 00:00:00 +0800',
+        atomDate: '2026-07-26T00:00:00+08:00',
+      },
+      {
+        path: '/zh-Hans/writing/feng-hua-xue-yue/',
+        rssDate: latestRssDate,
+        atomDate: latestAtomDate,
+      },
     ];
     const publicationOrder = [
-      ...newPaths,
+      '/zh-Hans/writing/nian/',
+      ...publishedEntries.map(({ path }) => path),
       '/zh-Hans/writing/nan-qi/',
       '/zh-Hans/writing/snow-full-tower/',
     ];
@@ -536,16 +553,16 @@ test(
     );
 
     expect(rssMetadata).toContain(
-      `<lastBuildDate>${rssDate}</lastBuildDate>`
+      `<lastBuildDate>${latestRssDate}</lastBuildDate>`
     );
     expect(rssMetadata).toContain(
-      `<pubDate>${rssDate}</pubDate>`
+      `<pubDate>${latestRssDate}</pubDate>`
     );
     expect(atomMetadata).toContain(
-      `<updated>${atomDate}</updated>`
+      `<updated>${latestAtomDate}</updated>`
     );
 
-    for (const path of newPaths) {
+    for (const { path, rssDate, atomDate } of publishedEntries) {
       const canonicalUrl = `https://www.mrfung.cn${path}`;
       const rssItem = xmlBlockContaining(
         rss,

@@ -1,0 +1,422 @@
+.nian-poem {
+  --nian-ink: #173a42;
+  --nian-night: #0b2430;
+  --nian-deep: #061820;
+  --nian-mist: #dcebea;
+  --nian-moon: #d5bc7e;
+  --nian-star: #c9e8e9;
+  --poem-top-return-color: #173a42;
+  color: #dce9eb;
+  background: var(--nian-deep);
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  overflow: hidden;
+}
+
+.nian-poem :where(a) {
+  color: inherit;
+}
+
+.nian-poem__hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(820px, calc(100svh - 68px));
+  padding: clamp(8rem, 14vw, 11rem) max(6vw, 1.5rem) 6rem;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 74% 22%,
+      rgba(198, 225, 226, 0.35) 0 5%,
+      transparent 18%
+    ),
+    linear-gradient(180deg, #d8e8e7 0, #80aeb3 48%, #2d6972 100%);
+}
+
+.nian-poem__hero-copy {
+  position: relative;
+  z-index: 5;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  color: #153a42;
+}
+
+.nian-poem__kicker,
+.nian-poem__note-index {
+  margin: 0;
+  color: #7c632d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.nian-poem__hero h1 {
+  margin: 1.8rem 0 0;
+  font-size: clamp(6rem, 18vw, 13rem);
+  font-weight: 400;
+  line-height: 0.84;
+}
+
+.nian-poem__hero-line {
+  margin: 2rem 0 0;
+  color: #153a42;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.nian-poem__stars,
+.nian-poem__fireflies,
+.nian-poem__orbits,
+.nian-poem__water,
+.nian-poem__creature {
+  position: absolute;
+  pointer-events: none;
+}
+
+.nian-poem__stars,
+.nian-poem__fireflies {
+  inset: 0;
+}
+
+.nian-poem__star,
+.nian-poem__firefly {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.nian-poem__star {
+  width: 2px;
+  height: 2px;
+  background: var(--nian-star);
+  animation: nian-star-drift 32s linear infinite;
+}
+
+.nian-poem__firefly {
+  width: 5px;
+  height: 5px;
+  background: var(--nian-moon);
+  box-shadow: 0 0 12px var(--nian-moon);
+  animation: nian-firefly-glow 9s ease-in-out infinite;
+}
+
+.nian-poem__star:nth-child(3n + 1) {
+  left: 12%;
+  top: 23%;
+}
+
+.nian-poem__star:nth-child(3n + 2) {
+  left: 51%;
+  top: 15%;
+}
+
+.nian-poem__star:nth-child(3n) {
+  left: 82%;
+  top: 39%;
+}
+
+.nian-poem__star:nth-child(4n) {
+  transform: translate(120px, 240px);
+}
+
+.nian-poem__star:nth-child(5n) {
+  transform: translate(-70px, 410px);
+}
+
+.nian-poem__firefly:nth-child(1) {
+  left: 10%;
+  top: 68%;
+}
+
+.nian-poem__firefly:nth-child(2) {
+  left: 31%;
+  top: 57%;
+  animation-delay: -3s;
+}
+
+.nian-poem__firefly:nth-child(3) {
+  left: 55%;
+  top: 73%;
+  animation-delay: -6s;
+}
+
+.nian-poem__firefly:nth-child(4) {
+  left: 72%;
+  top: 61%;
+  animation-delay: -2s;
+}
+
+.nian-poem__firefly:nth-child(5) {
+  left: 88%;
+  top: 76%;
+  animation-delay: -7s;
+}
+
+.nian-poem__firefly:nth-child(6) {
+  left: 43%;
+  top: 82%;
+  animation-delay: -4s;
+}
+
+.nian-poem__firefly:nth-child(7) {
+  left: 19%;
+  top: 44%;
+  animation-delay: -8s;
+}
+
+.nian-poem__orbits {
+  top: 5%;
+  right: -7%;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+}
+
+.nian-poem__orbits span {
+  position: absolute;
+  border: 1px solid rgba(43, 101, 108, 0.28);
+  border-radius: 50%;
+}
+
+.nian-poem__orbits span:nth-child(1) {
+  inset: 0;
+}
+
+.nian-poem__orbits span:nth-child(2) {
+  inset: 20%;
+}
+
+.nian-poem__orbits span:nth-child(3) {
+  inset: 36%;
+  background: rgba(239, 232, 210, 0.32);
+  box-shadow: 0 0 90px rgba(235, 228, 204, 0.22);
+}
+
+.nian-poem__water {
+  right: -10%;
+  bottom: -15%;
+  left: -10%;
+  height: 48%;
+  border-radius: 50% 50% 0 0;
+  background:
+    repeating-radial-gradient(
+      ellipse at center top,
+      transparent 0 34px,
+      rgba(171, 226, 225, 0.17) 35px 37px,
+      transparent 38px 72px
+    ),
+    linear-gradient(180deg, rgba(35, 111, 116, 0.34), rgba(10, 41, 48, 0.88));
+  transform: perspective(520px) rotateX(58deg);
+  transform-origin: bottom;
+  animation: nian-water-drift 24s ease-in-out infinite alternate;
+}
+
+.nian-poem__creature {
+  top: 22%;
+  right: 8%;
+  z-index: 2;
+  width: min(48vw, 620px);
+  opacity: 0.16;
+  animation: nian-creature-breathe 16s ease-in-out infinite;
+}
+
+.nian-poem__creature path {
+  fill: none;
+  stroke: #1e6670;
+  stroke-width: 3;
+}
+
+.nian-poem__poem {
+  padding: clamp(7rem, 12vw, 10rem) 1.5rem;
+  background:
+    radial-gradient(
+      circle at 50% 0,
+      rgba(114, 196, 201, 0.14),
+      transparent 40%
+    ),
+    #071922;
+}
+
+.nian-poem__poem-inner,
+.nian-poem__interpretation-inner,
+.nian-poem__copyright-inner {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+.nian-poem__poem h2 {
+  margin: 0 0 4rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+}
+
+.nian-poem__stanzas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 9vw, 7rem);
+}
+
+.nian-poem__stanza {
+  font-size: clamp(1.18rem, 1.9vw, 1.55rem);
+  line-height: 2.12;
+  letter-spacing: 0.08em;
+}
+
+.nian-poem__stanza + .nian-poem__stanza {
+  padding-top: 10rem;
+}
+
+.nian-poem__stanza p {
+  margin: 0;
+  color: #dce9eb;
+}
+
+.nian-poem__interpretation {
+  padding: clamp(7rem, 12vw, 10rem) 1.5rem;
+  color: #273c41;
+  background: var(--nian-mist);
+}
+
+.nian-poem__interpretation header {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 3.5rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid rgba(39, 60, 65, 0.22);
+}
+
+.nian-poem__interpretation h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 500;
+}
+
+.nian-poem__interpretation header > p,
+.nian-poem__interpretation-grid p {
+  margin: 0;
+  line-height: 2;
+}
+
+.nian-poem__interpretation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-top: 3.75rem;
+}
+
+.nian-poem__interpretation-grid section {
+  padding-top: 1.5rem;
+  border-top: 2px solid #538b90;
+}
+
+.nian-poem__interpretation-grid h3 {
+  margin: 1.1rem 0 1rem;
+  font-size: 1.3rem;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.nian-poem__interpretation blockquote {
+  margin: 4rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid rgba(39, 60, 65, 0.22);
+  color: #225b62;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.7;
+}
+
+.nian-poem .poem-ai-reading {
+  color: #e1e8e6;
+  background: #132a31;
+}
+
+.nian-poem .poem-ai-reading__byline {
+  color: var(--nian-moon);
+}
+
+.nian-poem .poem-ai-reading__disclaimer {
+  color: #b8c7c5;
+  border-color: rgba(225, 232, 230, 0.18);
+}
+
+.nian-poem .poem-ai-reading__body blockquote {
+  color: #b9d8d8;
+  border-color: #72aeb2;
+}
+
+.nian-poem .poem-ai-reading__body blockquote p {
+  color: #b9d8d8;
+}
+
+.nian-poem .poem-ai-reading__body > p {
+  color: #dce9eb;
+}
+
+.nian-poem .poem-ai-reading__trajectory {
+  color: #c6dcdb;
+  border-color: rgba(114, 174, 178, 0.45);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nian-poem .poem-series-nav,
+.nian-poem__copyright {
+  color: #dce9eb;
+  background: #06151c;
+}
+
+.nian-poem__copyright {
+  padding: clamp(5rem, 9vw, 7rem) 1.5rem;
+  border-top: 1px solid rgba(220, 233, 235, 0.14);
+}
+
+.nian-poem__copyright h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.7rem;
+  font-weight: 550;
+}
+
+.nian-poem__copyright p {
+  color: #dce9eb;
+  line-height: 1.9;
+}
+
+@keyframes nian-star-drift {
+  to {
+    transform: translate3d(22px, -18px, 0);
+  }
+}
+
+@keyframes nian-firefly-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0.12;
+  }
+
+  45% {
+    transform: translate3d(14px, -12px, 0);
+    opacity: 0.68;
+  }
+}
+
+@keyframes nian-water-drift {
+  to {
+    transform:
+      perspective(520px)
+      rotateX(58deg)
+      translate3d(18px, -8px, 0);
+  }
+}
+
+@keyframes nian-creature-breathe {
+  0%,
+  100% {
+    opacity: 0.11;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}

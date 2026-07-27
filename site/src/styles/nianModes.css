@@ -1,0 +1,136 @@
+@media (max-width: 760px) {
+  .nian-poem__hero {
+    min-height: 700px;
+    padding: 8rem 1.5rem 5rem;
+  }
+
+  .nian-poem__orbits {
+    top: 13%;
+    right: -34%;
+    width: 95vw;
+  }
+
+  .nian-poem__creature {
+    top: 18%;
+    right: -18%;
+    width: 78vw;
+  }
+
+  .nian-poem__hero-copy {
+    align-self: end;
+  }
+
+  .nian-poem__stanzas,
+  .nian-poem__interpretation header,
+  .nian-poem__interpretation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nian-poem__stanza + .nian-poem__stanza {
+    margin-top: 4rem;
+    padding-top: 0;
+  }
+
+  .nian-poem__interpretation header {
+    gap: 2rem;
+  }
+
+  .nian-poem__interpretation-grid {
+    gap: 2.5rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .nian-poem {
+    --poem-top-return-color: rgba(220, 233, 235, 0.82);
+    --poem-top-return-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .nian-poem__hero {
+    background:
+      radial-gradient(
+        circle at 74% 22%,
+        rgba(198, 225, 226, 0.28) 0 5%,
+        transparent 18%
+      ),
+      linear-gradient(180deg, #081a27 0, #0c2b37 56%, #13414b 100%);
+  }
+
+  .nian-poem__hero-copy {
+    color: #dce9eb;
+  }
+
+  .nian-poem__kicker {
+    color: #d5bc7e;
+  }
+
+  .nian-poem__hero-line {
+    color: #dce9eb;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.38);
+  }
+
+  .nian-poem__creature path {
+    stroke: #b8e3e5;
+  }
+
+  .nian-poem__orbits span {
+    border-color: rgba(183, 224, 227, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nian-poem__star,
+  .nian-poem__firefly,
+  .nian-poem__water,
+  .nian-poem__creature {
+    animation: none;
+  }
+
+  .nian-poem__star {
+    opacity: 0.55;
+  }
+
+  .nian-poem__firefly {
+    opacity: 0.45;
+  }
+
+  .nian-poem__creature {
+    opacity: 0.16;
+  }
+}
+
+@media print {
+  .mf-static-page:has(> .nian-poem) > .site-nav,
+  .nian-poem ~ .site-footer,
+  .nian-poem__back,
+  .nian-poem__stars,
+  .nian-poem__fireflies,
+  .nian-poem__orbits,
+  .nian-poem__water,
+  .nian-poem__creature {
+    display: none;
+  }
+
+  .nian-poem,
+  .nian-poem__hero,
+  .nian-poem__poem,
+  .nian-poem__interpretation,
+  .nian-poem .poem-ai-reading,
+  .nian-poem .poem-series-nav,
+  .nian-poem__copyright {
+    color: #111;
+    background: #fff;
+  }
+
+  .nian-poem__hero {
+    min-height: 0;
+    padding: 2rem 0;
+  }
+
+  .nian-poem__poem,
+  .nian-poem__interpretation,
+  .nian-poem .poem-ai-reading,
+  .nian-poem__copyright {
+    padding: 2rem 0;
+  }
+}

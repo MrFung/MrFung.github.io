@@ -330,7 +330,7 @@
 .poetry-collection__work-grid {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .poetry-collection__work {
@@ -367,6 +367,20 @@
       155deg,
       rgba(239, 224, 193, 0.8),
       rgba(145, 63, 53, 0.19)
+    );
+}
+
+.poetry-collection__work--moon-night {
+  background:
+    radial-gradient(
+      circle at 80% 12%,
+      rgba(213, 188, 126, 0.5),
+      transparent 28%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(129, 182, 186, 0.65),
+      rgba(26, 79, 88, 0.35)
     );
 }
 
@@ -434,6 +448,12 @@
 
 .poetry-collection__copyright p {
   line-height: 1.85;
+}
+
+.poetry-collection__copyright p:not(
+  .poetry-collection__signature
+) {
+  color: inherit;
 }
 
 .poetry-collection__copyright a {

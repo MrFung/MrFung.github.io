@@ -4,6 +4,7 @@ const {
   featuredHref,
   nanQiHref,
   autumnHref,
+  nianHref,
 } = Astro.props;
 ---
 
@@ -57,6 +58,10 @@ const {
       <a aria-label="秋" href={autumnHref}>
         <span>已发布作品</span>
         <strong>秋</strong>
+      </a>
+      <a aria-label="念" href={nianHref}>
+        <span>已发布作品</span>
+        <strong>念</strong>
       </a>
     </div>
   </div>
@@ -209,7 +214,7 @@ const {
 
   .poetry-collection-teaser__other-works {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 

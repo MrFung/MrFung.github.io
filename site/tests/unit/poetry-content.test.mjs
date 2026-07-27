@@ -11,6 +11,7 @@ import {
   POETRY_COLLECTION_ENTRIES,
   POETRY_COLLECTION_META,
 } from '../../src/content/poetryCollection.mjs';
+import { NIAN_META } from '../../src/content/nian.mjs';
 import {
   POETRY_AI_DISCLOSURE,
   POETRY_COPYRIGHT,
@@ -59,8 +60,10 @@ test('枫花雪月固定雪满楼为卷首代表作', () => {
   assert.equal(POETRY_COLLECTION_META.path, '/writing/feng-hua-xue-yue/');
   assert.deepEqual(
     POETRY_COLLECTION_ENTRIES.map(({ slug }) => slug),
-    ['snow-full-tower', 'nan-qi', 'autumn']
+    ['snow-full-tower', 'nan-qi', 'autumn', 'nian']
   );
   assert.equal(POETRY_COLLECTION_ENTRIES[0].featured, true);
   assert.equal(POETRY_COLLECTION_ENTRIES[0].role, '卷首代表作');
+  assert.equal(POETRY_COLLECTION_ENTRIES[3].meta, NIAN_META);
+  assert.equal(POETRY_COLLECTION_ENTRIES[3].tone, 'moon-night');
 });

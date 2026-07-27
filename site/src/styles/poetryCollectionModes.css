@@ -173,6 +173,10 @@
     );
   }
 
+  .poetry-collection__work--moon-night {
+    background: linear-gradient(155deg, #24434b, #132c34);
+  }
+
   .poetry-collection__copyright {
     background: #101b1e;
   }

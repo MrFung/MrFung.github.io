@@ -32,6 +32,10 @@ const teaserWorks = [
     name: '秋',
     path: '/writing/autumn/',
   },
+  {
+    name: '念',
+    path: '/writing/nian/',
+  },
 ];
 
 test.use({ javaScriptEnabled: false });
@@ -271,9 +275,22 @@ test(
       '丙午年六月十三（2026 年 7 月 26 日）'
     );
 
+    const nian = page.locator(
+      '.poetry-collection__work--moon-night'
+    );
+    await expect(nian).toContainText(
+      '乙未年二月初十（2015 年 3 月 29 日）'
+    );
+    await expect(nian).toContainText(
+      '丙午年六月十四（2026 年 7 月 27 日）'
+    );
+
     const copyright = page.locator(
       '.poetry-collection__copyright'
     );
+    await expect(
+      copyright.locator('h2 + p')
+    ).toHaveCSS('color', 'rgb(231, 238, 238)');
     await expect(copyright).toContainText(
       '本作品为郭清枫原创。除法律法规另有规定外，未经作者事先书面授权'
     );
@@ -562,7 +579,7 @@ test(
 );
 
 test(
-  'sitemap 完整收录枫花雪月与秋的十二种语言地址且没有重复',
+  'sitemap 完整收录枫花雪月、秋与念的十二种语言地址且没有重复',
   async ({ page }) => {
     const sitemap = await (
       await page.request.get('/sitemap.txt')
@@ -576,6 +593,7 @@ test(
     for (const routePath of [
       '/writing/feng-hua-xue-yue/',
       '/writing/autumn/',
+      '/writing/nian/',
     ]) {
       const expectedUrls = locales.map(
         (locale) =>
@@ -589,3 +607,28 @@ test(
     }
   }
 );
+
+test('订阅源以念为最新诗作', async ({ page }) => {
+  const rss = await (await page.request.get('/rss.xml')).text();
+  const atom = await (await page.request.get('/atom.xml')).text();
+  const path = '/zh-Hans/writing/nian/';
+
+  expect(rss).toContain(
+    '<lastBuildDate>Mon, 27 Jul 2026 00:00:00 +0800</lastBuildDate>'
+  );
+  expect(atom).toContain(
+    '<updated>2026-07-27T00:00:00+08:00</updated>'
+  );
+  expect(rss.indexOf(path)).toBeLessThan(
+    rss.indexOf('/zh-Hans/writing/autumn/')
+  );
+  expect(atom.indexOf(path)).toBeLessThan(
+    atom.indexOf('/zh-Hans/writing/autumn/')
+  );
+  expect(rss).toContain(
+    '© 郭清枫。保留所有权利。未经授权不得转载或使用。'
+  );
+  expect(atom).toContain(
+    '<rights>© 郭清枫。保留所有权利。未经授权不得转载或使用。</rights>'
+  );
+});

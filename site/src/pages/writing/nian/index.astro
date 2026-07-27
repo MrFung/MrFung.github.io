@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../components/BaseLayout.astro';
+import NianArticle from '../../../components/NianArticle.astro';
+import { NIAN_META } from '../../../content/nian.mjs';
+import nianCss from '../../../styles/nian.css?inline';
+import nianModesCss from '../../../styles/nianModes.css?inline';
+import poetryEditorialCss from '../../../styles/poetryEditorial.css?inline';
+import poetryEditorialModesCss from '../../../styles/poetryEditorialModes.css?inline';
+---
+
+<BaseLayout
+  title={`${NIAN_META.title} - ${NIAN_META.author}`}
+  description={NIAN_META.description}
+  inlineStyles={[
+    {
+      id: 'nian',
+      css: `${nianCss}\n${nianModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
+    },
+  ]}
+>
+  <NianArticle
+    collectionHref="/writing/feng-hua-xue-yue/"
+    previous={{ href: '/writing/autumn/', title: '秋' }}
+  />
+</BaseLayout>
