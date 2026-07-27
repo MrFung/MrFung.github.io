@@ -330,7 +330,7 @@
 .poetry-collection__work-grid {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .poetry-collection__work {
@@ -381,6 +381,20 @@
       155deg,
       rgba(129, 182, 186, 0.65),
       rgba(26, 79, 88, 0.35)
+    );
+}
+
+.poetry-collection__work--snow-stop {
+  background:
+    radial-gradient(
+      circle at 82% 10%,
+      rgba(238, 244, 241, 0.72),
+      transparent 30%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(140, 167, 175, 0.58),
+      rgba(39, 70, 82, 0.26)
     );
 }
 

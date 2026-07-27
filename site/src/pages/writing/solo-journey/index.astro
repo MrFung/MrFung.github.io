@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../components/BaseLayout.astro';
+import SoloJourneyArticle from '../../../components/SoloJourneyArticle.astro';
+import { SOLO_JOURNEY_META } from '../../../content/soloJourney.mjs';
+import poetryEditorialCss from '../../../styles/poetryEditorial.css?inline';
+import poetryEditorialModesCss from '../../../styles/poetryEditorialModes.css?inline';
+import soloJourneyCss from '../../../styles/soloJourney.css?inline';
+import soloJourneyModesCss from '../../../styles/soloJourneyModes.css?inline';
+---
+
+<BaseLayout
+  title={`${SOLO_JOURNEY_META.title} - ${SOLO_JOURNEY_META.author}`}
+  description={SOLO_JOURNEY_META.description}
+  inlineStyles={[
+    {
+      id: 'solo-journey',
+      css: `${soloJourneyCss}\n${soloJourneyModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
+    },
+  ]}
+>
+  <SoloJourneyArticle
+    collectionHref="/writing/feng-hua-xue-yue/"
+    previous={{
+      href: '/writing/autumn/',
+      title: '秋',
+    }}
+    next={{
+      href: '/writing/nian/',
+      title: '念',
+    }}
+  />
+</BaseLayout>

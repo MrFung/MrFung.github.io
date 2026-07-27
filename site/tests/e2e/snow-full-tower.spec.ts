@@ -326,11 +326,11 @@ for (const locale of locales) {
       );
       await expect(
         seriesNav.getByRole('link', {
-          name: '下一篇 · 难弃',
+          name: '下一篇 · 秋',
         })
       ).toHaveAttribute(
         'href',
-        `/${locale}/writing/nan-qi/`
+        `/${locale}/writing/autumn/`
       );
     }
   );

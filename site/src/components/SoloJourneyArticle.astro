@@ -1,0 +1,171 @@
+---
+import PoemAiReading from './PoemAiReading.astro';
+import PoemDateMeta from './PoemDateMeta.astro';
+import PoemSeriesNav from './PoemSeriesNav.astro';
+import {
+  SOLO_JOURNEY_AI_READING,
+  SOLO_JOURNEY_INTERPRETATION,
+  SOLO_JOURNEY_LINES,
+  SOLO_JOURNEY_META,
+} from '../content/soloJourney.mjs';
+import { POETRY_COPYRIGHT } from '../content/poetryShared.mjs';
+
+const {
+  collectionHref = '/writing/feng-hua-xue-yue/',
+  previous = {
+    href: '/writing/autumn/',
+    title: '秋',
+  },
+  next = {
+    href: '/writing/nian/',
+    title: '念',
+  },
+} = Astro.props;
+const snowflakes = Array.from(
+  { length: 12 },
+  (_, index) => index + 1
+);
+---
+
+<article
+  class="solo-journey-poem"
+  lang="zh-Hans"
+  dir="ltr"
+>
+  <a
+    class="solo-journey-poem__back poem-top-return"
+    href={collectionHref}
+  >
+    返回《枫花雪月》
+  </a>
+  <header class="solo-journey-poem__hero">
+    <div
+      class="solo-journey-poem__snow"
+      data-solo-journey-snow
+      aria-hidden="true"
+    >
+      {
+        snowflakes.map((index) => (
+          <span
+            class={`solo-journey-poem__snowflake solo-journey-poem__snowflake--${index}`}
+          ></span>
+        ))
+      }
+    </div>
+    <div
+      class="solo-journey-poem__road"
+      data-solo-journey-road
+      aria-hidden="true"
+    ></div>
+    <div
+      class="solo-journey-poem__vehicle-light"
+      data-solo-journey-light
+      aria-hidden="true"
+    ></div>
+    <div
+      class="solo-journey-poem__stop"
+      data-solo-journey-stop
+      aria-hidden="true"
+    >
+      <span class="solo-journey-poem__stop-sign">
+        旧站
+      </span>
+      <span class="solo-journey-poem__route">
+        三月 · 雪<br />此站已更名<br />下一站：归途
+      </span>
+    </div>
+    <div class="solo-journey-poem__hero-copy">
+      <p class="solo-journey-poem__kicker">
+        郭清枫 · 原创诗作
+      </p>
+      <h1 aria-label="一个人的旅行">
+        一个人的<br />旅行
+      </h1>
+      <PoemDateMeta dates={SOLO_JOURNEY_META.dates} />
+      <p class="solo-journey-poem__hero-line">
+        站点已经换了，人也坐过了站；真正错过的，却是再也回不去的时间。
+      </p>
+    </div>
+  </header>
+
+  <section
+    class="solo-journey-poem__poem"
+    aria-labelledby="solo-journey-poem-heading"
+  >
+    <div class="solo-journey-poem__poem-inner">
+      <h2 id="solo-journey-poem-heading">原诗</h2>
+      <div class="solo-journey-poem__lines">
+        {
+          SOLO_JOURNEY_LINES.map((line) => (
+            <p>{line}</p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="solo-journey-poem__interpretation"
+    aria-labelledby="solo-journey-interpretation-heading"
+  >
+    <div
+      class="solo-journey-poem__interpretation-inner"
+    >
+      <header>
+        <h2 id="solo-journey-interpretation-heading">
+          作品解读
+        </h2>
+        <p>{SOLO_JOURNEY_INTERPRETATION.lead}</p>
+      </header>
+      <div
+        class="solo-journey-poem__interpretation-grid"
+      >
+        {
+          SOLO_JOURNEY_INTERPRETATION.sections.map(
+            (section) => (
+              <section>
+                <p class="solo-journey-poem__note-index">
+                  {section.index} · {section.eyebrow}
+                </p>
+                <h3>{section.title}</h3>
+                <p>{section.body}</p>
+              </section>
+            )
+          )
+        }
+      </div>
+      <blockquote>
+        {SOLO_JOURNEY_INTERPRETATION.closing}
+      </blockquote>
+    </div>
+  </section>
+
+  <PoemAiReading
+    id="solo-journey-ai-reading"
+    reading={SOLO_JOURNEY_AI_READING}
+  />
+  <PoemSeriesNav
+    collectionHref={collectionHref}
+    previous={previous}
+    next={next}
+  />
+  <section
+    class="solo-journey-poem__copyright"
+    aria-labelledby="solo-journey-copyright-heading"
+  >
+    <div class="solo-journey-poem__copyright-inner">
+      <h2 id="solo-journey-copyright-heading">
+        版权声明
+      </h2>
+      <p>{POETRY_COPYRIGHT.notice}</p>
+      <p>{POETRY_COPYRIGHT.terms}</p>
+      <p>
+        授权联系：<a
+          href={`mailto:${POETRY_COPYRIGHT.email}`}
+        >
+          {POETRY_COPYRIGHT.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</article>

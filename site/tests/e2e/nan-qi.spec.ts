@@ -314,20 +314,17 @@ for (const locale of locales) {
       );
       await expect(
         seriesNav.getByRole('link', {
-          name: '上一篇 · 雪满楼',
+          name: '上一篇 · 念',
         })
       ).toHaveAttribute(
         'href',
-        `/${locale}/writing/snow-full-tower/`
+        `/${locale}/writing/nian/`
       );
       await expect(
         seriesNav.getByRole('link', {
-          name: '下一篇 · 秋',
+          name: /^下一篇/,
         })
-      ).toHaveAttribute(
-        'href',
-        `/${locale}/writing/autumn/`
-      );
+      ).toHaveCount(0);
     }
   );
 }

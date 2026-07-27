@@ -1,6 +1,7 @@
 import { AUTUMN_META } from './autumn.mjs';
 import { NAN_QI_META } from './nanQi.mjs';
 import { NIAN_META } from './nian.mjs';
+import { SOLO_JOURNEY_META } from './soloJourney.mjs';
 import { SNOW_FULL_TOWER_META } from './snowFullTower.mjs';
 
 export const POETRY_COLLECTION_META = Object.freeze({
@@ -20,13 +21,6 @@ export const POETRY_COLLECTION_ENTRIES = Object.freeze([
     tone: 'snow',
   }),
   Object.freeze({
-    slug: 'nan-qi',
-    meta: NAN_QI_META,
-    featured: false,
-    role: '诗作',
-    tone: 'water',
-  }),
-  Object.freeze({
     slug: 'autumn',
     meta: AUTUMN_META,
     featured: false,
@@ -34,10 +28,24 @@ export const POETRY_COLLECTION_ENTRIES = Object.freeze([
     tone: 'autumn',
   }),
   Object.freeze({
+    slug: 'solo-journey',
+    meta: SOLO_JOURNEY_META,
+    featured: false,
+    role: '诗作',
+    tone: 'snow-stop',
+  }),
+  Object.freeze({
     slug: 'nian',
     meta: NIAN_META,
     featured: false,
     role: '诗作',
     tone: 'moon-night',
+  }),
+  Object.freeze({
+    slug: 'nan-qi',
+    meta: NAN_QI_META,
+    featured: false,
+    role: '诗作',
+    tone: 'water',
   }),
 ]);

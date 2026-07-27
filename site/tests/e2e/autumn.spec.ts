@@ -128,11 +128,26 @@ test(
   }
 );
 
-test('秋的下一篇是念', async ({ page }) => {
+test('秋按创作日期连接雪满楼和一个人的旅行', async ({
+  page,
+}) => {
   await page.goto('/zh-Hans/writing/autumn/');
   await expect(
-    page.getByRole('link', { name: '下一篇 · 念' })
-  ).toHaveAttribute('href', '/zh-Hans/writing/nian/');
+    page.getByRole('link', {
+      name: '上一篇 · 雪满楼',
+    })
+  ).toHaveAttribute(
+    'href',
+    '/zh-Hans/writing/snow-full-tower/'
+  );
+  await expect(
+    page.getByRole('link', {
+      name: '下一篇 · 一个人的旅行',
+    })
+  ).toHaveAttribute(
+    'href',
+    '/zh-Hans/writing/solo-journey/'
+  );
 });
 
 test(
@@ -469,11 +484,19 @@ for (const locale of locales) {
       );
       await expect(
         page.getByRole('link', {
-          name: '上一篇 · 难弃',
+          name: '上一篇 · 雪满楼',
         })
       ).toHaveAttribute(
         'href',
-        `/${locale}/writing/nan-qi/`
+        `/${locale}/writing/snow-full-tower/`
+      );
+      await expect(
+        page.getByRole('link', {
+          name: '下一篇 · 一个人的旅行',
+        })
+      ).toHaveAttribute(
+        'href',
+        `/${locale}/writing/solo-journey/`
       );
     }
   );

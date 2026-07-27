@@ -1,0 +1,438 @@
+.solo-journey-poem {
+  --solo-ink: #20343d;
+  --solo-night: #10212a;
+  --solo-deep: #091820;
+  --solo-mist: #e6e8e3;
+  --solo-snow: #edf2ef;
+  --solo-signal: #9b7145;
+  --poem-top-return-color: #20343d;
+  color: #e7eeeb;
+  background: var(--solo-deep);
+  font-family:
+    "Songti SC",
+    "STSong",
+    "Noto Serif CJK SC",
+    serif;
+  overflow: hidden;
+}
+
+.solo-journey-poem :where(a) {
+  color: inherit;
+}
+
+.solo-journey-poem__hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(820px, calc(100svh - 68px));
+  padding: clamp(8rem, 14vw, 11rem) max(6vw, 1.5rem)
+    6rem;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(238, 243, 239, 0.94) 0 43%,
+      rgba(187, 202, 204, 0.48) 72%,
+      rgba(118, 141, 148, 0.66)
+    ),
+    linear-gradient(
+      155deg,
+      #edf0eb,
+      #aabdc0 56%,
+      #708b94
+    );
+}
+
+.solo-journey-poem__hero-copy {
+  position: relative;
+  z-index: 5;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  color: var(--solo-ink);
+}
+
+.solo-journey-poem__kicker,
+.solo-journey-poem__note-index {
+  margin: 0;
+  color: var(--solo-signal);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.solo-journey-poem__hero h1 {
+  margin: 1.8rem 0 0;
+  font-size: clamp(4.2rem, 11vw, 8.8rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+}
+
+.solo-journey-poem__hero-line {
+  max-width: 39rem;
+  margin: 2rem 0 0;
+  color: var(--solo-ink);
+  font-size: clamp(1.02rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0.08em;
+}
+
+.solo-journey-poem__snow,
+.solo-journey-poem__road,
+.solo-journey-poem__vehicle-light,
+.solo-journey-poem__stop {
+  position: absolute;
+  pointer-events: none;
+}
+
+.solo-journey-poem__snow {
+  inset: 0;
+  z-index: 3;
+}
+
+.solo-journey-poem__snowflake {
+  position: absolute;
+  top: -8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--solo-snow);
+  box-shadow: 0 0 7px rgba(237, 242, 239, 0.4);
+  animation: solo-journey-snow-fall 16s linear infinite;
+}
+
+.solo-journey-poem__snowflake--1 {
+  left: 4%;
+  animation-delay: -9s;
+}
+
+.solo-journey-poem__snowflake--2 {
+  left: 13%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -2s;
+}
+
+.solo-journey-poem__snowflake--3 {
+  left: 23%;
+  animation-delay: -13s;
+}
+
+.solo-journey-poem__snowflake--4 {
+  left: 34%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -6s;
+}
+
+.solo-journey-poem__snowflake--5 {
+  left: 44%;
+  animation-delay: -15s;
+}
+
+.solo-journey-poem__snowflake--6 {
+  left: 53%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -4s;
+}
+
+.solo-journey-poem__snowflake--7 {
+  left: 61%;
+  animation-delay: -11s;
+}
+
+.solo-journey-poem__snowflake--8 {
+  left: 69%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -1s;
+}
+
+.solo-journey-poem__snowflake--9 {
+  left: 77%;
+  animation-delay: -8s;
+}
+
+.solo-journey-poem__snowflake--10 {
+  left: 84%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -14s;
+}
+
+.solo-journey-poem__snowflake--11 {
+  left: 91%;
+  animation-delay: -5s;
+}
+
+.solo-journey-poem__snowflake--12 {
+  left: 97%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -12s;
+}
+
+.solo-journey-poem__road {
+  z-index: 1;
+  right: -12%;
+  bottom: -9%;
+  width: 67%;
+  height: 46%;
+  transform: rotate(-3deg);
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0 45%,
+      rgba(222, 232, 230, 0.48) 46% 47%,
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0 63%,
+      rgba(222, 232, 230, 0.24) 64% 65%,
+      transparent 66%
+    ),
+    #3c515a;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  clip-path: polygon(24% 0, 77% 0, 100% 100%, 0 100%);
+}
+
+.solo-journey-poem__vehicle-light {
+  z-index: 2;
+  right: -14%;
+  bottom: 24%;
+  width: 28%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 206, 143, 0.76),
+    transparent
+  );
+  filter: blur(2px);
+  animation: solo-journey-light-pass 18s ease-in-out
+    infinite;
+}
+
+.solo-journey-poem__stop {
+  z-index: 4;
+  top: 15%;
+  right: max(7%, calc((100% - 1180px) / 2));
+  width: 220px;
+  height: 65%;
+  border-left: 5px solid rgba(48, 68, 77, 0.8);
+}
+
+.solo-journey-poem__stop-sign {
+  position: absolute;
+  top: 0;
+  left: -63px;
+  display: grid;
+  width: 120px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 8px solid rgba(42, 60, 69, 0.94);
+  border-radius: 50%;
+  color: #20343d;
+  background: #eef0e9;
+  box-shadow: 0 0 0 2px rgba(238, 240, 233, 0.64);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.solo-journey-poem__route {
+  position: absolute;
+  top: 150px;
+  left: -5px;
+  display: block;
+  width: 220px;
+  padding: 18px 20px;
+  border: 1px solid rgba(232, 238, 236, 0.3);
+  color: #e7ecea;
+  background: rgba(24, 45, 54, 0.9);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.solo-journey-poem__poem {
+  padding: clamp(7rem, 12vw, 10rem) 1.5rem;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 18%,
+      rgba(164, 193, 201, 0.07) 18% 18.2%,
+      transparent 18.2%
+    ),
+    var(--solo-night);
+}
+
+.solo-journey-poem__poem-inner,
+.solo-journey-poem__interpretation-inner,
+.solo-journey-poem__copyright-inner {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+.solo-journey-poem__poem-inner {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 0.45fr) minmax(300px, 1fr);
+  gap: clamp(3rem, 9vw, 7rem);
+}
+
+.solo-journey-poem__poem h2 {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+}
+
+.solo-journey-poem__lines {
+  font-size: clamp(1.14rem, 1.8vw, 1.46rem);
+  line-height: 2.08;
+  letter-spacing: 0.07em;
+}
+
+.solo-journey-poem__lines p {
+  margin: 0;
+  color: #e7eeeb;
+}
+
+.solo-journey-poem__interpretation {
+  padding: clamp(7rem, 12vw, 10rem) 1.5rem;
+  color: #273c41;
+  background: var(--solo-mist);
+}
+
+.solo-journey-poem__interpretation header {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 3.5rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid rgba(39, 60, 65, 0.22);
+}
+
+.solo-journey-poem__interpretation h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 500;
+}
+
+.solo-journey-poem__interpretation header > p,
+.solo-journey-poem__interpretation-grid p {
+  margin: 0;
+  line-height: 2;
+}
+
+.solo-journey-poem__interpretation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin-top: 3.75rem;
+}
+
+.solo-journey-poem__interpretation-grid section {
+  padding-top: 1.5rem;
+  border-top: 2px solid #5d858a;
+}
+
+.solo-journey-poem__interpretation-grid h3 {
+  margin: 1.1rem 0 1rem;
+  font-size: 1.3rem;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.solo-journey-poem__interpretation blockquote {
+  margin: 4rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid rgba(39, 60, 65, 0.22);
+  color: #285e65;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.7;
+}
+
+.solo-journey-poem .poem-ai-reading {
+  color: #e6edeb;
+  background: #1a2c34;
+}
+
+.solo-journey-poem .poem-ai-reading__byline {
+  color: #d2ad7a;
+}
+
+.solo-journey-poem .poem-ai-reading__disclaimer {
+  color: #bac8c6;
+  border-color: rgba(230, 237, 235, 0.18);
+}
+
+.solo-journey-poem .poem-ai-reading__body > p,
+.solo-journey-poem .poem-ai-reading__body blockquote p {
+  color: #e7eeeb;
+}
+
+.solo-journey-poem .poem-ai-reading__body blockquote {
+  color: #c3d9d8;
+  border-color: #78a6aa;
+}
+
+.solo-journey-poem .poem-series-nav,
+.solo-journey-poem__copyright {
+  color: #e7eeeb;
+  background: var(--solo-deep);
+}
+
+.solo-journey-poem__copyright {
+  padding: clamp(5rem, 9vw, 7rem) 1.5rem;
+  border-top: 1px solid rgba(231, 238, 235, 0.14);
+}
+
+.solo-journey-poem__copyright h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.7rem;
+  font-weight: 550;
+}
+
+.solo-journey-poem__copyright p {
+  color: #e7eeeb;
+  line-height: 1.9;
+}
+
+@keyframes solo-journey-snow-fall {
+  to {
+    transform: translate3d(-70px, 112vh, 0);
+    opacity: 0.2;
+  }
+}
+
+@keyframes solo-journey-light-pass {
+  0%,
+  72%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  82% {
+    transform: translateX(-128vw);
+    opacity: 0.72;
+  }
+}

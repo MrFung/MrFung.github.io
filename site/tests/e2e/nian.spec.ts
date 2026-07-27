@@ -196,8 +196,21 @@ for (const locale of locales) {
       `/${locale}/writing/feng-hua-xue-yue/`
     );
     await expect(
-      page.getByRole('link', { name: '上一篇 · 秋' })
-    ).toHaveAttribute('href', `/${locale}/writing/autumn/`);
+      page.getByRole('link', {
+        name: '上一篇 · 一个人的旅行',
+      })
+    ).toHaveAttribute(
+      'href',
+      `/${locale}/writing/solo-journey/`
+    );
+    await expect(
+      page.getByRole('link', {
+        name: '下一篇 · 难弃',
+      })
+    ).toHaveAttribute(
+      'href',
+      `/${locale}/writing/nan-qi/`
+    );
   });
 }
 

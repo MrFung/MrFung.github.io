@@ -8,12 +8,14 @@ import NanQiArticle from './NanQiArticle.astro';
 import NianArticle from './NianArticle.astro';
 import PoetryCollectionArticle from './PoetryCollectionArticle.astro';
 import PoetryCollectionTeaser from './PoetryCollectionTeaser.astro';
+import SoloJourneyArticle from './SoloJourneyArticle.astro';
 import SnowFullTowerArticle from './SnowFullTowerArticle.astro';
 import { AUTUMN_META } from '../content/autumn.mjs';
 import { KMP_ARTICLE_META } from '../content/kmpThreePlatformPerformance.mjs';
 import { NAN_QI_META } from '../content/nanQi.mjs';
 import { NIAN_META } from '../content/nian.mjs';
 import { POETRY_COLLECTION_META } from '../content/poetryCollection.mjs';
+import { SOLO_JOURNEY_META } from '../content/soloJourney.mjs';
 import { SNOW_FULL_TOWER_META } from '../content/snowFullTower.mjs';
 import { getMessages } from '../i18n/messages/index.mjs';
 import { localizedPath } from '../i18n/languages.mjs';
@@ -30,6 +32,8 @@ import poetryCollectionCss from '../styles/poetryCollection.css?inline';
 import poetryCollectionModesCss from '../styles/poetryCollectionModes.css?inline';
 import snowFullTowerCss from '../styles/snowFullTower.css?inline';
 import snowFullTowerModesCss from '../styles/snowFullTowerModes.css?inline';
+import soloJourneyCss from '../styles/soloJourney.css?inline';
+import soloJourneyModesCss from '../styles/soloJourneyModes.css?inline';
 
 const { locale, routePath } = Astro.props;
 const messages = getMessages(locale);
@@ -44,6 +48,8 @@ const isSelfArticle = routePath === '/writing/self-introduction/';
 const isMonsterSunArticle = routePath === '/writing/monster-sun-station-design/';
 const isKmpArticle = routePath === '/writing/kmp-three-platform-performance/';
 const isPoetryCollection = routePath === POETRY_COLLECTION_META.path;
+const isSoloJourneyArticle =
+  routePath === SOLO_JOURNEY_META.path;
 const isNianArticle = routePath === NIAN_META.path;
 const isAutumnArticle = routePath === AUTUMN_META.path;
 const isNanQiArticle = routePath === NAN_QI_META.path;
@@ -53,6 +59,8 @@ const isPrivacy = routePath.endsWith('/privacy/');
 const isSupport = routePath.endsWith('/support/');
 const title = isPoetryCollection
   ? `${POETRY_COLLECTION_META.title} - ${POETRY_COLLECTION_META.author}`
+  : isSoloJourneyArticle
+  ? `${SOLO_JOURNEY_META.title} - ${SOLO_JOURNEY_META.author}`
   : isNianArticle
   ? `${NIAN_META.title} - ${NIAN_META.author}`
   : isAutumnArticle
@@ -76,6 +84,8 @@ const title = isPoetryCollection
               : `${isPrivacy ? app.privacy.title : isSupport ? app.support.title : appName} - MrFung`;
 const description = isPoetryCollection
   ? POETRY_COLLECTION_META.summary
+  : isSoloJourneyArticle
+  ? SOLO_JOURNEY_META.description
   : isNianArticle
   ? NIAN_META.description
   : isAutumnArticle
@@ -107,6 +117,12 @@ const inlineStyles = [
     ? [{
         id: 'autumn',
         css: `${autumnCss}\n${autumnModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
+      }]
+    : []),
+  ...(isSoloJourneyArticle
+    ? [{
+        id: 'solo-journey',
+        css: `${soloJourneyCss}\n${soloJourneyModesCss}\n${poetryEditorialCss}\n${poetryEditorialModesCss}`,
       }]
     : []),
   ...(isNianArticle
@@ -141,19 +157,20 @@ const inlineStyles = [
       <div class="hero-tag-grid">{messages.site.home.highlights.map((item) => <span>{item}</span>)}</div>
       <div class="mf-actions"><a class="button primary" href={localizedPath(locale, '/apps/')}>{messages.site.home.actions.apps}</a><a class="button" href={localizedPath(locale, '/writing/')}>{messages.site.home.actions.writing}</a><a class="button" href={localizedPath(locale, '/about/')}>{messages.site.home.actions.about}</a></div>
     </Hero>
-    <main><section class="section"><div class="section-heading"><h2>{messages.site.home.directoryTitle}</h2></div><div class="feature-grid">{messages.site.home.cards.map((card, index) => <article class="feature"><div><small>{card.eyebrow}</small><h3>{card.title}</h3><p>{card.body}</p></div><a href={localizedPath(locale, index === 1 ? '/writing/' : '/apps/')}>{card.action}</a></article>)}</div></section><section class="section"><div class="section-heading"><h2>{messages.site.home.writingTitle}</h2></div><div class="writing-list"><PoetryCollectionTeaser collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} featuredHref={localizedPath(locale, '/writing/snow-full-tower/')} nanQiHref={localizedPath(locale, '/writing/nan-qi/')} autumnHref={localizedPath(locale, '/writing/autumn/')} nianHref={localizedPath(locale, '/writing/nian/')} /><article class="article-card"><div><span class="lang-label">Technology · KMP</span><h3 lang="zh-Hans">{KMP_ARTICLE_META.title}</h3><p lang="zh-Hans">{kmpSummary}</p></div><a href={localizedPath(locale, '/writing/kmp-three-platform-performance/')}>{messages.site.home.read}</a></article><article class="article-card"><div><span class="lang-label">Interior Design</span><h3 lang="zh-Hans">{monsterSunTitle}</h3><p lang="zh-Hans">{monsterSunSummary}</p></div><a href={localizedPath(locale, '/writing/monster-sun-station-design/')}>{messages.site.home.read}</a></article><article class="article-card"><div><span class="lang-label">{messages.site.home.articleLabel}</span><h3 lang="zh-Hans">{articleTitle}</h3><p>{articleSummary}</p></div><a href={localizedPath(locale, '/writing/self-introduction/')}>{messages.site.home.read}</a></article></div></section></main>
+    <main><section class="section"><div class="section-heading"><h2>{messages.site.home.directoryTitle}</h2></div><div class="feature-grid">{messages.site.home.cards.map((card, index) => <article class="feature"><div><small>{card.eyebrow}</small><h3>{card.title}</h3><p>{card.body}</p></div><a href={localizedPath(locale, index === 1 ? '/writing/' : '/apps/')}>{card.action}</a></article>)}</div></section><section class="section"><div class="section-heading"><h2>{messages.site.home.writingTitle}</h2></div><div class="writing-list"><PoetryCollectionTeaser collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} featuredHref={localizedPath(locale, '/writing/snow-full-tower/')} nanQiHref={localizedPath(locale, '/writing/nan-qi/')} autumnHref={localizedPath(locale, '/writing/autumn/')} nianHref={localizedPath(locale, '/writing/nian/')} soloJourneyHref={localizedPath(locale, '/writing/solo-journey/')} /><article class="article-card"><div><span class="lang-label">Technology · KMP</span><h3 lang="zh-Hans">{KMP_ARTICLE_META.title}</h3><p lang="zh-Hans">{kmpSummary}</p></div><a href={localizedPath(locale, '/writing/kmp-three-platform-performance/')}>{messages.site.home.read}</a></article><article class="article-card"><div><span class="lang-label">Interior Design</span><h3 lang="zh-Hans">{monsterSunTitle}</h3><p lang="zh-Hans">{monsterSunSummary}</p></div><a href={localizedPath(locale, '/writing/monster-sun-station-design/')}>{messages.site.home.read}</a></article><article class="article-card"><div><span class="lang-label">{messages.site.home.articleLabel}</span><h3 lang="zh-Hans">{articleTitle}</h3><p>{articleSummary}</p></div><a href={localizedPath(locale, '/writing/self-introduction/')}>{messages.site.home.read}</a></article></div></section></main>
   </>}
   {isApps && <><header class="page-intro"><div class="section"><h1>{messages.site.apps.title}</h1><p>{messages.site.apps.intro}</p></div></header><main class="section"><div class="section-heading"><h2>{messages.site.apps.directoryTitle}</h2></div><div class="feature-grid">{[['BillLoopr', messages.site.apps.billloopr, '/billloopr/'], ['RosterSlate', messages.site.apps.rosterslate, '/rosterslate/']].map(([name, body, path]) => <article class="feature"><div><h3>{name}</h3><p>{body}</p></div><p><a href={localizedPath(locale, path)}>{name}</a> · <a href={localizedPath(locale, `${path}privacy/`)}>{messages.site.apps.privacy}</a> · <a href={localizedPath(locale, `${path}support/`)}>{messages.site.apps.support}</a></p></article>)}</div></main></>}
   {isAbout && <><header class="page-intro"><div class="section"><h1>{messages.site.about.title}</h1><p>{messages.site.about.intro}</p></div></header><main><section class="section"><article class="prose-card"><h2>{messages.site.about.profileTitle}</h2><p>{messages.site.about.profileBody}</p></article><div class="feature-grid">{messages.site.about.pillars.map((item) => <article class="feature"><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></section><section class="section"><div class="section-heading"><h2>{messages.site.about.interestsTitle}</h2><p>{messages.site.about.interestsIntro}</p></div><div class="metric-grid about-metrics">{messages.site.about.metrics.map((item) => <div class="metric"><strong>{item.value}</strong><span>{item.label}</span></div>)}</div></section><section class="section"><article class="lang-card"><h3>{messages.site.about.closingTitle}</h3><p>{messages.site.about.closingBody}</p></article></section></main></>}
-  {isWriting && <><header class="page-intro"><div class="section"><h1>{messages.site.writing.title}</h1><p>{messages.site.writing.intro}</p></div></header><main class="section"><div class="writing-list"><PoetryCollectionTeaser collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} featuredHref={localizedPath(locale, '/writing/snow-full-tower/')} nanQiHref={localizedPath(locale, '/writing/nan-qi/')} autumnHref={localizedPath(locale, '/writing/autumn/')} nianHref={localizedPath(locale, '/writing/nian/')} /><article class="article-card"><div><span class="lang-label">Technology · KMP</span><h2 lang="zh-Hans">{KMP_ARTICLE_META.title}</h2><p lang="zh-Hans">{kmpSummary}</p></div><a href={localizedPath(locale, '/writing/kmp-three-platform-performance/')}>{messages.site.writing.read}</a></article><article class="article-card"><div><span class="lang-label">Interior Design</span><h2 lang="zh-Hans">{monsterSunTitle}</h2><p lang="zh-Hans">{monsterSunSummary}</p></div><a href={localizedPath(locale, '/writing/monster-sun-station-design/')}>{messages.site.writing.read}</a></article><article class="article-card"><div><span class="lang-label">{messages.site.writing.original}</span><h2 lang="zh-Hans">{articleTitle}</h2><p>{articleSummary}</p></div><a href={localizedPath(locale, '/writing/self-introduction/')}>{messages.site.writing.read}</a></article></div></main></>}
+  {isWriting && <><header class="page-intro"><div class="section"><h1>{messages.site.writing.title}</h1><p>{messages.site.writing.intro}</p></div></header><main class="section"><div class="writing-list"><PoetryCollectionTeaser collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} featuredHref={localizedPath(locale, '/writing/snow-full-tower/')} nanQiHref={localizedPath(locale, '/writing/nan-qi/')} autumnHref={localizedPath(locale, '/writing/autumn/')} nianHref={localizedPath(locale, '/writing/nian/')} soloJourneyHref={localizedPath(locale, '/writing/solo-journey/')} /><article class="article-card"><div><span class="lang-label">Technology · KMP</span><h2 lang="zh-Hans">{KMP_ARTICLE_META.title}</h2><p lang="zh-Hans">{kmpSummary}</p></div><a href={localizedPath(locale, '/writing/kmp-three-platform-performance/')}>{messages.site.writing.read}</a></article><article class="article-card"><div><span class="lang-label">Interior Design</span><h2 lang="zh-Hans">{monsterSunTitle}</h2><p lang="zh-Hans">{monsterSunSummary}</p></div><a href={localizedPath(locale, '/writing/monster-sun-station-design/')}>{messages.site.writing.read}</a></article><article class="article-card"><div><span class="lang-label">{messages.site.writing.original}</span><h2 lang="zh-Hans">{articleTitle}</h2><p>{articleSummary}</p></div><a href={localizedPath(locale, '/writing/self-introduction/')}>{messages.site.writing.read}</a></article></div></main></>}
   {isSelfArticle && <><header class="page-intro"><div class="section"><p class="page-kicker">Self Introduction</p><h1 lang="zh-Hans">自我介绍 / Self Introduction</h1></div></header><main class="section"><article class="prose-card article-body"><section lang="zh-Hans"><p class="meta-line">中文</p><h2>把真实工作流做成能长期维护的工具。</h2><p>我关注全栈开发、AICoding 和独立产品。相比只做一个漂亮的展示，我更在意工具能不能真正进入日常工作流，能不能减少混乱，能不能长期被维护。</p><p>运动给了我另一套相似的判断方式。ITRA 430、马拉松大众二级、红十字救护员、越野跑和划桨板，这些标签背后都是同一件事：稳定训练、清晰节奏、尊重风险，然后持续往前。</p></section><section lang="en"><p class="meta-line article-language">English</p><h2>Building tools that can stay useful.</h2><p>I focus on full-stack development, AICoding, and independent products. Instead of making one-off demos, I care about tools that become part of real workflows, reduce friction, and stay maintainable.</p><p>Endurance sports shape the same thinking: train steadily, keep a clear rhythm, respect risk, and keep moving.</p></section></article></main></>}
   {isMonsterSunArticle && <MonsterSunStationArticle />}
   {isKmpArticle && <KmpThreePlatformPerformanceArticle />}
   {isPoetryCollection && <PoetryCollectionArticle hrefFor={(path) => localizedPath(locale, path)} />}
-  {isNianArticle && <NianArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/autumn/'), title: '秋' }} />}
-  {isAutumnArticle && <AutumnArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/nan-qi/'), title: '难弃' }} next={{ href: localizedPath(locale, '/writing/nian/'), title: '念' }} />}
-  {isNanQiArticle && <NanQiArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/snow-full-tower/'), title: '雪满楼' }} next={{ href: localizedPath(locale, '/writing/autumn/'), title: '秋' }} />}
-  {isSnowFullTowerArticle && <SnowFullTowerArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={null} next={{ href: localizedPath(locale, '/writing/nan-qi/'), title: '难弃' }} />}
+  {isSoloJourneyArticle && <SoloJourneyArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/autumn/'), title: '秋' }} next={{ href: localizedPath(locale, '/writing/nian/'), title: '念' }} />}
+  {isNianArticle && <NianArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/solo-journey/'), title: '一个人的旅行' }} next={{ href: localizedPath(locale, '/writing/nan-qi/'), title: '难弃' }} />}
+  {isAutumnArticle && <AutumnArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/snow-full-tower/'), title: '雪满楼' }} next={{ href: localizedPath(locale, '/writing/solo-journey/'), title: '一个人的旅行' }} />}
+  {isNanQiArticle && <NanQiArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={{ href: localizedPath(locale, '/writing/nian/'), title: '念' }} next={null} />}
+  {isSnowFullTowerArticle && <SnowFullTowerArticle collectionHref={localizedPath(locale, '/writing/feng-hua-xue-yue/')} previous={null} next={{ href: localizedPath(locale, '/writing/autumn/'), title: '秋' }} />}
   {isAppProduct && <><Hero home kicker={app.product.kicker} title={appName} copy={app.product.intro}><div class="mf-actions"><a class="button primary" href={localizedPath(locale, `/${appKey}/support/`)}>{app.product.support}</a><a class="button" href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.product.privacy}</a></div></Hero><main><section class="section"><div class="section-heading"><h2>{app.product.heading}</h2><p>{app.product.headingBody}</p></div><div class="feature-grid">{app.product.features.map(([heading, body]) => <article class="feature"><h3>{heading}</h3><p>{body}</p></article>)}</div></section><section class="section"><article class="lang-card"><h3>{app.product.privacyTitle}</h3><p>{app.product.privacyBody}</p><a href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.product.privacyAction}</a></article></section></main></>}
   {isPrivacy && <><Hero compact kicker={appName} title={app.privacy.title} copy={app.privacy.effective} /><main class="section"><article class="prose-card content-stack"><p>{app.privacy.intro}</p>{app.privacy.sections.map(([heading, body]) => <section class="callout"><h3>{heading}</h3><p>{body}</p></section>)}<section class="callout"><h3>{app.privacy.contactTitle}</h3><p>{app.privacy.contactBody} <a href="mailto:MrFung1231@icloud.com">MrFung1231@icloud.com</a></p></section></article></main></>}
   {isSupport && <><Hero compact kicker={appName} title={app.support.title} copy={app.support.intro} /><main><section class="section"><article class="contact-card"><h3>{app.support.contactTitle}</h3><p>{app.support.emailLabel}: <a href="mailto:MrFung1231@icloud.com">MrFung1231@icloud.com</a></p><p>{app.support.contactBody}</p></article></section><section class="section"><article class="prose-card"><h3>{app.support.topicsTitle}</h3><ul>{app.support.topics.map((topic) => <li>{topic}</li>)}</ul></article></section><section class="section"><article class="prose-card content-stack"><section class="callout"><h3>{app.support.dataTitle}</h3><p>{app.support.dataBody}</p><a href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.support.privacyAction}</a></section><section class="callout"><h3>{app.support.disclaimerTitle}</h3><p>{app.support.disclaimerBody}</p></section></article></section></main></>}

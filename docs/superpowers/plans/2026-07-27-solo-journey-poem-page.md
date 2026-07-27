@@ -16,6 +16,7 @@
 - 网页不得出现“依据原始 DOC 创建时间推定”等日期推定说明。
 - 原诗必须保持 37 行原文、连续行序、繁体字“殤”和末尾 `……`，不得增删文字或擅自分节。
 - 页面顺序固定为“原诗 → 作品解读 → AI 解读 → 诗集导航 → 版权声明”。
+- 诗集作品按创作日期从近到远排列；同日作品按原始来源文件中的先后位置保持稳定顺序，最终顺序固定为《雪满楼》→《秋》→《一个人的旅行》→《念》→《难弃》。
 - AI 解读必须显示“由 OpenAI Codex 基于作品文本生成”和统一免责声明。
 - 版权内容必须复用 `poetryShared.mjs`，并包含禁止未经授权转载、使用和用于 AI 训练的条款。
 - 视觉固定采用 A「错站之后」：三月雪、旧公交站牌、远路与偶尔掠过的车灯。
@@ -43,20 +44,20 @@
 
 ### 修改
 
-- `site/src/content/poetryCollection.mjs`：把作品加入诗集第五位。
-- `site/src/components/NianArticle.astro`：把《一个人的旅行》设为下一篇。
+- `site/src/content/poetryCollection.mjs`：按创作日期从近到远编排五篇作品。
+- `site/src/components/SnowFullTowerArticle.astro`、`AutumnArticle.astro`、`NianArticle.astro`、`NanQiArticle.astro`：同步新的系列顺序。
 - `site/src/components/PoetryCollectionTeaser.astro`：增加新作品入口。
 - `site/src/components/LocalizedPage.astro`：识别新路由并注入组件和专属样式。
 - `site/src/pages/index.astro`：为无前缀首页诗集入口传入新链接。
 - `site/src/pages/writing/index.astro`：为无前缀文章目录传入新链接。
-- `site/src/pages/writing/nian/index.astro`：把新作品设为《念》的下一篇。
+- `site/src/pages/writing/snow-full-tower/index.astro`、`autumn/index.astro`、`nian/index.astro`、`nan-qi/index.astro`：同步无前缀系列导航。
 - `site/src/pages/[locale]/[...path].astro`：生成 12 种语言页面。
 - `site/src/pages/sitemap.txt.ts`：生成 12 种语言的作品地址。
 - `site/src/styles/poetryCollection.css`：增加雪夜旧站作品卡色调。
 - `site/src/styles/poetryCollectionModes.css`：增加新卡片移动端和深色适配。
 - `site/public/rss.xml`、`site/public/atom.xml`：增加新作品订阅项。
 - `site/tests/unit/poetry-content.test.mjs`：锁定诗集五篇顺序。
-- `site/tests/e2e/nian.spec.ts`：锁定《念》的下一篇。
+- `site/tests/e2e/snow-full-tower.spec.ts`、`autumn.spec.ts`、`nian.spec.ts`、`nan-qi.spec.ts`：锁定按创作日期排列的上一篇/下一篇。
 - `site/tests/e2e/poetry-collection.spec.ts`：锁定入口、日期、sitemap 和订阅源。
 - `README.md`：更新已发布作品、工程目录和视觉说明。
 - 仓库根目录构建产物：由 `site/dist` 生成，不手工编辑。
@@ -408,8 +409,14 @@ Expected: 内容相关测试通过；样式测试仍因样式文件未创建而�
 - Create: `site/src/styles/soloJourneyModes.css`
 - Create: `site/tests/e2e/solo-journey.spec.ts`
 - Modify: `site/src/components/NianArticle.astro`
+- Modify: `site/src/components/SnowFullTowerArticle.astro`
+- Modify: `site/src/components/AutumnArticle.astro`
+- Modify: `site/src/components/NanQiArticle.astro`
 - Modify: `site/src/components/LocalizedPage.astro`
+- Modify: `site/src/pages/writing/snow-full-tower/index.astro`
+- Modify: `site/src/pages/writing/autumn/index.astro`
 - Modify: `site/src/pages/writing/nian/index.astro`
+- Modify: `site/src/pages/writing/nan-qi/index.astro`
 - Modify: `site/src/pages/[locale]/[...path].astro`
 
 **Interfaces:**
@@ -525,7 +532,10 @@ for (const locale of locales) {
       `/${locale}/writing/feng-hua-xue-yue/`
     );
     await expect(
-      page.getByRole('link', { name: '上一篇 · 念' })
+      page.getByRole('link', { name: '上一篇 · 秋' })
+    ).toHaveAttribute('href', `/${locale}/writing/autumn/`);
+    await expect(
+      page.getByRole('link', { name: '下一篇 · 念' })
     ).toHaveAttribute('href', `/${locale}/writing/nian/`);
   });
 }
@@ -617,7 +627,7 @@ Expected: FAIL，新路由返回 404 或找不到主标题。
 </article>
 ```
 
-在原诗后按固定顺序追加作品解读、`<PoemAiReading id="solo-journey-ai-reading" reading={SOLO_JOURNEY_AI_READING} />`、`<PoemSeriesNav collectionHref={collectionHref} previous={previous} next={null} />` 和复用 `POETRY_COPYRIGHT` 的版权区；各区 DOM 顺序由本任务 Step 1 的 `sectionOrder` 测试锁定。
+在原诗后按固定顺序追加作品解读、`<PoemAiReading id="solo-journey-ai-reading" reading={SOLO_JOURNEY_AI_READING} />`、`<PoemSeriesNav collectionHref={collectionHref} previous={previous} next={next} />` 和复用 `POETRY_COPYRIGHT` 的版权区；各区 DOM 顺序由本任务 Step 1 的 `sectionOrder` 测试锁定。
 
 - [ ] **Step 4：创建无前缀入口**
 
@@ -673,12 +683,13 @@ import soloJourneyModesCss from '../../../styles/soloJourneyModes.css?inline';
 >
   <SoloJourneyArticle
     collectionHref="/writing/feng-hua-xue-yue/"
-    previous={{ href: '/writing/nian/', title: '念' }}
+    previous={{ href: '/writing/autumn/', title: '秋' }}
+    next={{ href: '/writing/nian/', title: '念' }}
   />
 </BaseLayout>
 ```
 
-- [ ] **Step 5：接入本地化路由与《念》的下一篇**
+- [ ] **Step 5：接入本地化路由并重排全部系列导航**
 
 在 `LocalizedPage.astro` 中加入内容、组件和样式导入，定义：
 
@@ -698,6 +709,10 @@ const isSoloJourneyArticle =
         '/writing/feng-hua-xue-yue/'
       )}
       previous={{
+        href: localizedPath(locale, '/writing/autumn/'),
+        title: '秋',
+      }}
+      next={{
         href: localizedPath(locale, '/writing/nian/'),
         title: '念',
       }}
@@ -706,38 +721,38 @@ const isSoloJourneyArticle =
 }
 ```
 
-修改所有 `NianArticle` 调用，传入：
+系列导航统一调整为：
 
 ```astro
-next={{
-  href: localizedPath(locale, '/writing/solo-journey/'),
-  title: '一个人的旅行',
-}}
+<SnowFullTowerArticle
+  previous={null}
+  next={{ href: localizedPath(locale, '/writing/autumn/'), title: '秋' }}
+/>
+<AutumnArticle
+  previous={{ href: localizedPath(locale, '/writing/snow-full-tower/'), title: '雪满楼' }}
+  next={{ href: localizedPath(locale, '/writing/solo-journey/'), title: '一个人的旅行' }}
+/>
+<NianArticle
+  previous={{ href: localizedPath(locale, '/writing/solo-journey/'), title: '一个人的旅行' }}
+  next={{ href: localizedPath(locale, '/writing/nan-qi/'), title: '难弃' }}
+/>
+<NanQiArticle
+  previous={{ href: localizedPath(locale, '/writing/nian/'), title: '念' }}
+  next={null}
+/>
 ```
 
-同时扩展 `NianArticle.astro` 的 props：
+`SoloJourneyArticle.astro` 默认 props 固定为：
 
 ```js
 const {
   collectionHref = '/writing/feng-hua-xue-yue/',
   previous = { href: '/writing/autumn/', title: '秋' },
-  next = {
-    href: '/writing/solo-journey/',
-    title: '一个人的旅行',
-  },
+  next = { href: '/writing/nian/', title: '念' },
 } = Astro.props;
 ```
 
-并把 `PoemSeriesNav` 的 `next={null}` 改为 `next={next}`。
-
-在 `site/src/pages/writing/nian/index.astro` 的 `NianArticle` 调用中传入：
-
-```astro
-next={{
-  href: '/writing/solo-journey/',
-  title: '一个人的旅行',
-}}
-```
+同步修改四个已有作品组件的默认 props 和四个无前缀页面调用，值与上方本地化导航一致；所有 `PoemSeriesNav` 均接收最终 `previous` 与 `next`。
 
 在 `site/src/pages/[locale]/[...path].astro` 的 `routePaths` 中加入：
 
@@ -1067,8 +1082,14 @@ git add \
   site/src/styles/soloJourney.css \
   site/src/styles/soloJourneyModes.css \
   site/src/pages/writing/solo-journey/index.astro \
+  site/src/pages/writing/snow-full-tower/index.astro \
+  site/src/pages/writing/autumn/index.astro \
   site/src/pages/writing/nian/index.astro \
+  site/src/pages/writing/nan-qi/index.astro \
+  site/src/components/SnowFullTowerArticle.astro \
+  site/src/components/AutumnArticle.astro \
   site/src/components/NianArticle.astro \
+  site/src/components/NanQiArticle.astro \
   site/src/components/LocalizedPage.astro \
   'site/src/pages/[locale]/[...path].astro' \
   site/tests/unit/solo-journey-content.test.mjs \
@@ -1109,18 +1130,18 @@ assert.deepEqual(
   POETRY_COLLECTION_ENTRIES.map(({ slug }) => slug),
   [
     'snow-full-tower',
-    'nan-qi',
     'autumn',
-    'nian',
     'solo-journey',
+    'nian',
+    'nan-qi',
   ]
 );
 assert.equal(
-  POETRY_COLLECTION_ENTRIES[4].meta,
+  POETRY_COLLECTION_ENTRIES[2].meta,
   SOLO_JOURNEY_META
 );
 assert.equal(
-  POETRY_COLLECTION_ENTRIES[4].tone,
+  POETRY_COLLECTION_ENTRIES[2].tone,
   'snow-stop'
 );
 ```
@@ -1153,15 +1174,13 @@ await expect(soloJourney).not.toContainText(
 
 把 sitemap 测试的路径数组加入 `/writing/solo-journey/`，并把订阅源测试改名为“订阅源以一个人的旅行为最新诗作”，断言该路径位于 `/zh-Hans/writing/nian/` 之前。
 
-在 `nian.spec.ts` 的 12 种语言循环中增加：
+四篇既有作品的 12 种语言导航断言统一改为：
 
 ```ts
-await expect(
-  page.getByRole('link', { name: '下一篇 · 一个人的旅行' })
-).toHaveAttribute(
-  'href',
-  `/${locale}/writing/solo-journey/`
-);
+// 雪满楼：下一篇 · 秋
+// 秋：上一篇 · 雪满楼；下一篇 · 一个人的旅行
+// 念：上一篇 · 一个人的旅行；下一篇 · 难弃
+// 难弃：上一篇 · 念；不存在下一篇链接
 ```
 
 - [ ] **Step 2：运行测试并确认入口、sitemap 和 feed 失败**
@@ -1246,7 +1265,7 @@ RSS 在《念》之前加入：
   <description><![CDATA[熟悉的路还在，通往过去的那一站却已经消失。© 郭清枫。保留所有权利。未经授权不得转载或使用。]]></description>
   <link>https://www.mrfung.cn/zh-Hans/writing/solo-journey/</link>
   <guid isPermaLink="true">https://www.mrfung.cn/zh-Hans/writing/solo-journey/</guid>
-  <pubDate>Mon, 27 Jul 2026 00:00:01 +0800</pubDate>
+  <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
 </item>
 ```
 
@@ -1257,7 +1276,7 @@ Atom 在《念》之前加入：
   <title>一个人的旅行</title>
   <link href="https://www.mrfung.cn/zh-Hans/writing/solo-journey/"/>
   <id>https://www.mrfung.cn/zh-Hans/writing/solo-journey/</id>
-  <updated>2026-07-27T00:00:01+08:00</updated>
+  <updated>2026-07-27T00:00:00+08:00</updated>
   <author>
     <name>郭清枫</name>
     <email>MrFung1231@icloud.com</email>
@@ -1267,7 +1286,7 @@ Atom 在《念》之前加入：
 </entry>
 ```
 
-频道和 feed 顶层日期保持 2026-07-27；同日作品以新作品条目的 `00:00:01` 排在《念》的 `00:00:00` 之前。
+频道和 feed 顶层日期保持 2026-07-27；同日作品使用相同正式时间戳，并通过条目顺序将本次新发布作品排在《念》之前。
 
 - [ ] **Step 5：更新 README**
 
@@ -1468,7 +1487,7 @@ git status --short
 Expected:
 
 - 根目录出现无前缀和 12 种语言作品页；
-- 首页、文章目录、诗集入口与《念》的下一篇链接均更新；
+- 首页、文章目录、诗集入口与五篇作品的系列导航均按创作日期更新；
 - 根目录 feed 与 sitemap 包含新作品；
 - `git diff --check` 无输出；
 - 没有删除源码、设计规格、历史页面或用户文件。
