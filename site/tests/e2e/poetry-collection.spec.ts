@@ -326,6 +326,44 @@ test(
 );
 
 test(
+  '开始阅读按钮在明暗模式和交互状态保持米白文字',
+  async ({ page }) => {
+    const expectedTextColor = 'rgb(255, 250, 240)';
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(collectionPath);
+
+      const action = page.locator(
+        '.poetry-collection__hero-action'
+      );
+
+      await expect(action).toHaveAttribute(
+        'href',
+        '/writing/snow-full-tower/'
+      );
+      await expect(action).toHaveCSS(
+        'color',
+        expectedTextColor
+      );
+
+      await action.hover();
+      await expect(action).toHaveCSS(
+        'color',
+        expectedTextColor
+      );
+
+      await action.focus();
+      await expect(action).toBeFocused();
+      await expect(action).toHaveCSS(
+        'color',
+        expectedTextColor
+      );
+    }
+  }
+);
+
+test(
   '诗集入口在 390×844 没有横向滚动',
   async ({ page }) => {
     await page.setViewportSize({

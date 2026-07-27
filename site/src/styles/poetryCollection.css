@@ -16,7 +16,7 @@
   overflow: hidden;
 }
 
-.poetry-collection a {
+.poetry-collection :where(a) {
   color: inherit;
 }
 
