@@ -62,9 +62,9 @@ export const NIAN_INTERPRETATION = Object.freeze({
     Object.freeze({
       index: '二',
       eyebrow: '对照',
-      title: '荧火与皓月，写出不可企及',
+      title: '荧火与皓月，写出悬殊中的争辉',
       body:
-        '荧火极微，月晖极盛。两者并置，不只是光亮的差距，也像是在写自我与所念之人的距离：仰望得见，却难以靠近。',
+        '荧火极微，月晖极盛。两者并置，首先写出光亮与力量的巨大悬殊，也像是在写自我与所念之人的距离。但“怎堪”并不只是退却的自问：明知微光难敌皓月，仍在追问如何靠近，甚至如何以荧火之微与皓月争辉。这里既有清醒的自知，也有不肯熄灭、不愿认输的意志。',
     }),
     Object.freeze({
       index: '三',
@@ -107,7 +107,7 @@ export const NIAN_AI_READING = Object.freeze([
   }),
   Object.freeze({
     type: 'heading',
-    text: '二、从荧火到皓月：仰望中的距离',
+    text: '二、从荧火到皓月：悬殊之中的争辉',
   }),
   Object.freeze({
     type: 'quote',
@@ -116,7 +116,12 @@ export const NIAN_AI_READING = Object.freeze([
   Object.freeze({
     type: 'paragraph',
     text:
-      '荧火和皓月的悬殊，让思念多了一层自我衡量。诗中的人并非只在怀念，也在怀疑自己是否能够接近、匹配或挽留对方。这使“不能放下”不只是执着，也带着明知不可企及的无力。',
+      '荧火和皓月的悬殊，让思念多了一层自我衡量。诗中的人清楚自己微小，也知道皓月之辉近乎不可企及；然而这种自知并没有导向退缩。',
+  }),
+  Object.freeze({
+    type: 'paragraph',
+    text:
+      '“怎堪”既是追问，也是迎难而上的起点：即使只能发出微弱的光，也要寻找靠近、匹配乃至与皓月争辉的可能。因此，“不能放下”不只是执着，还包含明知差距巨大仍不肯放弃、不愿屈服的倔强。',
   }),
   Object.freeze({
     type: 'heading',
@@ -143,7 +148,8 @@ export const NIAN_AI_READING = Object.freeze([
       '记起容颜',
       '目送远去',
       '无法挽留',
-      '自我衡量',
+      '看见悬殊',
+      '不肯屈服',
       '放大天地',
       '拒绝万般珠华',
       '回到唯一的一颗',

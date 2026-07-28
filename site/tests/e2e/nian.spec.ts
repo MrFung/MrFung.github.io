@@ -41,6 +41,33 @@ test('念展示完整原诗、双日期、双解读和版权', async ({ page }) 
   ).toBeVisible();
 });
 
+test('念将荧火与皓月解读为悬殊中仍欲争辉', async ({ page }) => {
+  await page.goto(articlePath);
+
+  await expect(
+    page.getByRole('heading', {
+      name: '荧火与皓月，写出悬殊中的争辉',
+    })
+  ).toBeVisible();
+  await expect(
+    page.getByText(/不肯熄灭、不愿认输的意志/)
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: '二、从荧火到皓月：悬殊之中的争辉',
+    })
+  ).toBeVisible();
+  await expect(
+    page.getByText(/仍不肯放弃、不愿屈服的倔强/)
+  ).toBeVisible();
+  await expect(page.locator('.poem-ai-reading__trajectory')).toContainText(
+    '看见悬殊 → 不肯屈服'
+  );
+  await expect(page.locator('article.nian-poem')).not.toContainText(
+    '明知不可企及的无力'
+  );
+});
+
 test('念按约定顺序排列页面章节', async ({ page }) => {
   await page.goto(articlePath);
 

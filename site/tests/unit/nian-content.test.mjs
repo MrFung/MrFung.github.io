@@ -59,6 +59,34 @@ test('锁定念的作品解读和 AI 解读', () => {
     POETRY_AI_DISCLOSURE.disclaimer,
     /不代表作者对作品的唯一解释/
   );
+
+  const interpretationText = JSON.stringify(NIAN_INTERPRETATION);
+  assert.match(interpretationText, /荧火与皓月，写出悬殊中的争辉/);
+  assert.match(interpretationText, /不肯熄灭、不愿认输/);
+  assert.doesNotMatch(interpretationText, /荧火与皓月，写出不可企及/);
+
+  const aiReadingText = JSON.stringify(NIAN_AI_READING);
+  assert.match(aiReadingText, /二、从荧火到皓月：悬殊之中的争辉/);
+  assert.match(aiReadingText, /仍不肯放弃、不愿屈服/);
+  assert.doesNotMatch(
+    aiReadingText,
+    /仰望中的距离|明知不可企及的无力/
+  );
+
+  const trajectory = NIAN_AI_READING.find(
+    (block) => block.type === 'trajectory'
+  );
+  assert.deepEqual(trajectory?.steps, [
+    '记起容颜',
+    '目送远去',
+    '无法挽留',
+    '看见悬殊',
+    '不肯屈服',
+    '放大天地',
+    '拒绝万般珠华',
+    '回到唯一的一颗',
+  ]);
+
   assert.match(JSON.stringify(NIAN_AI_READING), /北溟与九天/);
   assert.match(JSON.stringify(NIAN_AI_READING), /回到唯一的一颗/);
   assert.match(POETRY_COPYRIGHT.terms, /未经作者事先书面授权/);
