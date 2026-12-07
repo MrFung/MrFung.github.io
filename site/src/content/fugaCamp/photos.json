@@ -1,0 +1,81 @@
+{
+  "albums": [
+    {
+      "week": 1,
+      "date": "2026-11-28",
+      "url": "https://m.alltuu.com/album/38dddc441b891a20e792c2c7b3d1e6dc/?from=appmessage&menu=live"
+    },
+    {
+      "week": 2,
+      "date": "2026-12-05",
+      "url": "https://m.alltuu.com/album/367aefc2779703c87b0f64dcd8837d5f/?from=appmessage&menu=live"
+    }
+  ],
+  "photos": [
+    {
+      "id": "w1-cover",
+      "week": 1,
+      "role": "cover",
+      "caption": "11 月 28 日，杭州站第一次线下训练的开营合影。",
+      "alt": "晴天下，杭州站学员和教练在大坡王训练营旗帜与横幅前列队合影",
+      "width": 4000,
+      "height": 2666,
+      "small": "/assets/img/fuga-trail-camp/photos/w1-cover-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w1-cover-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w1-stretch",
+      "week": 1,
+      "role": "gallery",
+      "caption": "第一期线下课，大家沿着石台一起做拉伸。",
+      "alt": "多名学员在坡脚石台边弓步拉伸，旁边立着训练营旗帜",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w1-stretch-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w1-stretch-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w1-climb",
+      "week": 1,
+      "role": "gallery",
+      "caption": "第一期线下课，在林间石阶上练上坡。",
+      "alt": "戴浅色帽檐的跑者侧身踏上林间石阶，后方还有一名跑者",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w1-climb-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w1-climb-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w2-line",
+      "week": 2,
+      "role": "gallery",
+      "caption": "第二期线下课，学员沿林间石阶排成一列上坡。",
+      "alt": "从队尾望去，多名跑者沿着秋色林间的石阶排队上坡",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w2-line-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w2-line-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w2-group",
+      "week": 2,
+      "role": "gallery",
+      "caption": "12 月 5 日，杭州站第二次线下训练的石阶合照。",
+      "alt": "第二期线下课的学员与教练挤在林间石阶上，面向镜头举起手和饮料",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w2-group-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w2-group-1280.webp",
+      "largeWidth": 1280
+    }
+  ]
+}
