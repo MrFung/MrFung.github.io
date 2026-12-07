@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+const campPath = '/zh-Hans/writing/fuga-trail-camp/';
+
+test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ page }) => {
+  await page.goto('/zh-Hans/writing/');
+  const teaser = page.locator(`a[href="${campPath}"]`);
+  await expect(teaser).toHaveCount(1);
+  await teaser.click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
+  await page.getByRole('link', { name: '课程笔记', exact: true }).click();
+  await expect(page.locator('main .fuga-entries article')).toHaveCount(5);
+  await page.locator('main .fuga-entries article a').first().click();
+  await expect(page.locator('main article section h2').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: '课件内容' })).toBeVisible();
+  await expect(page.locator('main iframe, main object, main embed, main video, main a[href$=".pdf"], main a[href$=".mp4"]')).toHaveCount(0);
+});
+
+test('FUGA 的九张校正版 GIF 可以开始和停止', async ({ page }) => {
+  const response = await page.goto(`${campPath}technique/`);
+  expect(response?.ok()).toBe(true);
+  const figures = page.locator('.fuga-motion');
+  await expect(figures).toHaveCount(9);
+  const first = figures.first();
+  const image = first.locator('img');
+  const still = await image.getAttribute('src');
+  expect(still).toMatch(/\.webp$/);
+  await first.getByRole('button', { name: '播放循环 GIF · 上坡三要点' }).click();
+  await expect(image).toHaveAttribute('src', /\.gif$/);
+  await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(792);
+  await first.getByRole('button', { name: '停止播放 GIF · 上坡三要点' }).click();
+  await expect(image).toHaveAttribute('src', still!);
+});
+
+test('FUGA 首页聚焦课程和动作，现场照片有独立分区', async ({ page }) => {
+  await page.goto(campPath);
+  const topics = page.getByRole('region', { name: '课程与动作' });
+  await expect(topics.getByRole('link')).toHaveCount(2);
+  await expect(topics.getByRole('link', { name: '课程笔记', exact: true })).toBeVisible();
+  await expect(topics.getByRole('link', { name: '上下山基本功', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: '训练现场' }).locator('figure')).toHaveCount(4);
+  for (const path of ['journal/', 'journal/week-1/', 'journal/week-2/', 'fueling/']) {
+    expect((await page.request.get(`${campPath}${path}`)).status()).toBe(404);
+  }
+
+  const lesson = await page.goto('/ar/writing/fuga-trail-camp/courses/nutrition/');
+  expect(lesson?.ok()).toBe(true);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('main')).toHaveAttribute('dir', 'ltr');
+  await expect(page.locator('main table').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

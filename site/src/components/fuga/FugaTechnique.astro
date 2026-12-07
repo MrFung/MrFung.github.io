@@ -1,0 +1,25 @@
+---
+import FugaMotion from './FugaMotion.astro';
+const { technique } = Astro.props;
+const sections = technique.sections.map((section: any) => ({
+  ...section,
+  id: section.gif === 6 ? 'four-step' : section.id,
+}));
+---
+<article class="fuga-technique">
+  <nav class="fuga-outline" aria-label="动作目录">
+    <ol>{sections.map((section: any) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+  </nav>
+  {sections.map((section: any) => (
+    <section id={section.id} class:list={['fuga-content-block', { 'fuga-with-motion': section.gif }]}>
+      <div>
+        <h2>{section.title}</h2>
+        {section.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+        {section.steps?.length > 0 && <ol class="fuga-steps">{section.steps.map((step: string) => <li>{step}</li>)}</ol>}
+        {section.check && <p class="fuga-self-check"><strong>自检</strong> {section.check}</p>}
+        {section.source && <p class="fuga-source">{section.source}</p>}
+      </div>
+      {section.gif && <FugaMotion number={section.gif} title={section.title} />}
+    </section>
+  ))}
+</article>

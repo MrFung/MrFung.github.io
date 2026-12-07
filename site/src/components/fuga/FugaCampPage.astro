@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../BaseLayout.astro';
+import FugaCourse from './FugaCourse.astro';
+import FugaLanding from './FugaLanding.astro';
+import FugaTechnique from './FugaTechnique.astro';
+import { FUGA_CAMP_PATH, FUGA_COURSES, FUGA_TOPICS } from '../../content/fugaCamp.mjs';
+import technique from '../../content/fugaCamp/technique.json';
+import gallery from '../../content/fugaCamp/photos.json';
+import { localizedPath } from '../../i18n/languages.mjs';
+import '../../styles/fugaCamp.css';
+import '../../styles/fugaCampReading.css';
+
+const { locale, page } = Astro.props;
+const hrefFor = (path: string) => {
+  const [route, fragment] = path.split('#');
+  const href = localizedPath(locale, route);
+  return fragment ? `${href}#${fragment}` : href;
+};
+const isHome = page.kind === 'home';
+const isTechnique = page.kind === 'technique';
+const cover = gallery.photos.find(photo => photo.role === 'cover');
+const photos = gallery.photos.filter(photo => photo.role === 'gallery');
+const kicker = page.record?.typeLabel ?? 'FUGA 大坡王训练营';
+const deck = isTechnique ? technique.summary : page.description;
+---
+<BaseLayout {locale} routePath={page.path} title={`${page.title} - MrFung`} description={page.description}>
+  <main class="fuga-camp" lang="zh-Hans" dir="ltr">
+    {isHome ? <FugaLanding {hrefFor} {cover} {photos} albums={gallery.albums} /> : (
+      <div class="fuga-shell">
+        <nav class="fuga-nav" aria-label="训练营专题">
+          <a href={hrefFor(FUGA_CAMP_PATH)}>专题首页</a>
+          {FUGA_TOPICS.map(topic => (
+            <a href={hrefFor(topic.path)} aria-current={page.path.startsWith(topic.path) ? (page.path === topic.path ? 'page' : 'location') : undefined}>{topic.title}</a>
+          ))}
+        </nav>
+        <header class="fuga-article-header">
+          <p class="fuga-eyebrow">{kicker}</p>
+          <h1>{page.title}</h1>
+          <p class="fuga-deck-text">{deck}</p>
+          {page.record?.dateLabel && <p class="fuga-source">{page.record.dateLabel}</p>}
+        </header>
+        {page.kind === 'courses' && (
+          <div class="fuga-entries">
+            {FUGA_COURSES.map(item => (
+              <article>
+                <p class="fuga-eyebrow">{item.record.dateLabel}</p>
+                <h2><a href={hrefFor(item.path)}>{item.title}</a></h2>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        )}
+        {page.kind === 'course' && <FugaCourse record={page.record} />}
+        {isTechnique && <FugaTechnique {technique} />}
+      </div>
+    )}
+  </main>
+  {(isHome || isTechnique) && <script is:inline src="/assets/js/fuga-motion.js" defer></script>}
+</BaseLayout>

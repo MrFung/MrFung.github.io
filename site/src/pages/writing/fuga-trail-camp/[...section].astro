@@ -1,0 +1,13 @@
+---
+import FugaCampPage from '../../../components/fuga/FugaCampPage.astro';
+import { FUGA_CAMP_PAGES, fugaCampSection } from '../../../content/fugaCamp.mjs';
+
+export function getStaticPaths() {
+  return FUGA_CAMP_PAGES.map(page => ({
+    params: { section: fugaCampSection(page.path) },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+---
+<FugaCampPage locale="en" {page} />

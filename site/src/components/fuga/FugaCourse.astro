@@ -1,0 +1,25 @@
+---
+import FugaSections from './FugaSections.astro';
+const { record } = Astro.props;
+---
+<article class="fuga-reading">
+  <nav class="fuga-outline" aria-label="课程目录">
+    <ol>
+      {record.sections.map((section: any, index: number) => <li><a href={`#section-${index + 1}`}>{section.title}</a></li>)}
+      {record.slides.length > 0 && <li><a href="#course-slides">课件内容</a></li>}
+    </ol>
+  </nav>
+  <FugaSections sections={record.sections} />
+  {record.slides.length > 0 && (
+    <section class="fuga-content-block fuga-deck" id="course-slides">
+      <h2>课件内容</h2>
+      {record.slides.map((slide: any, index: number) => (
+        <details open={index === 0}>
+          <summary>{slide.title}</summary>
+          <ul>{slide.points.map((point: string) => <li>{point}</li>)}</ul>
+        </details>
+      ))}
+    </section>
+  )}
+  <p class="fuga-source fuga-course-source">资料来自完整讲课整理{record.slides.length > 0 ? '、核心总结和重制课件。' : '和核心总结。课程要点已编入对应章节。'}</p>
+</article>

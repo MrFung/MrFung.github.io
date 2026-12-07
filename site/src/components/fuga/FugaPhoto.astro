@@ -1,0 +1,18 @@
+---
+const { photo, hero = false } = Astro.props;
+const sizes = hero ? '(max-width: 820px) 100vw, 52vw' : '(max-width: 900px) 46vw, 270px';
+---
+<figure class:list={['fuga-photo', { 'fuga-cover-photo': hero }]}>
+  <img
+    src={photo.small}
+    srcset={`${photo.small} ${photo.smallWidth}w, ${photo.large} ${photo.largeWidth}w`}
+    {sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={photo.alt}
+    loading={hero ? 'eager' : 'lazy'}
+    fetchpriority={hero ? 'high' : undefined}
+    decoding="async"
+  />
+  <figcaption>{photo.caption}</figcaption>
+</figure>

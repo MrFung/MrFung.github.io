@@ -1,0 +1,19 @@
+---
+const { number, title } = Astro.props;
+const slug = `action-${String(number).padStart(2, '0')}`;
+const path = `/assets/img/fuga-trail-camp/actions/${slug}`;
+---
+<figure class="fuga-motion" data-fuga-motion>
+  <img src={`${path}.webp`} data-gif={`${path}.gif`} id={`fuga-${slug}`} alt={`${title}的动作示意`} width="792" height="686" loading="lazy" decoding="async" />
+  <figcaption>
+    <button
+      type="button"
+      class="fuga-button"
+      aria-controls={`fuga-${slug}`}
+      aria-label={`播放循环 GIF · ${title}`}
+      data-fuga-motion-button
+      data-fuga-action={title}
+    >播放循环 GIF</button>
+    <span>动作 {number.toString().padStart(2, '0')}</span>
+  </figcaption>
+</figure>

@@ -1,0 +1,51 @@
+---
+import FugaMotion from './FugaMotion.astro';
+import FugaPhoto from './FugaPhoto.astro';
+import { FUGA_TECHNIQUE_PATH, FUGA_TOPICS } from '../../content/fugaCamp.mjs';
+
+const { hrefFor, cover, photos, albums } = Astro.props;
+---
+<header class="fuga-hero">
+  <div class="fuga-hero-copy">
+    <p class="fuga-eyebrow">2026 冬季 · 杭州站</p>
+    <h1>FUGA 大坡王 <span>训练营</span></h1>
+    <p>把杭州站的课程讲义和上下山基本功整理在一起，复习时查要点，练动作时看示范。</p>
+    <p class="fuga-byline">郭清枫（Maple） · 第十二期学员</p>
+    <a class="fuga-button" href="#fuga-topics">浏览课程与图解 <span aria-hidden="true">↓</span></a>
+  </div>
+  <FugaPhoto photo={cover} hero />
+</header>
+<div class="fuga-shell">
+  <section id="fuga-topics" aria-labelledby="fuga-topic-heading" class="fuga-home-section">
+    <h2 id="fuga-topic-heading">课程与动作</h2>
+    <div class="fuga-topic-grid">
+      {FUGA_TOPICS.map(topic => (
+        <a href={hrefFor(topic.path)} aria-labelledby={`fuga-topic-${topic.kind}`} class="fuga-topic">
+          <div class="fuga-topic-copy">
+            <h3 id={`fuga-topic-${topic.kind}`}>{topic.title}</h3>
+            <p>{topic.description}</p>
+          </div>
+          <span class="fuga-arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="fuga-home-section fuga-spotlight" aria-labelledby="fuga-spotlight-heading">
+    <div class="fuga-spotlight-copy">
+      <p class="fuga-eyebrow">下坡与受控</p>
+      <h2 id="fuga-spotlight-heading">一级台阶练四步</h2>
+      <p>先在规整的低台阶练节奏。第一脚下一级，第二脚跟进，第三、四拍留在同一级轻踏。</p>
+      <a class="fuga-link" href={hrefFor(`${FUGA_TECHNIQUE_PATH}#four-step`)}>阅读完整动作图解 <span aria-hidden="true">→</span></a>
+    </div>
+    <FugaMotion number={6} title="一级台阶练四步" />
+  </section>
+  <section class="fuga-home-section" aria-labelledby="fuga-training-heading">
+    <h2 id="fuga-training-heading">训练现场</h2>
+    <div class="fuga-photo-grid">
+      {photos.map((photo: any) => <FugaPhoto {photo} />)}
+    </div>
+    <p class="fuga-source fuga-photo-credit">
+      喔图相册 {albums.map((album: { date: string; url: string }) => <a href={album.url}>{album.date}</a>)}
+    </p>
+  </section>
+</div>

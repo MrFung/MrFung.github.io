@@ -1,0 +1,12 @@
+---
+import FugaTable from './FugaTable.astro';
+const { sections } = Astro.props;
+---
+{sections.map((section: any, index: number) => (
+  <section class="fuga-content-block" id={`section-${index + 1}`}>
+    <h2>{section.title}</h2>
+    {section.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
+    {section.points?.length > 0 && <ul>{section.points.map((point: string) => <li>{point}</li>)}</ul>}
+    {section.table && <FugaTable {...section.table} />}
+  </section>
+))}
