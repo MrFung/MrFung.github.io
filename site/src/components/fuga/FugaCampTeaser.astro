@@ -5,7 +5,7 @@ import { localizedPath } from '../../i18n/languages.mjs';
 const { locale, readLabel } = Astro.props;
 const href = locale ? localizedPath(locale, FUGA_CAMP_PATH) : FUGA_CAMP_PATH;
 ---
-<article class="fuga-writing-teaser">
+<article class="article-card">
   <div lang="zh-Hans" dir="ltr">
     <span class="lang-label">越野跑 · 杭州站</span>
     <h2>{FUGA_CAMP_TITLE}</h2>
@@ -13,36 +13,3 @@ const href = locale ? localizedPath(locale, FUGA_CAMP_PATH) : FUGA_CAMP_PATH;
   </div>
   <a {href}>{readLabel}</a>
 </article>
-
-<style>
-  .fuga-writing-teaser {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px 24px;
-    padding: clamp(17px, 3vw, 29px);
-    border: 1px solid light-dark(#e4d4df, #503d4b);
-    border-inline-start: 4px solid light-dark(#9d2662, #f39ac9);
-    border-radius: 9px;
-    background: light-dark(#fffafd, #221a22);
-    color: light-dark(#271c25, #f8eef4);
-  }
-  .fuga-writing-teaser .lang-label { color: light-dark(#95275e, #f6a0ce); }
-  .fuga-writing-teaser :where(h2, p) { margin-block: 5px 0; }
-  .fuga-writing-teaser p { color: light-dark(#665261, #cbb7c5); }
-  .fuga-writing-teaser > a {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    min-height: 44px;
-    padding-inline: 14px;
-    border-radius: 7px;
-    background: light-dark(#9d2662, #f39ac9);
-    color: light-dark(#fff, #241522);
-    font-weight: 650;
-  }
-  .fuga-writing-teaser > a:hover { text-decoration: underline; }
-  @media (max-width: 620px) {
-    .fuga-writing-teaser { grid-template-columns: 1fr; }
-  }
-</style>

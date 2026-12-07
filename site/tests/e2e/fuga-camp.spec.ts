@@ -6,6 +6,7 @@ test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ pag
   await page.goto('/zh-Hans/writing/');
   const teaser = page.locator(`a[href="${campPath}"]`);
   await expect(teaser).toHaveCount(1);
+  await expect(page.locator('.article-card').filter({ has: teaser })).toBeVisible();
   await teaser.click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
   await page.getByRole('link', { name: '课程笔记', exact: true }).click();
