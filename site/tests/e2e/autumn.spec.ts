@@ -544,9 +544,9 @@ test(
     const atom = await (
       await page.request.get('/atom.xml')
     ).text();
-    const latestRssDate =
+    const collectionRssDate =
       'Mon, 27 Jul 2026 00:00:00 +0800';
-    const latestAtomDate =
+    const collectionAtomDate =
       '2026-07-27T00:00:00+08:00';
     const publishedEntries = [
       {
@@ -556,8 +556,8 @@ test(
       },
       {
         path: '/zh-Hans/writing/feng-hua-xue-yue/',
-        rssDate: latestRssDate,
-        atomDate: latestAtomDate,
+        rssDate: collectionRssDate,
+        atomDate: collectionAtomDate,
       },
     ];
     const publicationOrder = [
@@ -574,7 +574,13 @@ test(
       atom,
       'entry'
     );
+    const latestRssItem = rss.match(/<item>[\s\S]*?<\/item>/)?.[0];
+    const latestAtomEntry = atom.match(/<entry>[\s\S]*?<\/entry>/)?.[0];
+    const latestRssDate = latestRssItem?.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1];
+    const latestAtomDate = latestAtomEntry?.match(/<updated>([^<]+)<\/updated>/)?.[1];
 
+    expect(latestRssDate).toBeDefined();
+    expect(latestAtomDate).toBeDefined();
     expect(rssMetadata).toContain(
       `<lastBuildDate>${latestRssDate}</lastBuildDate>`
     );

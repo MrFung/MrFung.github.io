@@ -2,6 +2,21 @@ import { expect, test } from '@playwright/test';
 
 const campPath = '/zh-Hans/writing/fuga-trail-camp/';
 
+test('FUGA 专题的正式订阅条目指向中文首页', async ({ page }) => {
+  const rss = await (await page.request.get('/rss.xml')).text();
+  const atom = await (await page.request.get('/atom.xml')).text();
+  const url = `https://www.mrfung.cn${campPath}`;
+  const item = rss.match(/<item>[\s\S]*?<\/item>/g)?.find(entry => entry.includes(url));
+  const entry = atom.match(/<entry>[\s\S]*?<\/entry>/g)?.find(item => item.includes(url));
+
+  expect(item).toBeDefined();
+  expect(entry).toBeDefined();
+  expect(item).toContain(`<link>${url}</link>`);
+  expect(item).toContain('<pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>');
+  expect(entry).toContain(`<link href="${url}"/>`);
+  expect(entry).toContain('<updated>2026-12-07T00:00:00+08:00</updated>');
+});
+
 test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ page }) => {
   await page.goto('/zh-Hans/writing/');
   const teaser = page.locator(`a[href="${campPath}"]`);

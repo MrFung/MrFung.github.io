@@ -3,12 +3,21 @@
   <title>MrFung</title>
   <link href="https://www.mrfung.cn/atom.xml" rel="self"/>
   <link href="https://www.mrfung.cn/"/>
-  <updated>2026-07-27T00:00:00+08:00</updated>
+  <updated>2026-12-07T00:00:00+08:00</updated>
   <id>https://www.mrfung.cn/</id>
   <author>
     <name>MrFung</name>
     <email>MrFung1231@icloud.com</email>
   </author>
+  <entry>
+    <title>FUGA 大坡王训练营</title>
+    <link href="https://www.mrfung.cn/zh-Hans/writing/fuga-trail-camp/"/>
+    <id>https://www.mrfung.cn/zh-Hans/writing/fuga-trail-camp/</id>
+    <published>2026-12-07T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>郭清枫</name></author>
+    <summary>杭州站学员郭清枫整理的课程讲义、课件要点和上下山动作图解，附训练现场照片。</summary>
+  </entry>
   <entry>
     <title>一个人的旅行</title>
     <link href="https://www.mrfung.cn/zh-Hans/writing/solo-journey/"/>

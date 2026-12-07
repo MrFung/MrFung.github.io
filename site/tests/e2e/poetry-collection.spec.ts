@@ -664,11 +664,13 @@ test('订阅源以一个人的旅行为最新诗作', async ({
   const rss = await (await page.request.get('/rss.xml')).text();
   const atom = await (await page.request.get('/atom.xml')).text();
   const path = '/zh-Hans/writing/solo-journey/';
+  const poemRss = rss.match(/<item>[\s\S]*?<\/item>/g)?.find(item => item.includes(path));
+  const poemAtom = atom.match(/<entry>[\s\S]*?<\/entry>/g)?.find(entry => entry.includes(path));
 
-  expect(rss).toContain(
-    '<lastBuildDate>Mon, 27 Jul 2026 00:00:00 +0800</lastBuildDate>'
+  expect(poemRss).toContain(
+    '<pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>'
   );
-  expect(atom).toContain(
+  expect(poemAtom).toContain(
     '<updated>2026-07-27T00:00:00+08:00</updated>'
   );
   expect(rss).toContain(path);
@@ -679,10 +681,10 @@ test('订阅源以一个人的旅行为最新诗作', async ({
   expect(atom.indexOf(path)).toBeLessThan(
     atom.indexOf('/zh-Hans/writing/nian/')
   );
-  expect(rss).toContain(
+  expect(poemRss).toContain(
     '© 郭清枫。保留所有权利。未经授权不得转载或使用。'
   );
-  expect(atom).toContain(
+  expect(poemAtom).toContain(
     '<rights>© 郭清枫。保留所有权利。未经授权不得转载或使用。</rights>'
   );
 });

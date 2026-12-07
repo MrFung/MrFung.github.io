@@ -5,9 +5,16 @@
     <description>Full-stack, AICoding, independent apps, and BillLoopr support.</description>
     <link>https://www.mrfung.cn/</link>
     <atom:link href="https://www.mrfung.cn/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 27 Jul 2026 00:00:00 +0800</lastBuildDate>
-    <pubDate>Mon, 27 Jul 2026 00:00:00 +0800</pubDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
     <ttl>60</ttl>
+    <item>
+      <title><![CDATA[FUGA 大坡王训练营]]></title>
+      <description><![CDATA[杭州站学员郭清枫整理的课程讲义、课件要点和上下山动作图解，附训练现场照片。]]></description>
+      <link>https://www.mrfung.cn/zh-Hans/writing/fuga-trail-camp/</link>
+      <guid isPermaLink="true">https://www.mrfung.cn/zh-Hans/writing/fuga-trail-camp/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
     <item>
       <title><![CDATA[一个人的旅行]]></title>
       <author>MrFung1231@icloud.com (郭清枫)</author>
