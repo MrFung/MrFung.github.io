@@ -2,13 +2,19 @@
 import { FUGA_CAMP_PATH, FUGA_CAMP_SUMMARY, FUGA_CAMP_TITLE } from '../../content/fugaCamp.mjs';
 import { localizedPath } from '../../i18n/languages.mjs';
 
-const { locale, readLabel } = Astro.props;
+interface Props {
+  locale?: string;
+  readLabel: string;
+  heading?: 'h2' | 'h3';
+}
+
+const { locale, readLabel, heading: Heading = 'h2' } = Astro.props;
 const href = locale ? localizedPath(locale, FUGA_CAMP_PATH) : FUGA_CAMP_PATH;
 ---
 <article class="article-card">
   <div lang="zh-Hans" dir="ltr">
     <span class="lang-label">越野跑 · 杭州站</span>
-    <h2>{FUGA_CAMP_TITLE}</h2>
+    <Heading>{FUGA_CAMP_TITLE}</Heading>
     <p>{FUGA_CAMP_SUMMARY}</p>
   </div>
   <a {href}>{readLabel}</a>

@@ -17,6 +17,18 @@ test('FUGA 专题的正式订阅条目指向中文首页', async ({ page }) => {
   expect(entry).toContain('<updated>2026-12-07T00:00:00+08:00</updated>');
 });
 
+test('FUGA 从中文博客首页的文章卡片直达专题', async ({ page }) => {
+  await page.goto('/zh-Hans/');
+  const link = page.locator(`a[href="${campPath}"]`);
+  const card = page.locator('main .writing-list .article-card').filter({ has: link });
+
+  await expect(card).toHaveCount(1);
+  await expect(card.getByRole('heading', { level: 3, name: 'FUGA 大坡王训练营' })).toBeVisible();
+  await card.getByRole('link', { name: '阅读' }).click();
+  await expect(page).toHaveURL(campPath);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
+});
+
 test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ page }) => {
   await page.goto('/zh-Hans/writing/');
   const teaser = page.locator(`a[href="${campPath}"]`);
