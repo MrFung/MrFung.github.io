@@ -114,6 +114,7 @@ test(
       {
         pagePath: '/',
         articleTitles: [
+          'FUGA 大坡王训练营',
           '怪兽小太阳驿站设计',
           '自我介绍：把工程、AICoding 和耐力运动放在一起',
         ],
