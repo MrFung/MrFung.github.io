@@ -6,7 +6,7 @@ const themes = [
 ] as const;
 
 for (const { colorScheme, text, background } of themes) {
-  test(`native language choices are readable in ${colorScheme} mode`, async ({ page }) => {
+  test(`language button stays transparent and native choices remain readable in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('/zh-Hans/tools/fueling-calculator/');
 
@@ -18,8 +18,9 @@ for (const { colorScheme, text, background } of themes) {
     await expect(options.first()).toHaveText('English');
     await expect(options.last()).toHaveText('العربية');
 
-    await expect(select).toHaveCSS('color', text);
-    await expect(select).toHaveCSS('background-color', background);
+    await expect(select).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(select).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await expect(select).toHaveCSS('border-top-width', '0px');
     await expect(select).toHaveCSS('color-scheme', colorScheme);
     await expect(options.first()).toHaveCSS('color', text);
     await expect(options.first()).toHaveCSS('background-color', background);

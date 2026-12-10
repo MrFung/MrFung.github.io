@@ -133,12 +133,13 @@ body.mrfung-jekyll .site-nav {
 .language-switcher select {
   min-height: 2.5rem;
   max-width: 12rem;
-  border: 1px solid var(--mf-line);
+  border: 0;
   border-radius: 999px;
   padding: 0 0.75rem;
+  color: inherit;
+  background-color: transparent;
   color-scheme: light;
 }
-.language-switcher select,
 .language-switcher option {
   color: var(--mf-text);
   background-color: var(--mf-bg);
