@@ -28,7 +28,9 @@ test('首页以博客卡片呈现两个独立工具，训练营补给课可直�
 });
 
 test('屏保用真实 GPX 排跨日过站，换色后下载高清 PNG', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(wallpaperPath);
+  await expect(page.locator('.tw-steps [aria-current="step"]')).toHaveCSS('background-color', 'rgb(163, 40, 88)');
   await page.getByLabel('选择 GPX 文件').setInputFiles({
     name: 'local-test.gpx',
     mimeType: 'application/gpx+xml',
@@ -49,6 +51,11 @@ test('屏保用真实 GPX 排跨日过站，换色后下载高清 PNG', async ({
 
   await page.getByRole('button', { name: '下一步 · 预览屏保' }).click();
   await expect(page.getByText('移动 115 分 + 停留 5 分 = 2:00。终点压关门，余量 0 分。')).toBeVisible();
+  await expect(page.getByText('Maple', { exact: true })).toBeVisible();
+  await expect(page.getByText('个人小红书 · 182426224')).toBeVisible();
+  const authorCode = page.getByRole('img', { name: 'Maple 的小红书二维码' });
+  await expect(authorCode).toBeVisible();
+  await expect.poll(() => authorCode.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(247);
   const color = page.getByRole('button', { name: '岩蓝' });
   await color.click();
   await expect(color).toHaveAttribute('aria-pressed', 'true');
@@ -93,15 +100,17 @@ test('官方站表可带着不同里程一同使用，重新上传保留手填�
 
   await page.getByRole('button', { name: '下一步 · 预览屏保' }).click();
   await expect(page.getByText(/站表 14\.00 km，GPX 11\.12 km/)).toBeVisible();
-  const originalCode = page.getByLabel('原二维码（可选）');
+  await page.getByText('附加署名与二维码', { exact: true }).click();
+  const extraCode = page.getByLabel('附加二维码（可选）');
   const validPng = await page.getByLabel('锁屏高清预览').screenshot();
-  await originalCode.setInputFiles({ name: 'local.png', mimeType: 'image/png', buffer: validPng });
+  await extraCode.setInputFiles({ name: 'local.png', mimeType: 'image/png', buffer: validPng });
   await expect(page.getByText('已读取 local.png。')).toBeVisible();
-  await originalCode.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('not a PNG') });
+  await extraCode.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('not a PNG') });
   await expect(page.getByText(/预览保留上一次有效图片/)).toBeVisible();
   await expect(page.getByRole('button', { name: '下载 PNG' })).toBeEnabled();
-  await page.getByRole('button', { name: '移除原二维码' }).click();
+  await page.getByRole('button', { name: '移除附加二维码' }).click();
   await expect(page.getByText('已移除图片。')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Maple 的小红书二维码' })).toBeVisible();
 });
 
 test('补给快算按航点供水状态更新携水，食物可自动搭配并复制', async ({ page, context }) => {

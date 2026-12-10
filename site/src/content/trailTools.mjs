@@ -12,4 +12,10 @@ export const TRAIL_RACE_WALLPAPER = {
   description: '导入 GPX 和赛事站点，填入目标完赛时间，生成带海拔图和过站表的手机锁屏路书。',
 };
 
+export const TRAIL_WALLPAPER_AUTHOR = {
+  name: 'Maple',
+  account: '个人小红书 · 182426224',
+  qrPath: '/assets/img/trail-tools/maple-xiaohongshu.png',
+};
+
 export const TRAIL_TOOLS = [FUELING_CALCULATOR, TRAIL_RACE_WALLPAPER];

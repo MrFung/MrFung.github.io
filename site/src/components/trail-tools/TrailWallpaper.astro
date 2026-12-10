@@ -1,10 +1,11 @@
 ---
+import { TRAIL_WALLPAPER_AUTHOR as author } from '../../content/trailTools.mjs';
 import '../../styles/trail-wallpaper.css';
 const steps = ['导入轨迹','站点和目标','预览和下载'];
 ---
 <main id="trail-wallpaper" class="tw" lang="zh-Hans" dir="ltr">
   <header class="tw-hero">
-    <div><p>越野赛工具</p><h1>越野赛屏保生成器</h1></div>
+    <h1>越野赛屏保生成器</h1>
     <p>把赛道、过站计划和关门时间放进手机锁屏。</p>
   </header>
   <nav class="tw-steps" aria-label="制作步骤">
@@ -68,10 +69,19 @@ const steps = ['导入轨迹','站点和目标','预览和下载'];
         <div class="tw-palette">{[['山野绿','#43715d'],['岩蓝','#476680'],['砂金','#9a7438']].map(([name,hex],i)=><button type="button" data-color={hex} aria-pressed={i===0?'true':'false'}><i style={'background:'+hex}></i>{name}</button>)}</div>
         <label>自定主题色<input type="color" id="tw-color" value="#43715d"/></label>
       </div>
-      <div class="tw-card"><h2>署名与原码</h2><label>署名（可选）<input id="tw-signature" maxlength="60"/></label>
-        <label>原二维码（可选）<input id="tw-qr" type="file" accept="image/png,image/jpeg,image/webp"/></label>
-        <p id="tw-qr-status" aria-live="polite"></p>
-        <button type="button" id="tw-qr-clear" hidden>移除原二维码</button>
+      <div class="tw-card">
+        <h2>屏保署名</h2>
+        <div class="tw-author">
+          <div><strong>{author.name}</strong><small>{author.account}</small></div>
+          <img id="tw-author-qr" src={author.qrPath} alt={author.name + ' 的小红书二维码'} width="247" height="247"/>
+        </div>
+        <details>
+          <summary>附加署名与二维码</summary>
+          <label>附加署名（可选）<input id="tw-signature" maxlength="60"/></label>
+          <label>附加二维码（可选）<input id="tw-qr" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+          <p id="tw-qr-status" aria-live="polite"></p>
+          <button type="button" id="tw-qr-clear" hidden>移除附加二维码</button>
+        </details>
       </div>
       <div class="tw-card"><h2>过站核对</h2><p id="tw-review"></p><details><summary>查看每枪到站、离站和关门</summary><div id="tw-ledger"></div></details></div>
       <div class="tw-actions"><button data-step="1">返回核对</button><button class="tw-primary" id="tw-save" disabled>下载 PNG</button></div>

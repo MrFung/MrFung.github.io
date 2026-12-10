@@ -99,6 +99,49 @@ test('canvas preserves dated rows, wave shifts on every row and a highlighted ze
   assert.ok(sheetPages({ ...plan, stations: Array(30).fill(plan.stations[0]) }).length > 1);
 });
 
+test('每张屏保在站表说明下保留 Maple 名称、小红书号和原码', async () => {
+  const { drawWallpaper, sheetPages } = await import('../../src/lib/trail-tools/wallpaper/draw.mjs');
+  const plan = createRacePlan({
+    target: 360,
+    starts: Array.from({ length: 7 }, (_, i) => '2026-12-12T' + String(6 + i).padStart(2, '0') + ':00'),
+    stations: Array.from({ length: 12 }, (_, i) => ({ name: '站点 ' + (i + 1), distanceKm: 5 * (i + 1), stop: 0 })),
+  });
+  const originalCode = { width: 247, height: 247 };
+  const extraCode = { width: 240, height: 240 };
+  const pages = sheetPages(plan);
+  assert.equal(pages.length, 4);
+
+  for (const page of pages.keys()) {
+    const labels = [];
+    const images = new Map();
+    const ctx = {
+      fillRect() {},
+      fillText(value, x, y) {
+        labels.push({ value, x, y });
+      },
+      drawImage(image, x, y, width, height) {
+        images.set(image, { x, y, width, height });
+      },
+    };
+    const canvas = { getContext: () => ctx };
+    drawWallpaper(canvas, { plan, race: '多站比赛', authorQr: originalCode, signature: '赛事编辑', qr: extraCode }, page);
+
+    const name = labels.find(({ value }) => value === 'Maple');
+    const account = labels.find(({ value }) => value === '个人小红书 · 182426224');
+    const note = labels.find(({ value }) => value.startsWith('个人计划'));
+    assert.ok(name && account);
+    assert.ok(note.y < name.y && name.y < account.y);
+    const original = images.get(originalCode);
+    const extra = images.get(extraCode);
+    assert.ok(original.x > account.x && original.y > note.y);
+    assert.equal(original.width, original.height);
+    assert.ok(extra.x + extra.width < original.x);
+    assert.ok(original.y + original.height <= canvas.height - 200);
+    assert.ok(labels.some(({ value }) => value === '赛事编辑'));
+    assert.ok(!labels.some(({ value }) => value.includes('跑者整理版')));
+  }
+});
+
 test('import preview splits the real elevation line at track gaps', async () => {
   const { drawProfilePreview } = await import('../../src/lib/trail-tools/wallpaper/draw.mjs');
   let starts = 0;

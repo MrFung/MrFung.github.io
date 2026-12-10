@@ -1,3 +1,4 @@
+import { TRAIL_WALLPAPER_AUTHOR } from '../../../content/trailTools.mjs';
 import { duration, formatTime, formatOffset } from './plan.mjs';
 
 function tint(hex, white) {
@@ -94,14 +95,27 @@ export function drawProfilePreview(canvas, track, stations) {
   canvas.width = 1440;
   canvas.height = 278;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#f0f5ee';
+  ctx.fillStyle = '#faf4f7';
   ctx.fillRect(0, 0, 1440, 278);
   ctx.translate(0, -1192);
-  elevation(ctx, track, stations, '#3d6c51', (value, x, y, size, width) => {
-    ctx.fillStyle = '#2b4835';
+  elevation(ctx, track, stations, '#a32858', (value, x, y, size, width) => {
+    ctx.fillStyle = '#685561';
     ctx.font = '500 ' + size + 'px sans-serif';
     ctx.fillText(value, x, y, width);
   });
+}
+
+function drawAttribution(ctx, y, data, rect, text) {
+  const { name, account } = TRAIL_WALLPAPER_AUTHOR;
+  rect(52, y, 1336, 2, tint(data.color, 0.65));
+  text(name, 52, y + 65, 41, 900, 750);
+  text(account, 52, y + 105, 31, 900);
+  if (data.signature) text(data.signature, 52, y + 144, 28, 900);
+  if (data.qr) {
+    text('附加二维码', 1012, y + 39, 22, 144);
+    fitImage(ctx, data.qr, 1012, y + 52, 144, 144);
+  }
+  if (data.authorQr) fitImage(ctx, data.authorQr, 1208, y + 16, 180, 180);
 }
 
 export function drawWallpaper(canvas, data, pageIndex = 0) {
@@ -113,8 +127,6 @@ export function drawWallpaper(canvas, data, pageIndex = 0) {
     track,
     profile,
     profileStations = plan.stations,
-    signature = '',
-    qr,
     color = '#43715d',
   } = data;
   const pages = sheetPages(plan),
@@ -243,9 +255,9 @@ export function drawWallpaper(canvas, data, pageIndex = 0) {
       );
   });
   const noteY = startY + rowH * page.stations.length + 48;
-  text('个人计划 · 段耗时含前站停留。关门按录入值；后枪按起跑差顺延。', 52, noteY, 28, 1336, 500);
+  const hasPages = pages.length > 1;
+  text('个人计划 · 段耗时含前站停留。关门按录入值；后枪按起跑差顺延。', 52, noteY, 28, hasPages ? 1060 : 1336);
   if (page.waves.length) text('后枪加时满 1 小时以「时:分」表示。', 52, noteY + 40, 26, 1080);
-  if (signature) text(signature, 52, 2820, 32, 1040, 600);
-  if (qr) fitImage(ctx, qr, 1210, 2675, 178, 178);
-  if (pages.length > 1) text('第 ' + (pageIndex + 1) + ' / ' + pages.length + ' 张', 52, 2765, 29, 750);
+  if (hasPages) text('第 ' + (pageIndex + 1) + ' / ' + pages.length + ' 张', 1160, noteY, 27, 228);
+  drawAttribution(ctx, noteY + (page.waves.length ? 67 : 27), { ...data, color }, rect, text);
 }

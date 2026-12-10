@@ -25,6 +25,9 @@ export function initWallpaper(root) {
   let automaticTitle = '';
   const profileInput = bindImageInput($('profile'), $('profile-status'), $('profile-clear'), refresh);
   const qrInput = bindImageInput($('qr'), $('qr-status'), $('qr-clear'), refresh);
+  const authorQr = $('author-qr');
+  authorQr.addEventListener('load', refresh);
+  authorQr.addEventListener('error', refresh);
   const feedback = (message) => {
     $('feedback').textContent = message;
   };
@@ -136,6 +139,8 @@ export function initWallpaper(root) {
     if (!race) throw new Error('请在「站点和目标」填写赛事名称。');
     if (!hasProfile(track) && !profile)
       throw new Error('请在「导入轨迹」上传带海拔的 GPX 或赛事海拔原图。');
+    if (!authorQr.complete) throw new Error('正在读取小红书原码。');
+    if (!authorQr.naturalWidth) throw new Error('小红书原码加载失败，请刷新页面。');
     const starts = [...$('waves').querySelectorAll('input')].map((input) => input.value);
     if (starts.length && !value('start')) throw new Error('多枪计划需先填写首枪日期和时间。');
     if (value('start')) starts.unshift(value('start'));
@@ -178,6 +183,7 @@ export function initWallpaper(root) {
       plan,
       track,
       profile,
+      authorQr,
       qr,
       profileStations,
       trackAligned,
