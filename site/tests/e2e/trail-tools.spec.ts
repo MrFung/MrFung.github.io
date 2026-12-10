@@ -4,18 +4,38 @@ import { makeActivityFit } from '../fixtures/trail-tools/activity-fit.mjs';
 import { timedGpx, timedTcx } from '../fixtures/trail-tools/routes.mjs';
 
 const homePath = '/zh-Hans/';
+const toolsPath = '/zh-Hans/tools/';
 const fuelingPath = '/zh-Hans/tools/fueling-calculator/';
 const wallpaperPath = '/zh-Hans/tools/trail-race-wallpaper/';
 const campPath = '/zh-Hans/writing/fuga-trail-camp/';
 
-test('首页以博客卡片呈现两个独立工具，训练营补给课可直达计算器', async ({ page }) => {
+test('首页统一入口打开越野跑工具目录，训练营和课程入口可用', async ({ page }) => {
   await page.goto(homePath);
-  const tools = page.getByRole('region', { name: '工具', exact: true });
+  await expect(page.getByText('ITRA 441', { exact: true })).toBeVisible();
+  const entry = page.getByRole('link', { name: '越野跑工具', exact: true });
+  await expect(entry).toHaveAttribute('href', toolsPath);
+  await expect(page.getByRole('link', { name: '打开补给计算器' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '打开越野赛屏保生成器' })).toHaveCount(0);
+  const camp = page.locator('.writing-list .article-card').filter({
+    has: page.getByRole('heading', { name: 'FUGA 大坡王训练营', exact: true }),
+  });
+  await expect(camp.getByRole('link', { name: '阅读', exact: true })).toHaveAttribute('href', campPath);
+
+  await entry.click();
+  await expect(page).toHaveURL(toolsPath);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('越野跑工具');
+  const tools = page.getByRole('main');
   await expect(tools.locator('.article-card')).toHaveCount(2);
   await expect(tools.getByRole('link', { name: '打开越野赛屏保生成器' })).toHaveAttribute('href', wallpaperPath);
   await tools.getByRole('link', { name: '打开补给计算器' }).click();
   await expect(page).toHaveURL(fuelingPath);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('补给计算器');
+
+  await page.goto(toolsPath);
+  await page.getByLabel('语言', { exact: true }).selectOption('ja');
+  await expect(page).toHaveURL('/ja/tools/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('トレイルランニングツール');
+  await expect(page.getByRole('link', { name: '打开越野赛屏保生成器' })).toHaveAttribute('href', '/ja/tools/trail-race-wallpaper/');
 
   for (const path of [campPath, `${campPath}courses/nutrition/`, `${campPath}courses/fueling/`]) {
     await page.goto(path);
@@ -23,6 +43,7 @@ test('首页以博客卡片呈现两个独立工具，训练营补给课可直�
   }
 
   const sitemap = await (await page.request.get('/sitemap.txt')).text();
+  expect(sitemap).toContain(`https://www.mrfung.cn${toolsPath}\n`);
   expect(sitemap).toContain(`https://www.mrfung.cn${fuelingPath}`);
   expect(sitemap).toContain(`https://www.mrfung.cn${wallpaperPath}`);
 });

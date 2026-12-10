@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import TrailToolLinks from "../components/trail-tools/TrailToolLinks.astro";
 import PoetryCollectionTeaser from "../components/PoetryCollectionTeaser.astro";
 import FugaCampTeaser from "../components/fuga/FugaCampTeaser.astro";
+import { TRAIL_TOOLS_INDEX_PATH, TRAIL_TOOLS_TITLES } from "../content/trailTools.mjs";
+import { HOME_ITRA_HIGHLIGHT } from "../i18n/messages/site.mjs";
 ---
 <BaseLayout>
   <Hero
@@ -14,7 +15,7 @@ import FugaCampTeaser from "../components/fuga/FugaCampTeaser.astro";
     en="Full-stack builder, AICoding practitioner, and independent product maker. I combine engineering, product taste, and endurance-sport discipline to build useful tools that can be maintained for the long run."
   >
     <div class="hero-tag-grid" aria-label="Profile highlights">
-      <span>ITRA 430</span>
+      <span>{HOME_ITRA_HIGHLIGHT}</span>
       <span>马拉松大众二级 / Marathon Amateur Level 2</span>
       <span>有为青年 / Purpose-driven builder</span>
       <span>红十字救护员 / Red Cross first aider</span>
@@ -25,6 +26,7 @@ import FugaCampTeaser from "../components/fuga/FugaCampTeaser.astro";
       <a class="button primary" href="/apps/">应用 / Apps</a>
       <a class="button" href="/writing/">文章 / Writing</a>
       <a class="button" href="/about/">关于 / About</a>
+      <a class="button" id="trail-tools-entry" href={TRAIL_TOOLS_INDEX_PATH}>{TRAIL_TOOLS_TITLES['zh-Hans']} / {TRAIL_TOOLS_TITLES.en}</a>
     </div>
   </Hero>
 
@@ -63,8 +65,6 @@ import FugaCampTeaser from "../components/fuga/FugaCampTeaser.astro";
         </article>
       </div>
     </section>
-
-    <TrailToolLinks legacy />
 
     <section class="section">
       <div class="section-heading">

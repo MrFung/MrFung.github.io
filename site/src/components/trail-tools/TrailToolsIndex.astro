@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../BaseLayout.astro';
+import { TRAIL_TOOLS, TRAIL_TOOLS_INDEX_PATH, TRAIL_TOOLS_TITLES } from '../../content/trailTools.mjs';
+import { localizedPath } from '../../i18n/languages.mjs';
+
+const { locale = 'en' } = Astro.props;
+const title = TRAIL_TOOLS_TITLES[locale];
+---
+<BaseLayout {locale} routePath={TRAIL_TOOLS_INDEX_PATH} title={`${title} - MrFung`}>
+  <header class="page-intro"><div class="section"><h1>{title}</h1></div></header>
+  <main class="section">
+    <div class="writing-list" lang="zh-Hans" dir="ltr">
+      {TRAIL_TOOLS.map((tool) => (
+        <article class="article-card">
+          <div>
+            <h2>{tool.title}</h2>
+            <p>{tool.description}</p>
+          </div>
+          <a aria-label={`打开${tool.title}`} href={localizedPath(locale, tool.path)}>打开</a>
+        </article>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import TrailToolsIndex from '../../../components/trail-tools/TrailToolsIndex.astro';
+import { getStaticLocalePaths } from '../../../i18n/languages.mjs';
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const { locale } = Astro.params;
+---
+<TrailToolsIndex {locale} />

@@ -1,3 +1,20 @@
+export const TRAIL_TOOLS_INDEX_PATH = '/tools/';
+
+export const TRAIL_TOOLS_TITLES = {
+  en: 'Trail Running Tools',
+  'zh-Hans': '越野跑工具',
+  'zh-Hant': '越野跑工具',
+  ja: 'トレイルランニングツール',
+  ko: '트레일 러닝 도구',
+  es: 'Herramientas para trail running',
+  fr: 'Outils pour le trail',
+  de: 'Trailrunning-Werkzeuge',
+  'pt-BR': 'Ferramentas para corrida em trilhas',
+  it: 'Strumenti per il trail running',
+  ru: 'Инструменты для трейлраннинга',
+  ar: 'أدوات الجري الجبلي',
+};
+
 export const FUELING_CALCULATOR = {
   slug: 'fueling-calculator',
   title: '补给计算器',
