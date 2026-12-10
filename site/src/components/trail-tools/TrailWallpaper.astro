@@ -4,7 +4,7 @@ const steps = ['导入轨迹','站点和目标','预览和下载'];
 ---
 <main id="trail-wallpaper" class="tw" lang="zh-Hans" dir="ltr">
   <header class="tw-hero">
-    <div><p>越野赛工具</p><h1>屏保生成器</h1></div>
+    <div><p>越野赛工具</p><h1>越野赛屏保生成器</h1></div>
     <p>把赛道、过站计划和关门时间放进手机锁屏。</p>
   </header>
   <nav class="tw-steps" aria-label="制作步骤">
@@ -16,12 +16,15 @@ const steps = ['导入轨迹','站点和目标','预览和下载'];
       <p>在本机读取轨迹、海拔和标记点。请用赛事路书核对补给站。</p>
       <label class="tw-file"><strong>选择 GPX 文件</strong><input id="tw-gpx" type="file" accept=".gpx,application/gpx+xml"/></label>
       <p id="tw-file-status" role="status">尚未载入轨迹</p>
+      <button type="button" id="tw-use-candidates" hidden>用 GPX 候选站替换站表</button>
       <dl class="tw-metrics" id="tw-metrics" hidden></dl>
       <canvas id="tw-track-preview" aria-label="导入轨迹的实际海拔剖面" hidden></canvas>
       <button type="button" id="tw-demo">载入演示赛道</button>
     </div>
     <div class="tw-card">
       <label>赛事海拔图（可选）<input id="tw-profile" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+      <p id="tw-profile-status" aria-live="polite"></p>
+      <button type="button" id="tw-profile-clear" hidden>移除赛事海拔图</button>
       <p>没有 GPX 时，可上传原图并在下一步手填站点。缺少分段升降时按距离分配时间。</p>
     </div>
     <div class="tw-actions"><button class="tw-primary" data-step="1">下一步 · 站点和目标</button></div>
@@ -67,6 +70,8 @@ const steps = ['导入轨迹','站点和目标','预览和下载'];
       </div>
       <div class="tw-card"><h2>署名与原码</h2><label>署名（可选）<input id="tw-signature" maxlength="60"/></label>
         <label>原二维码（可选）<input id="tw-qr" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+        <p id="tw-qr-status" aria-live="polite"></p>
+        <button type="button" id="tw-qr-clear" hidden>移除原二维码</button>
       </div>
       <div class="tw-card"><h2>过站核对</h2><p id="tw-review"></p><details><summary>查看每枪到站、离站和关门</summary><div id="tw-ledger"></div></details></div>
       <div class="tw-actions"><button data-step="1">返回核对</button><button class="tw-primary" id="tw-save" disabled>下载 PNG</button></div>
