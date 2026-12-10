@@ -1,0 +1,39 @@
+---
+import FuelRoute from './FuelRoute.astro';
+import FuelHistory from './FuelHistory.astro';
+import FuelFoods from './FuelFoods.astro';
+import '../../styles/trail-fueling.css';
+const modes = [['time','按用时'], ['route','导入 GPX'], ['history','参考历史'], ['foods','选补给品']];
+const inputs = [
+  ['minutes','预计用时（分钟）',180], ['carbs','碳水（g/小时）',60],
+  ['fluid','饮水（mL/小时）',500], ['sodium','钠浓度（mg/L）',600],
+];
+---
+<main id="trail-fueling" lang="zh-Hans" dir="ltr">
+  <header class="fuel-hero"><p>FUGA 大坡王训练营</p><h1>补给计算器</h1></header>
+  <div class="fuel-content">
+    <nav class="fuel-modes" aria-label="补给计划">
+      {modes.map(([id,label]) => <button type="button" data-mode={id} aria-controls={'fuel-'+id} aria-pressed={id==='time'}>{label}</button>)}
+    </nav>
+    <div class="fuel-grid">
+      <section class="fuel-card" id="fuel-time" aria-label="训练参数">
+        <h2>训练参数</h2><p>从课程示例开始，按自己的训练计划调整。</p>
+        <div class="fuel-fields">
+          {inputs.map(([id,label,value]) => <label>{label}<input data-goal={id} type="number" min={id==='minutes'?'0.01':'0'} step="any" value={value} required /></label>)}
+        </div>
+      </section>
+      <section class="fuel-card fuel-total" aria-live="polite"><h2>全程目标</h2>
+        <dl>{[['碳水','180','g','carbs'],['液体','1,500','mL','fluid'],['钠','900','mg','sodium']].map(([label,value,unit,id]) =>
+          <div><dt>{label}</dt><dd><strong data-total={id}>{value}</strong><small>{unit}</small></dd></div>)}</dl>
+        <p id="fuel-error"></p>
+      </section>
+    </div>
+    <FuelRoute /><FuelHistory /><FuelFoods />
+    <p id="fuel-storage-error" role="status"></p>
+  </div>
+</main>
+<script>
+  import { mountFueling } from '../../lib/trail-tools/fueling/app.mjs';
+  const root = document.querySelector('#trail-fueling');
+  if (root) mountFueling(root);
+</script>

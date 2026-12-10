@@ -1,0 +1,30 @@
+---
+const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升（m）'],['elapsedMinutes','经过用时（分钟）'],['timerMinutes','计时器用时（分钟）'],['caloriesKcal','活动热量（kcal）'],['heartRateBpm','平均心率（bpm）']];
+---
+<section class="fuel-grid" id="fuel-history" data-panel hidden aria-label="参考历史">
+  <div class="fuel-card"><h2>历史活动</h2>
+    <label>导入活动文件<input type="file" id="fuel-history-file" accept=".gpx,.fit,.tcx" /></label>
+    <p id="fuel-history-status" role="status">GPX、TCX 或 FIT。仅在本机保存摘要。</p>
+    <label>本机历史<select id="fuel-record-select"></select></label>
+    <button id="fuel-new-record">新增手动记录</button>
+    <div class="fuel-fields">
+      <label>活动名称<input data-record="title" maxlength="100" /></label>
+      <label>历史活动类型<select data-record="kind"><option value="">未记录</option><option value="trail">越野</option><option value="road">路跑</option></select></label>
+      {values.map(([id,label])=><label>{label}<input type="number" min="0" step="any" data-record={id} placeholder="未记录" /></label>)}
+      <label>比对用时<select data-record="timeBasis"><option value="elapsed">经过用时</option><option value="timer">计时器用时</option></select></label>
+    </div>
+    <p id="fuel-calorie-source"></p><button id="fuel-use-history">采用历史用时</button>
+  </div>
+  <div class="fuel-card"><h2>本次活动对照</h2>
+    <div class="fuel-fields">
+      <label>本次活动类型<select id="fuel-current-kind"><option value="trail">越野</option><option value="road">路跑</option></select></label>
+      <label>本次距离（km）<input type="number" id="fuel-current-distance" value="18" min="0" step="any" /></label>
+      <label>本次爬升（m）<input type="number" id="fuel-current-ascent" value="600" min="0" step="any" /></label>
+    </div>
+    <label class="fuel-check"><input type="checkbox" id="fuel-same-course" />确认同一线路</label>
+    <label class="fuel-check"><input type="checkbox" id="fuel-same-effort" checked />两次活动强度相近</label>
+    <p>活动类型与强度须相近。不同线路按距离相差 20% 以内、爬升相差 20% 或 50 m 以内筛选。</p>
+    <h3>活动热量参考</h3><output id="fuel-kcal"></output>
+    <p>活动热量用于比较运动负荷。摄入计划采用上方每小时目标。</p>
+  </div>
+</section>

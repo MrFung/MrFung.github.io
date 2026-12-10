@@ -1,0 +1,14 @@
+<section class="fuel-grid" id="fuel-route" data-panel hidden aria-label="导入 GPX">
+  <div class="fuel-card">
+    <h2>路线与补水点</h2>
+    <label>选择路线 GPX<input id="fuel-track-file" type="file" accept=".gpx" /></label>
+    <p id="fuel-track-info" role="status">文件仅在本机读取。也可以手动添加补水点。</p>
+    <button id="fuel-track-time" hidden>采用记录用时</button>
+    <p>航点需确认可补水。粗估到达时间按里程和爬升分配，每爬升 100 m 折算 1 km，缺少海拔时只按里程。可手动修改。</p>
+    <div id="fuel-stations"></div><button id="fuel-add-station">添加补水点</button>
+  </div>
+  <div class="fuel-card"><h2>携水检查</h2>
+    <label>容器容量（mL）<input type="number" id="fuel-capacity" value="1000" min="0" step="any" /></label>
+    <div id="fuel-legs"></div><p id="fuel-water-check" role="status"></p>
+  </div>
+</section>

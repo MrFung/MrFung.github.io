@@ -1,0 +1,12 @@
+<section class="fuel-grid" id="fuel-foods" data-panel hidden aria-label="选补给品">
+  <div class="fuel-card"><h2>常用补给品</h2>
+    <p>每份数值为课程演算示例。展开后可按包装标签修改。勾选候选品可参与自动组合。</p>
+    <div id="fuel-food-list"></div><button id="fuel-add-food">添加自定义补给品</button>
+    <button id="fuel-combine">自动组合</button><p id="fuel-combo-status" role="status"></p>
+  </div>
+  <div class="fuel-card"><h2>摄入核对</h2><div id="fuel-food-result" aria-live="polite"></div>
+    <h3>携带清单</h3><ul id="fuel-packing"></ul><p>可拆分食物按实际摄入计算，携带数量向上取整到整份。</p>
+    <button id="fuel-copy">复制清单</button><p id="fuel-copy-status" role="status"></p>
+    <label hidden id="fuel-copy-fallback">复制以下清单<textarea readonly></textarea></label>
+  </div>
+</section>
