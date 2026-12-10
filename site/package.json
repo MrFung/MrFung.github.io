@@ -15,7 +15,8 @@
     "pw:install": "playwright install chromium"
   },
   "dependencies": {
-    "astro": "^7.0.7"
+    "astro": "^7.0.7",
+    "fit-file-parser": "6.2.10"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1"
