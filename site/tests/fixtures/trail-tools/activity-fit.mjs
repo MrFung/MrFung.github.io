@@ -5,9 +5,11 @@ export function makeActivityFit({ withCalories = true, withSession = true } = {}
   const encoder = new FitEncoder();
   const start = FitEncoder.toFitTimestamp(new Date('2025-04-01T02:00:00Z'));
   const field = (number, size, baseType, value) => ({ number, size, baseType, value });
+  const product = FitEncoder.string('Synthetic Trail Watch');
   encoder.writeMessage(0, [
     field(0, 1, FitBaseType.Enum, withSession ? 4 : 6),
     field(4, 4, FitBaseType.Uint32, start),
+    field(8, product.byteLength, FitBaseType.String, product),
   ]);
   if (withSession) {
     const fields = [

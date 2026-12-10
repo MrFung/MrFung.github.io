@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../BaseLayout.astro';
+import { FUELING_CALCULATOR } from '../../content/trailTools.mjs';
+import FuelingCalculator from './FuelingCalculator.astro';
+import TrailWallpaper from './TrailWallpaper.astro';
+
+const { tool, locale = 'en' } = Astro.props;
+---
+<BaseLayout {locale} routePath={tool.path} title={`${tool.title} - MrFung`} description={tool.description}>
+  <div class="trail-tool-shell">
+    {tool.slug === FUELING_CALCULATOR.slug ? <FuelingCalculator /> : <TrailWallpaper />}
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body:has(> .trail-tool-shell) > .site-nav {
+    position: sticky;
+  }
+
+  @media (max-width: 820px) {
+    body:has(> .trail-tool-shell) > .site-nav {
+      position: relative;
+    }
+  }
+</style>

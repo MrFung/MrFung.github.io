@@ -1,0 +1,34 @@
+---
+import { TRAIL_TOOLS } from '../../content/trailTools.mjs';
+import { localizedPath } from '../../i18n/languages.mjs';
+
+const { locale = 'en', legacy = false } = Astro.props;
+const headings: Record<string, string> = {
+  en: 'Tools', 'zh-Hans': '工具', 'zh-Hant': '工具', ja: 'ツール', ko: '도구',
+  es: 'Herramientas', fr: 'Outils', de: 'Werkzeuge', 'pt-BR': 'Ferramentas',
+  it: 'Strumenti', ru: 'Инструменты', ar: 'الأدوات',
+};
+---
+<section class="section" aria-labelledby="trail-tool-links-heading">
+  <div class="section-heading">
+    <h2 id="trail-tool-links-heading">{legacy ? '工具 / Tools' : headings[locale]}</h2>
+  </div>
+  <div class="trail-tool-list" lang="zh-Hans" dir="ltr">
+    {TRAIL_TOOLS.map((tool) => (
+      <article class="article-card">
+        <div>
+          <h3>{tool.title}</h3>
+          <p>{tool.description}</p>
+        </div>
+        <a aria-label={`打开${tool.title}`} href={legacy ? tool.path : localizedPath(locale, tool.path)}>打开</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .trail-tool-list {
+    display: grid;
+    gap: 16px;
+  }
+</style>

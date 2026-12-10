@@ -2,6 +2,7 @@
 import FugaMotion from './FugaMotion.astro';
 import FugaPhoto from './FugaPhoto.astro';
 import { FUGA_TECHNIQUE_PATH, FUGA_TOPICS } from '../../content/fugaCamp.mjs';
+import { FUELING_CALCULATOR } from '../../content/trailTools.mjs';
 
 const { hrefFor, cover, photos, albums } = Astro.props;
 ---
@@ -29,6 +30,11 @@ const { hrefFor, cover, photos, albums } = Astro.props;
         </a>
       ))}
     </div>
+  </section>
+  <section class="fuga-home-section" aria-labelledby="fuga-fueling-heading">
+    <h2 id="fuga-fueling-heading">{FUELING_CALCULATOR.title}</h2>
+    <p>{FUELING_CALCULATOR.description}</p>
+    <a class="fuga-link" href={hrefFor(FUELING_CALCULATOR.path)}>打开补给计算器 <span aria-hidden="true">→</span></a>
   </section>
   <section class="fuga-home-section fuga-spotlight" aria-labelledby="fuga-spotlight-heading">
     <div class="fuga-spotlight-copy">

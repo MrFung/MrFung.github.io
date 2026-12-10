@@ -135,7 +135,7 @@ test(
       await expectPoetryCollectionTeaser(page);
 
       await expect(
-        page.locator('.article-card h2, .article-card h3')
+        page.locator('.writing-list .article-card').getByRole('heading')
       ).toHaveText(entry.articleTitles);
     }
   }

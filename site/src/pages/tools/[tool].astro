@@ -1,0 +1,11 @@
+---
+import TrailToolPage from '../../components/trail-tools/TrailToolPage.astro';
+import { TRAIL_TOOLS } from '../../content/trailTools.mjs';
+
+export function getStaticPaths() {
+  return TRAIL_TOOLS.map(tool => ({ params: { tool: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+---
+<TrailToolPage {tool} />

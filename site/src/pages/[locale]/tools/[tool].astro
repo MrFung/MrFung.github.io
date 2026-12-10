@@ -1,0 +1,15 @@
+---
+import TrailToolPage from '../../../components/trail-tools/TrailToolPage.astro';
+import { TRAIL_TOOLS } from '../../../content/trailTools.mjs';
+import { SUPPORTED_LOCALES } from '../../../i18n/languages.mjs';
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.flatMap(locale => TRAIL_TOOLS.map(tool => ({
+    params: { locale, tool: tool.slug },
+    props: { locale, tool },
+  })));
+}
+
+const { tool, locale } = Astro.props;
+---
+<TrailToolPage {tool} {locale} />

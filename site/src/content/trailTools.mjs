@@ -1,0 +1,15 @@
+export const FUELING_CALCULATOR = {
+  slug: 'fueling-calculator',
+  title: '补给计算器',
+  path: '/tools/fueling-calculator/',
+  description: '按用时或赛道计算碳水、水和钠，搭配常见补给品，核对每段要带多少。',
+};
+
+export const TRAIL_RACE_WALLPAPER = {
+  slug: 'trail-race-wallpaper',
+  title: '越野赛屏保生成器',
+  path: '/tools/trail-race-wallpaper/',
+  description: '导入 GPX 和赛事站点，填入目标完赛时间，生成带海拔图和过站表的手机锁屏路书。',
+};
+
+export const TRAIL_TOOLS = [FUELING_CALCULATOR, TRAIL_RACE_WALLPAPER];
