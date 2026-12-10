@@ -8,7 +8,7 @@ const { tool, locale = 'en' } = Astro.props;
 ---
 <BaseLayout {locale} routePath={tool.path} title={`${tool.title} - MrFung`} description={tool.description}>
   <div class="trail-tool-shell">
-    {tool.slug === FUELING_CALCULATOR.slug ? <FuelingCalculator /> : <TrailWallpaper />}
+    {tool.slug === FUELING_CALCULATOR.slug ? <FuelingCalculator {locale} /> : <TrailWallpaper />}
   </div>
 </BaseLayout>
 

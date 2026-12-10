@@ -1,0 +1,87 @@
+---
+import { FUGA_CAMP_PATH } from '../../content/fugaCamp.mjs';
+import { localizedPath } from '../../i18n/languages.mjs';
+import { targets } from '../../lib/trail-tools/fueling/plan.mjs';
+import { conditionOptions, defaultDuration, effortOptions, splitDuration, suggestedRates } from '../../lib/trail-tools/fueling/quick-plan.mjs';
+import { format, units } from '../../lib/trail-tools/fueling/ui.mjs';
+
+const { locale = 'en' } = Astro.props;
+const notesPath = localizedPath(locale, `${FUGA_CAMP_PATH}courses/fueling/`);
+const time = splitDuration(defaultDuration);
+const rates = suggestedRates(defaultDuration)!;
+const totals = targets(defaultDuration, rates.carbs, rates.fluid, rates.sodium)!;
+const hourly = targets(60, rates.carbs, rates.fluid, rates.sodium)!;
+const customFields = [
+  ['carbs', '碳水（g/小时）'],
+  ['fluid', '饮水（mL/小时）'],
+  ['sodium', '钠浓度（mg/L）'],
+] as const;
+const results = [
+  ['carbs', '碳水'],
+  ['fluid', '液体'],
+  ['sodium', '钠'],
+] as const;
+---
+<div class="fuel-grid">
+  <section class="fuel-card" id="fuel-time" aria-labelledby="fuel-time-heading">
+    <h2 id="fuel-time-heading">训练参数</h2>
+    <fieldset class="fuel-duration">
+      <legend>预计用时</legend>
+      <div class="fuel-fields">
+        <label>小时<input data-duration="hours" type="number" min="0" step="1" inputmode="numeric" value={time.hours} /></label>
+        <label>分钟<input data-duration="minutes" type="number" min="0" step="any" inputmode="decimal" value={time.minutes} /></label>
+      </div>
+    </fieldset>
+    <div class="fuel-fields" id="fuel-auto-targets">
+      <label>
+        运动强度
+        <select id="fuel-effort">
+          {effortOptions.map(({ value, label }) => <option value={value} selected={value === 'steady'}>{label}</option>)}
+        </select>
+      </label>
+      <label>
+        出汗情况
+        <select id="fuel-conditions">
+          {conditionOptions.map(({ value, label }) => <option value={value} selected={value === 'mild'}>{label}</option>)}
+        </select>
+      </label>
+    </div>
+    <button type="button" id="fuel-mode-toggle" aria-controls="fuel-custom-targets" aria-expanded="false">
+      自定义每小时目标
+    </button>
+    <div id="fuel-custom-targets" class="fuel-fields" hidden>
+      {customFields.map(([id, label]) => (
+        <label>{label}<input data-goal={id} type="number" min="0" step="any" inputmode="decimal" value={rates[id]} required /></label>
+      ))}
+    </div>
+  </section>
+  <section class="fuel-card fuel-total" aria-labelledby="fuel-total-heading">
+    <header>
+      <h2 id="fuel-total-heading">全程补给</h2>
+      <p id="fuel-plan-duration">{time.hours} 小时 · 自动估算</p>
+    </header>
+    <dl aria-live="polite">
+      {results.map(([id, label]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <strong data-total={id}>{format(totals[id])}</strong><small>{units[id]}</small>
+            <small class="fuel-hourly" data-hourly={id}>{format(hourly[id])} {units[id]}/小时</small>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p id="fuel-guidance">液体按出汗情况估算备水，饮用时按口渴调整。</p>
+    <p id="fuel-error" role="status"></p>
+    <button type="button" id="fuel-plan-foods" disabled>按目标搭配补给品</button>
+    <details class="fuel-method">
+      <summary>计算依据</summary>
+      <p>碳水按时间和强度取起步值。补给较长且强度高时，先在训练中练习混合碳水的耐受。液体按出汗情况估算备水量。长课按课堂每升 500–800 mg 钠的范围取 600 mg/L 作起点。</p>
+      <p>
+        <a href={notesPath}>训练营补给课</a>
+        <a href="https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/sports-drink/how-and-when-do-i-use-it" rel="noopener noreferrer">AIS 运动营养</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/28985128/" rel="noopener noreferrer">NATA 补水参考</a>
+      </p>
+    </details>
+  </section>
+</div>

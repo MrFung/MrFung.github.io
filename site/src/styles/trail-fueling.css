@@ -197,3 +197,49 @@
     min-height: 44px;
   }
 }
+#trail-fueling .fuel-duration {
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+#trail-fueling .fuel-duration legend {
+  margin-bottom: 5px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+#trail-fueling .fuel-hourly {
+  display: block;
+  margin-top: 4px;
+  color: var(--fuel-accent);
+  font-size: 0.82rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#trail-fueling .fuel-method {
+  padding-top: 6px;
+  border-top: 1px solid var(--fuel-line);
+}
+#trail-fueling .fuel-method p {
+  margin-top: 5px;
+}
+#trail-fueling .fuel-method a {
+  margin-inline-end: 9px;
+  color: var(--fuel-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#trail-fueling #fuel-plan-foods {
+  color: var(--fuel-paper);
+  background: var(--fuel-accent);
+  border-color: var(--fuel-accent);
+}
+#trail-fueling #fuel-plan-foods:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#trail-fueling #fuel-error {
+  color: var(--fuel-accent);
+  font-weight: 650;
+}

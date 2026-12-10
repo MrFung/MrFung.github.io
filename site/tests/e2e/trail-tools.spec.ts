@@ -217,3 +217,76 @@ test('从演示切换到实际 GPX 会清除演示数据并保留明确修改的
   await expect(page.getByLabel('组别')).toHaveValue('我的真实组别');
   await expect(page.getByLabel('中途站名')).toHaveValue('溪边站');
 });
+
+test('快算用小时分钟与运动条件生成参考量，并能直接搭配食物', async ({ page }) => {
+  await page.goto(fuelingPath);
+  await page.getByLabel('小时', { exact: true }).fill('1');
+  await page.getByLabel('分钟', { exact: true }).fill('30');
+  await page.getByLabel('运动强度').selectOption('steady');
+  await page.getByLabel('出汗情况').selectOption('warm');
+  await expect(page.locator('[data-hourly=carbs]')).toHaveText('45 g/小时');
+  await expect(page.locator('[data-hourly=fluid]')).toHaveText('650 mL/小时');
+  await expect(page.locator('[data-hourly=sodium]')).toHaveText('390 mg/小时');
+  await expect(page.locator('[data-total=carbs]')).toHaveText('67.5');
+  await expect(page.locator('[data-total=fluid]')).toHaveText('975');
+  await expect(page.locator('[data-total=sodium]')).toHaveText('585');
+  await page.getByRole('button', { name: '按目标搭配补给品' }).click();
+  await expect(page.getByRole('button', { name: '选补给品', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#fuel-food-result')).toContainText('目标 67.5 g');
+  await expect(page.locator('#fuel-packing')).toContainText('携带');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('旧版的手动目标会恢复，自动与手动可反复切换', async ({ page }) => {
+  await page.addInitScript(() => {
+    const key = 'fuga.fueling.v1.goals';
+    if (!localStorage.getItem(key)) {
+      localStorage.setItem(key, JSON.stringify({ minutes: 125, carbs: 48, fluid: 620, sodium: 0 }));
+    }
+  });
+  await page.goto(fuelingPath);
+  await expect(page.getByLabel('小时', { exact: true })).toHaveValue('2');
+  await expect(page.getByLabel('分钟', { exact: true })).toHaveValue('5');
+  const carbs = page.getByLabel('碳水（g/小时）');
+  await expect(carbs).toHaveValue('48');
+  await carbs.fill('36');
+  await expect(page.locator('[data-total=carbs]')).toHaveText('75');
+  await page.getByRole('button', { name: '恢复自动估算' }).click();
+  await expect(carbs).toBeHidden();
+  await expect(page.locator('[data-hourly=carbs]')).toHaveText('45 g/小时');
+  await page.reload();
+  await page.getByRole('button', { name: '自定义每小时目标' }).click();
+  await expect(carbs).toHaveValue('36');
+});
+
+test('短训练、空用时和历史回填都在快算里正确显示', async ({ page }) => {
+  await page.goto(fuelingPath);
+  const hours = page.getByLabel('小时', { exact: true });
+  const minutes = page.getByLabel('分钟', { exact: true });
+  await hours.fill('0');
+  await minutes.fill('45');
+  await expect(page.locator('[data-total=carbs]')).toHaveText('0');
+  await expect(page.locator('[data-total=sodium]')).toHaveText('0');
+  await expect(page.locator('#fuel-guidance')).toContainText('按口渴');
+  await minutes.fill('60');
+  await expect(page.locator('#fuel-error')).toContainText('分钟应小于 60');
+  await expect(page.getByRole('button', { name: '按目标搭配补给品' })).toBeDisabled();
+  await hours.fill('');
+  await minutes.fill('');
+  await expect(page.locator('#fuel-error')).toContainText('请填写大于零的用时');
+  await page.getByRole('button', { name: '参考历史', exact: true }).click();
+  await page.getByRole('button', { name: '采用历史经过用时' }).click();
+  await expect(hours).toHaveValue('2');
+  await expect(minutes).toHaveValue('55');
+  await expect(page.locator('[data-total=carbs]')).toHaveText('175');
+
+  await page.getByRole('button', { name: '导入 GPX', exact: true }).click();
+  await page.getByLabel('选择路线 GPX').setInputFiles({
+    name: 'timed-route.gpx', mimeType: 'application/gpx+xml',
+    buffer: Buffer.from(timedGpx.replace('T03:00:00Z', 'T02:45:15Z')),
+  });
+  await page.getByRole('button', { name: /采用记录用时/ }).click();
+  await expect(hours).toHaveValue('2');
+  await expect(minutes).toHaveValue('45.25');
+  await expect(page.locator('[data-total=carbs]')).toHaveText('165.25');
+});
