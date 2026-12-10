@@ -1,4 +1,5 @@
 ---
+import FuelSweat from './FuelSweat.astro';
 const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升（m）'],['elapsedMinutes','经过用时（分钟）'],['timerMinutes','计时器用时（分钟）'],['caloriesKcal','活动热量（kcal）'],['heartRateBpm','平均心率（bpm）']];
 ---
 <section class="fuel-grid" id="fuel-history" data-panel hidden aria-label="参考历史">
@@ -10,10 +11,10 @@ const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升�
     <div class="fuel-fields">
       <label>活动名称<input data-record="title" maxlength="100" /></label>
       <label>历史活动类型<select data-record="kind"><option value="">未记录</option><option value="trail">越野</option><option value="road">路跑</option></select></label>
-      {values.map(([id,label])=><label>{label}<input type="number" min="0" step="any" data-record={id} placeholder="未记录" /></label>)}
+      {values.map(([id,label])=><label>{label}<input type="number" min="0" step="any" data-record={id} placeholder="未记录" /><small data-source={id}></small></label>)}
       <label>比对用时<select data-record="timeBasis"><option value="elapsed">经过用时</option><option value="timer">计时器用时</option></select></label>
     </div>
-    <p id="fuel-calorie-source"></p><button id="fuel-use-history">采用历史用时</button>
+    <p id="fuel-history-source"></p><button id="fuel-use-history">采用历史经过用时</button>
   </div>
   <div class="fuel-card"><h2>本次活动对照</h2>
     <div class="fuel-fields">
@@ -23,8 +24,13 @@ const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升�
     </div>
     <label class="fuel-check"><input type="checkbox" id="fuel-same-course" />确认同一线路</label>
     <label class="fuel-check"><input type="checkbox" id="fuel-same-effort" checked />两次活动强度相近</label>
-    <p>活动类型与强度须相近。不同线路按距离相差 20% 以内、爬升相差 20% 或 50 m 以内筛选。</p>
+    <label id="fuel-current-timer-field" hidden>
+      本次预计计时器用时（分钟）
+      <input type="number" id="fuel-current-timer" min="0" step="any" />
+    </label>
+    <p>同类且强度相近才比较。不同线路的距离差须在 20% 以内。越野还核对爬升差，容许范围为 20% 和 50 m 中较大的一个。</p>
     <h3>活动热量参考</h3><output id="fuel-kcal"></output>
     <p>活动热量用于比较运动负荷。摄入计划采用上方每小时目标。</p>
+    <FuelSweat />
   </div>
 </section>

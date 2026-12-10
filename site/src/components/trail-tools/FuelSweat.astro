@@ -1,0 +1,45 @@
+---
+const fields = [
+  ['before', '运动前体重（kg）'],
+  ['after', '运动后体重（kg）'],
+  ['drinks', '喝了多少（mL）'],
+  ['urine', '运动中排尿（mL）'],
+  ['minutes', '实测用时（分钟）'],
+];
+---
+<details id="fuel-sweat" class="fuel-item">
+  <summary>实测出汗率（可选）</summary>
+  <p>用同一次训练测得的体重、饮水量和用时估算。结果只用于参考，饮水目标可在上方调整。</p>
+  <div class="fuel-fields">
+    {fields.map(([key, label]) => (
+      <label>
+        {label}
+        <input type="number" data-sweat={key} min="0" step="any" value={key === 'urine' ? 0 : undefined} />
+      </label>
+    ))}
+  </div>
+  <output id="fuel-sweat-rate" aria-live="polite"></output>
+  <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/" rel="noopener noreferrer">测量方法 · NATA</a></p>
+</details>
+
+<script>
+  import { measuredSweatRate } from '../../lib/trail-tools/fueling/plan.mjs';
+  import { format } from '../../lib/trail-tools/fueling/ui.mjs';
+
+  const region = document.querySelector('#fuel-sweat');
+  const fields = [...region.querySelectorAll<HTMLInputElement>('[data-sweat]')];
+  const output = region.querySelector('output');
+  region.addEventListener('input', () => {
+    const { before, after, drinks, urine, minutes } = Object.fromEntries(
+      fields.map(field => [field.dataset.sweat, field.value])
+    );
+    if (fields.some(field => !field.value)) {
+      output.textContent = '';
+      return;
+    }
+    const rate = measuredSweatRate(before, after, drinks, urine, minutes);
+    output.textContent = rate === null
+      ? '无法估算，请核对称重、用时和喝入排出的液体量。'
+      : '该次训练的估算出汗率约 ' + format(Math.round(rate)) + ' mL/h';
+  });
+</script>
