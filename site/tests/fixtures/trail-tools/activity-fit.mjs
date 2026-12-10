@@ -1,7 +1,7 @@
 import { FitBaseType, FitEncoder } from 'fit-file-parser/encoder';
 import { getFitSubSportId } from 'fit-file-parser/profile';
 
-export function makeActivityFit({ withCalories = true, withSession = true } = {}) {
+export function makeActivityFit({ withCalories = true, withSession = true, cycling = false } = {}) {
   const encoder = new FitEncoder();
   const start = FitEncoder.toFitTimestamp(new Date('2025-04-01T02:00:00Z'));
   const field = (number, size, baseType, value) => ({ number, size, baseType, value });
@@ -14,8 +14,8 @@ export function makeActivityFit({ withCalories = true, withSession = true } = {}
   if (withSession) {
     const fields = [
       field(2, 4, FitBaseType.Uint32, start),
-      field(5, 1, FitBaseType.Enum, 1),
-      field(6, 1, FitBaseType.Enum, getFitSubSportId('trail')),
+      field(5, 1, FitBaseType.Enum, cycling ? 2 : 1),
+      field(6, 1, FitBaseType.Enum, getFitSubSportId(cycling ? 'track' : 'trail')),
       field(7, 4, FitBaseType.Uint32, 10_500_000),
       field(8, 4, FitBaseType.Uint32, 10_200_000),
       field(9, 4, FitBaseType.Uint32, 2_450_000),

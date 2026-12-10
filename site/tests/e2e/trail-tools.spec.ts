@@ -197,3 +197,23 @@ test('实测汗率按单次训练称重计算，并保留输入的饮水目标',
   await expect(page.locator('#fuel-sweat-rate')).toContainText('500 mL/h');
   await expect(page.locator('[data-total=fluid]')).toHaveText('1,500');
 });
+
+test('从演示切换到实际 GPX 会清除演示数据并保留明确修改的字段', async ({ page }) => {
+  await page.goto(wallpaperPath);
+  await page.getByRole('button', { name: '载入演示赛道' }).click();
+  await page.getByRole('button', { name: '下一步 · 站点和目标' }).click();
+  await expect(page.getByLabel('首枪起跑')).toHaveValue('2026-12-12T23:00');
+  await page.getByLabel('组别').fill('我的真实组别');
+  await page.getByRole('button', { name: '上一步', exact: true }).click();
+  await page.getByLabel('选择 GPX 文件').setInputFiles({
+    name: 'my-race.gpx', mimeType: 'application/gpx+xml', buffer: Buffer.from(timedGpx),
+  });
+  await expect(page.locator('#tw-file-status')).toContainText('my-race.gpx');
+  await page.getByRole('button', { name: '下一步 · 站点和目标' }).click();
+  await expect(page.getByLabel('首枪起跑')).toHaveValue('');
+  await expect(page.getByLabel('目标用时（含停留，分钟）')).toHaveValue('');
+  await expect(page.getByLabel('地点')).toHaveValue('');
+  await expect(page.getByLabel('后续枪次起跑')).toHaveCount(0);
+  await expect(page.getByLabel('组别')).toHaveValue('我的真实组别');
+  await expect(page.getByLabel('中途站名')).toHaveValue('溪边站');
+});

@@ -29,3 +29,10 @@ test('reports corrupted and unsupported historical activity files', async () => 
   await assert.rejects(parseActivityFile(new File([corrupt], 'corrupt.fit')), /无法读取 FIT/);
   await assert.rejects(parseActivityFile(new File([''], 'course.txt')), /FIT、TCX 或 GPX/);
 });
+
+test('cycling track FIT is never inferred as a road running record', async () => {
+  const file = new File([makeActivityFit({ cycling: true })], 'cycling.fit');
+  const result = await parseActivityFile(file);
+  assert.equal(result.kind, null);
+  assert.equal(result.caloriesKcal, 1350);
+});

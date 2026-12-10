@@ -1,26 +1,3 @@
-export function demoXml() {
-  const path = Array.from({ length: 101 }, (_, i) => ({
-    x: (29 + i * 0.001).toFixed(5),
-    y: (118 + Math.sin(i / 12) * 0.006).toFixed(5),
-    z: Math.round(500 + 120 * Math.sin(i / 16) + 70 * Math.sin(i / 7)),
-  }));
-  const stops = [
-    ['松溪', 30],
-    ['山口', 65],
-  ]
-    .map(
-      ([name, i]) => '<wpt lat="' + path[i].x + '" lon="' + path[i].y + '"><name>' + name + '</name></wpt>',
-    )
-    .join('');
-  return (
-    '<gpx version="1.1" creator="demo" xmlns="http://www.topografix.com/GPX/1/1">' +
-    stops +
-    '<trk><name>青岭演示赛道</name><trkseg>' +
-    path.map((p) => '<trkpt lat="' + p.x + '" lon="' + p.y + '"><ele>' + p.z + '</ele></trkpt>').join('') +
-    '</trkseg></trk></gpx>'
-  );
-}
-
 export function safeStations(track) {
   const stations = track.waypoints
     .filter(

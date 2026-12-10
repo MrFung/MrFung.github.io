@@ -99,8 +99,11 @@ async function parseFit(bytes) {
   const sessions = data.sessions ?? [];
   if (sessions.length !== 1) throw new Error('请导入只包含一次活动记录的 FIT 文件。');
   const session = sessions[0];
-  const kind = session.sub_sport === 'trail' ? 'trail'
-    : ['street', 'track'].includes(session.sub_sport) ? 'road' : null;
+  let kind = null;
+  if (session.sport === 'running') {
+    if (session.sub_sport === 'trail') kind = 'trail';
+    if (['street', 'track'].includes(session.sub_sport)) kind = 'road';
+  }
   return {
     kind,
     distanceKm: kilometers(session.total_distance),

@@ -5,7 +5,8 @@ import { drawWallpaper, sheetPages, hasProfile, drawProfilePreview } from './dra
 import { el, field, removeButton } from './fields.mjs';
 import { bindImageInput } from './images.mjs';
 import { renderLedger } from './ledger.mjs';
-import { demoXml, safeStations } from './route-stations.mjs';
+import { safeStations } from './route-stations.mjs';
+import { demoXml, prefillDemo, removeDemoValues } from './demo.mjs';
 
 export function initWallpaper(root) {
   const $ = (id) => root.querySelector('#tw-' + id),
@@ -19,6 +20,8 @@ export function initWallpaper(root) {
   let routeVersion = 0,
     routeBusy = false;
   let stationsEdited = false;
+  let demoStationTable = false;
+  let demoWaves = new Map();
   let automaticTitle = '';
   const profileInput = bindImageInput($('profile'), $('profile-status'), $('profile-clear'), refresh);
   const qrInput = bindImageInput($('qr'), $('qr-status'), $('qr-clear'), refresh);
@@ -85,6 +88,11 @@ export function initWallpaper(root) {
     }
   }
   function loadRoute(next, label, isDemo) {
+    const replacingDemo = demo && !isDemo;
+    if (replacingDemo) {
+      removeDemoValues($, demoWaves);
+      if (demoStationTable) stationsEdited = false;
+    }
     track = next;
     demo = isDemo;
     page = 0;
@@ -96,24 +104,12 @@ export function initWallpaper(root) {
       race.value = automaticTitle;
     }
 
-    if (isDemo) {
-      $('location').value = '虚构赛区';
-      $('group').value = '体验组';
-      $('target').value = '180';
-      $('start').value = '2026-12-12T23:00';
-      $('zone').value = '+08:00';
-      $('waves').replaceChildren();
-      addWave('2026-12-12T23:30');
-      addWave('2026-12-13T00:20');
-      rows.forEach((station, i) => {
-        station.stop = i === rows.length - 1 ? 0 : 5;
-        station.cutoff = ['2026-12-13T00:25', '2026-12-13T01:25', '2026-12-13T02:00'][i];
-      });
-    }
+    if (isDemo) demoWaves = prefillDemo($, addWave, rows);
 
     if (!hasManualStations) {
       setStations(rows);
       stationsEdited = false;
+      demoStationTable = isDemo;
     }
 
     $('use-candidates').hidden = !hasManualStations;
@@ -126,6 +122,7 @@ export function initWallpaper(root) {
         ? '已保留手填站表。可选择用 GPX 候选站替换。'
         : '已填入 ' + candidates + ' 个候选中途站，请核对。',
     ];
+    if (replacingDemo) notes.push('已清除未修改的演示用时和枪次。');
     if (skipped) notes.push('有 ' + skipped + ' 个端点、偏离或有歧义的标记未填入。');
     if (!hasProfile(track)) notes.push('轨迹缺少连续海拔，可补传赛事海拔图。');
     $('file-status').textContent = notes.join(' · ');
@@ -277,6 +274,7 @@ export function initWallpaper(root) {
     if (!track) return;
     setStations(safeStations(track));
     stationsEdited = false;
+    demoStationTable = demo;
     $('use-candidates').hidden = true;
     $('file-status').textContent = '已替换为 GPX 候选站，请核对赛事站名和站点距离。';
   };
@@ -285,6 +283,7 @@ export function initWallpaper(root) {
     try {
       setStations(parseStationTable(value('paste')));
       stationsEdited = true;
+      demoStationTable = false;
       $('use-candidates').hidden = !track;
       feedback('已替换站表，请核对终点与累计公里。');
       refresh();
