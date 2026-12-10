@@ -1,0 +1,33 @@
+---
+import { energyFeelings, gutFeelings } from '../../lib/trail-tools/fueling/personal-fueling.mjs';
+
+const amounts = [
+  ['carbsG', '实际碳水（g）'],
+  ['fluidMl', '实际饮水（mL）'],
+  ['sodiumMg', '实际钠（mg）'],
+  ['bodyMassKg', '当次体重（kg）'],
+];
+---
+<details id="fuel-history-intake" class="fuel-item">
+  <summary>实际补给与体感</summary>
+  <p>填写所选活动的实际总量。记不清的项目可以留空。</p>
+  <div class="fuel-fields">
+    {amounts.map(([name, label]) => (
+      <label>{label}<input type="number" min="0" step="any" data-intake={name} /></label>
+    ))}
+    <label>
+      后半程体力
+      <select data-intake="energy">
+        <option value="">未记录</option>
+        {energyFeelings.map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </label>
+    <label>
+      肠胃感受
+      <select data-intake="gut">
+        <option value="">未记录</option>
+        {gutFeelings.map(([value, label]) => <option value={value}>{label}</option>)}
+      </select>
+    </label>
+  </div>
+</details>

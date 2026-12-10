@@ -1,6 +1,7 @@
 import { numeric } from './plan.mjs';
 
 export const defaultDuration = 180;
+export const rateNames = { carbs: '碳水', fluid: '饮水', sodium: '钠浓度' };
 
 export const effortOptions = [
   { value: 'easy', label: '轻松训练', enduranceCarbs: 30, longCarbs: 45 },
@@ -59,11 +60,18 @@ export function restoreQuickPlan(saved) {
   const hasLegacyCustom =
     legacyRates && Object.keys(defaultRates).some((key) => legacyRates[key] !== defaultRates[key]);
   const mode = saved?.mode ?? (hasLegacyCustom ? 'custom' : 'auto');
+  const sources = Object.entries(saved?.referenceSources ?? {});
+  const referenceSources = Object.fromEntries(
+    sources.filter(
+      ([key, name]) => Object.hasOwn(rateNames, key) && typeof name === 'string' && name.trim(),
+    ),
+  );
   return {
     minutes,
     effort,
     conditions,
     mode: mode === 'custom' ? 'custom' : 'auto',
+    referenceSources,
     customRates: completeRates(saved?.customRates) ?? (hasLegacyCustom ? legacyRates : null),
   };
 }

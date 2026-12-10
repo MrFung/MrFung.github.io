@@ -1,4 +1,7 @@
 ---
+import FuelHistoryIntake from './FuelHistoryIntake.astro';
+import FuelIntakeReference from './FuelIntakeReference.astro';
+import FuelRunnerProfile from './FuelRunnerProfile.astro';
 import FuelSweat from './FuelSweat.astro';
 const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升（m）'],['elapsedMinutes','经过用时（分钟）'],['timerMinutes','计时器用时（分钟）'],['caloriesKcal','活动热量（kcal）'],['heartRateBpm','平均心率（bpm）']];
 ---
@@ -14,7 +17,9 @@ const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升�
       {values.map(([id,label])=><label>{label}<input type="number" min="0" step="any" data-record={id} placeholder="未记录" /><small data-source={id}></small></label>)}
       <label>比对用时<select data-record="timeBasis"><option value="elapsed">经过用时</option><option value="timer">计时器用时</option></select></label>
     </div>
-    <p id="fuel-history-source"></p><button id="fuel-use-history">采用历史经过用时</button>
+    <p id="fuel-history-source"></p>
+    <button id="fuel-use-history">采用历史经过用时</button>
+    <FuelHistoryIntake />
   </div>
   <div class="fuel-card"><h2>本次活动对照</h2>
     <div class="fuel-fields">
@@ -30,7 +35,10 @@ const values = [['distanceKm','历史距离（km）'],['ascentM','历史爬升�
     </label>
     <p>同类且强度相近才比较。不同线路的距离差须在 20% 以内。越野还核对爬升差，容许范围为 20% 和 50 m 中较大的一个。</p>
     <h3>活动热量参考</h3><output id="fuel-kcal"></output>
+    <p id="fuel-body-mass-compare"></p>
     <p>活动热量用于比较运动负荷。摄入计划采用上方每小时目标。</p>
+    <FuelIntakeReference />
+    <FuelRunnerProfile />
     <FuelSweat />
   </div>
 </section>

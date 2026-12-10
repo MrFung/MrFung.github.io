@@ -223,7 +223,7 @@ test('快算用小时分钟与运动条件生成参考量，并能直接搭配�
   await page.getByLabel('小时', { exact: true }).fill('1');
   await page.getByLabel('分钟', { exact: true }).fill('30');
   await page.getByLabel('运动强度').selectOption('steady');
-  await page.getByLabel('出汗情况').selectOption('warm');
+  await page.getByRole('combobox', { name: '出汗情况', exact: true }).selectOption('warm');
   await expect(page.locator('[data-hourly=carbs]')).toHaveText('45 g/小时');
   await expect(page.locator('[data-hourly=fluid]')).toHaveText('650 mL/小时');
   await expect(page.locator('[data-hourly=sodium]')).toHaveText('390 mg/小时');

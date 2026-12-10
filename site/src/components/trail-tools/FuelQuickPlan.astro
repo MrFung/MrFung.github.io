@@ -57,7 +57,7 @@ const results = [
   </section>
   <section class="fuel-card fuel-total" aria-labelledby="fuel-total-heading">
     <header>
-      <h2 id="fuel-total-heading">全程补给</h2>
+      <h2 id="fuel-total-heading" tabindex="-1">全程补给</h2>
       <p id="fuel-plan-duration">{time.hours} 小时 · 自动估算</p>
     </header>
     <dl aria-live="polite">
@@ -71,6 +71,7 @@ const results = [
         </div>
       ))}
     </dl>
+    <p id="fuel-plan-reference"></p>
     <p id="fuel-guidance">液体按出汗情况估算备水，饮用时按口渴调整。</p>
     <p id="fuel-error" role="status"></p>
     <button type="button" id="fuel-plan-foods" disabled>按目标搭配补给品</button>

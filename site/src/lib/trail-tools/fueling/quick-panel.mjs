@@ -2,6 +2,7 @@ import { numeric, targets } from './plan.mjs';
 import {
   defaultDuration,
   durationInMinutes,
+  rateNames,
   restoreQuickPlan,
   splitDuration,
   suggestedRates,
@@ -35,6 +36,7 @@ export function quickPanel({ $, all, state, read, save, onPlanChange, onChooseFo
   const toggle = $('#fuel-mode-toggle');
   const chooseFoods = $('#fuel-plan-foods');
   const fields = all('[data-goal]');
+  let draftSources = { ...preferences.referenceSources };
 
   function setDuration(duration) {
     const parts = splitDuration(duration);
@@ -73,6 +75,12 @@ export function quickPanel({ $, all, state, read, save, onPlanChange, onChooseFo
       .filter(Boolean)
       .join(' · ');
     $('#fuel-guidance').textContent = totals ? guidance(duration, hourly, preferences.mode) : '';
+    $('#fuel-plan-reference').textContent = isCustom
+      ? Object.entries(draftSources)
+          .filter(([key]) => hourly[key] !== null)
+          .map(([key, name]) => rateNames[key] + '参考「' + name + '」')
+          .join(' · ')
+      : '';
     let error = '';
     if (isMinuteInvalid) error = '分钟应小于 60，且不能为负数。';
     else if (duration === null) error = '请填写大于零的用时，小时用整数。';
@@ -102,11 +110,34 @@ export function quickPanel({ $, all, state, read, save, onPlanChange, onChooseFo
     state.goals = targets(duration, rates.carbs, rates.fluid, rates.sodium);
     if (state.goals) {
       preferences.minutes = duration;
-      if (isCustom) preferences.customRates = hourly;
+      if (isCustom) {
+        preferences.customRates = hourly;
+        preferences.referenceSources = { ...draftSources };
+      }
       save('goals', preferences);
     }
     render(state.goals, rates);
     onPlanChange();
+  }
+
+  function applyRates(rates, title) {
+    const fallback = suggestedRates(getDuration() ?? defaultDuration, effort.value, conditions.value);
+    const combined = {};
+    if (preferences.mode === 'auto') draftSources = {};
+    for (const key of Object.keys(rateNames)) {
+      if (Object.hasOwn(rates, key)) {
+        combined[key] = rates[key];
+        draftSources[key] = title;
+      } else {
+        combined[key] = numeric(state.rates[key]) ?? fallback[key];
+      }
+    }
+    setCustomRates(combined);
+    preferences.mode = 'custom';
+    preferences.customRates = combined;
+    preferences.referenceSources = { ...draftSources };
+    refresh();
+    if (!state.goals) save('goals', preferences);
   }
 
   function setTime(value) {
@@ -132,8 +163,12 @@ export function quickPanel({ $, all, state, read, save, onPlanChange, onChooseFo
     refresh();
   });
   chooseFoods.addEventListener('click', onChooseFoods);
-  for (const field of [hours, minutes, effort, conditions, ...fields]) {
-    field.addEventListener('input', refresh);
+  for (const field of [hours, minutes, effort, conditions]) field.addEventListener('input', refresh);
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      if (numeric(field.value) !== null && field.validity.valid) delete draftSources[field.dataset.goal];
+      refresh();
+    });
   }
-  return { refresh, setTime };
+  return { applyRates, refresh, setTime };
 }

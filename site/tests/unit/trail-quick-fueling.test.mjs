@@ -51,6 +51,7 @@ test('legacy custom targets migrate and a saved manual template survives automat
     effort: 'steady',
     conditions: 'mild',
     mode: 'auto',
+    referenceSources: {},
     customRates: null,
   });
   const previous = restoreQuickPlan({ minutes: 135, carbs: 48, fluid: 620, sodium: 0 });
@@ -59,6 +60,7 @@ test('legacy custom targets migrate and a saved manual template survives automat
     effort: 'steady',
     conditions: 'mild',
     mode: 'custom',
+    referenceSources: {},
     customRates: { carbs: 48, fluid: 620, sodium: 0 },
   });
   assert.deepEqual(restoreQuickPlan({ ...previous, mode: 'auto', conditions: 'cool' }), {
@@ -66,4 +68,16 @@ test('legacy custom targets migrate and a saved manual template survives automat
     mode: 'auto',
     conditions: 'cool',
   });
+});
+
+test('reference provenance keeps supported nutrients and falls back for legacy saved plans', () => {
+  const previous = restoreQuickPlan({
+    mode: 'custom',
+    referenceSources: {
+      carbs: '山路长课',
+      sodium: null,
+      unrecognized: 'irrelevant',
+    },
+  });
+  assert.deepEqual(previous.referenceSources, { carbs: '山路长课' });
 });

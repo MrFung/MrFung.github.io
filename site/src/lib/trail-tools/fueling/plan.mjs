@@ -51,6 +51,20 @@ export function carrying(minutes, fluidRate, stations) {
   return { legs, longest, need: (longest.minutes / 60) * fluidRate };
 }
 
+function closeEnough(recorded, planned, floor) {
+  const past = numeric(recorded);
+  const current = numeric(planned);
+  return past !== null && current !== null && Math.abs(past - current) <= Math.max(floor, current * 0.2);
+}
+
+export function isComparableActivity(record, current) {
+  if (!current.kind || record.kind !== current.kind || !current.similarEffort) return false;
+  if (current.sameCourse) return true;
+  if (!numeric(record.distanceKm) || !numeric(current.distanceKm)) return false;
+  if (!closeEnough(record.distanceKm, current.distanceKm, 0)) return false;
+  return current.kind !== 'trail' || closeEnough(record.ascentM, current.ascentM, 50);
+}
+
 export function estimateEnergy(record, current, minutes) {
   const basis = record.timeBasis ?? 'elapsed';
   const duration = basis === 'timer' ? record.timerMinutes : record.elapsedMinutes;
@@ -62,26 +76,12 @@ export function estimateEnergy(record, current, minutes) {
   )
     return null;
   if (
-    !current.kind ||
-    record.kind !== current.kind ||
-    !current.similarEffort ||
+    !isComparableActivity(record, current) ||
     !numeric(duration) ||
     !numeric(minutes) ||
     numeric(record.caloriesKcal) === null
   )
     return null;
-  if (!current.sameCourse) {
-    const comparable = (key, floor) => {
-      const past = numeric(record[key]);
-      const planned = numeric(current[key]);
-      return (
-        past !== null && planned !== null && Math.abs(past - planned) <= Math.max(floor, planned * 0.2)
-      );
-    };
-    if (!numeric(current.distanceKm) || !numeric(record.distanceKm) || !comparable('distanceKm', 0))
-      return null;
-    if (current.kind === 'trail' && !comparable('ascentM', 50)) return null;
-  }
   const estimate = (record.caloriesKcal / duration) * minutes;
   return Number.isFinite(estimate) ? estimate : null;
 }

@@ -43,7 +43,15 @@ export function mountFueling(root) {
 
   const shared = { $, all, read, save, state };
   const quick = quickPanel({ ...shared, onPlanChange, onChooseFoods });
-  const context = { ...shared, setTime: quick.setTime };
+  const context = {
+    ...shared,
+    setTime: quick.setTime,
+    applyRates(rates, title) {
+      quick.applyRates(rates, title);
+      selectMode('time');
+      $('#fuel-total-heading').focus();
+    },
+  };
   const updateHistory = historyPanel(context);
   const updateRoute = routePanel(context);
   const updateFood = foodPanel(context);

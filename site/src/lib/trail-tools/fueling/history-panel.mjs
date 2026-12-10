@@ -1,6 +1,8 @@
 import { parseActivityFile } from '../activity.mjs';
 import { numeric, estimateEnergy } from './plan.mjs';
 import { format } from './ui.mjs';
+import { historyIntakePanel } from './history-intake-panel.mjs';
+import { sweatPanel } from './sweat-panel.mjs';
 
 const example = {
   title: '演算示例 · 18 km 越野',
@@ -42,7 +44,7 @@ function sourceFor(record, field) {
 
 const comparisonFields = new Set(['kind', 'distanceKm', 'ascentM']);
 
-export function historyPanel({ $, all, state, read, save, setTime }) {
+export function historyPanel({ $, all, state, read, save, setTime, applyRates }) {
   const saved = read('history', []);
   const records = Array.isArray(saved)
     ? saved.filter((record) => record && typeof record === 'object')
@@ -50,9 +52,24 @@ export function historyPanel({ $, all, state, read, save, setTime }) {
   if (!records.length) records.push({ ...example });
   const fields = all('[data-record]');
   const select = $('#fuel-record-select');
-  let index = Math.min(records.length - 1, Math.max(0, Number(read('recordIndex', 0)) || 0));
+  let index = Math.min(records.length - 1, Math.max(0, Math.trunc(Number(read('recordIndex', 0))) || 0));
   let sequence = 0;
   const current = () => records[index];
+  const intake = historyIntakePanel({ $, all, read, save, current, store, getCourse, update, applyRates });
+  const sweat = sweatPanel({ $, all, current, store, updateHistory: update });
+
+  function getCourse() {
+    return {
+      timeBasis: current().timeBasis === 'timer' ? 'timer' : 'elapsed',
+      elapsedMinutes: state.rates.minutes,
+      kind: $('#fuel-current-kind').value,
+      distanceKm: numeric($('#fuel-current-distance').value),
+      ascentM: numeric($('#fuel-current-ascent').value),
+      sameCourse: $('#fuel-same-course').checked,
+      similarEffort: $('#fuel-same-effort').checked,
+    };
+  }
+
   function options() {
     select.replaceChildren(
       ...records.map((record, i) => new Option(record.title || '未命名活动', String(i))),
@@ -65,30 +82,25 @@ export function historyPanel({ $, all, state, read, save, setTime }) {
       const value = current()[input.dataset.record];
       input.value = value ?? (input.dataset.record === 'timeBasis' ? 'elapsed' : '');
     }
+    intake.show(current());
+    sweat.show(current());
     update();
   }
   function update() {
     const record = current();
-    const basis = record.timeBasis === 'timer' ? 'timer' : 'elapsed';
+    const course = getCourse();
+    const basis = course.timeBasis;
     const duration = basis === 'timer' ? record.timerMinutes : record.elapsedMinutes;
     const currentMinutes =
       basis === 'timer' ? numeric($('#fuel-current-timer').value) : state.rates.minutes;
     $('#fuel-current-timer-field').hidden = basis !== 'timer';
-    const course = {
-      timeBasis: basis,
-      elapsedMinutes: state.rates.minutes,
-      kind: $('#fuel-current-kind').value,
-      distanceKm: numeric($('#fuel-current-distance').value),
-      ascentM: numeric($('#fuel-current-ascent').value),
-      sameCourse: $('#fuel-same-course').checked,
-      similarEffort: $('#fuel-same-effort').checked,
-    };
     const kcal = estimateEnergy(record, course, currentMinutes);
     $('#fuel-history-source').textContent = '记录来源 · ' + record.format;
     for (const field of all('[data-source]')) {
       field.textContent = sourceFor(record, field.dataset.source);
     }
     $('#fuel-use-history').disabled = !(record.elapsedMinutes > 0);
+    intake.render(record, course);
     const basisName = basis === 'timer' ? '计时器用时' : '经过用时';
     if (kcal !== null) {
       $('#fuel-kcal').textContent =
@@ -136,7 +148,10 @@ export function historyPanel({ $, all, state, read, save, setTime }) {
       record[key] = input.type === 'number' ? numeric(input.value) : input.value;
       if (input.type === 'number')
         record.manualFields = [...new Set([...(record.manualFields ?? []), key])];
-      if (comparisonFields.has(key)) $('#fuel-same-course').checked = false;
+      if (comparisonFields.has(key)) {
+        $('#fuel-same-course').checked = false;
+        intake.resetWeather();
+      }
       input.setAttribute('aria-invalid', String(!input.validity.valid));
       if (key === 'title') options();
       store();
@@ -149,10 +164,21 @@ export function historyPanel({ $, all, state, read, save, setTime }) {
     input.addEventListener('input', () => {
       if (['fuel-current-kind', 'fuel-current-distance', 'fuel-current-ascent'].includes(input.id)) {
         $('#fuel-same-course').checked = false;
+        intake.resetWeather();
       }
+      if (input.id === 'fuel-same-effort' && !input.checked) intake.resetWeather();
       update();
     });
   }
+  $('#fuel-effort').addEventListener('input', () => {
+    $('#fuel-same-effort').checked = false;
+    intake.resetWeather();
+    update();
+  });
+  $('#fuel-conditions').addEventListener('input', () => {
+    intake.resetWeather();
+    update();
+  });
   select.onchange = () => {
     index = Number(select.value);
     save('recordIndex', index);

@@ -19,27 +19,8 @@ const fields = [
     ))}
   </div>
   <output id="fuel-sweat-rate" aria-live="polite"></output>
+  <p id="fuel-sweat-mass-change"></p>
+  <button type="button" id="fuel-save-sweat" disabled>保存汗率到此活动</button>
+  <p id="fuel-sweat-status" role="status"></p>
   <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/" rel="noopener noreferrer">测量方法 · NATA</a></p>
 </details>
-
-<script>
-  import { measuredSweatRate } from '../../lib/trail-tools/fueling/plan.mjs';
-  import { format } from '../../lib/trail-tools/fueling/ui.mjs';
-
-  const region = document.querySelector('#fuel-sweat');
-  const fields = [...region.querySelectorAll<HTMLInputElement>('[data-sweat]')];
-  const output = region.querySelector('output');
-  region.addEventListener('input', () => {
-    const { before, after, drinks, urine, minutes } = Object.fromEntries(
-      fields.map(field => [field.dataset.sweat, field.value])
-    );
-    if (fields.some(field => !field.value)) {
-      output.textContent = '';
-      return;
-    }
-    const rate = measuredSweatRate(before, after, drinks, urine, minutes);
-    output.textContent = rate === null
-      ? '无法估算，请核对称重、用时和喝入排出的液体量。'
-      : '该次训练的估算出汗率约 ' + format(Math.round(rate)) + ' mL/h';
-  });
-</script>

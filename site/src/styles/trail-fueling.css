@@ -243,3 +243,22 @@
   color: var(--fuel-accent);
   font-weight: 650;
 }
+#trail-fueling .fuel-history-rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#trail-fueling .fuel-history-rates dd {
+  color: var(--fuel-accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+#trail-fueling :is(#fuel-apply-history-intake, #fuel-save-sweat):disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#trail-fueling #fuel-plan-reference {
+  color: var(--fuel-accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
