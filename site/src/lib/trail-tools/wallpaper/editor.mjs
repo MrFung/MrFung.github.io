@@ -84,9 +84,10 @@ export function initWallpaper(root) {
     $('waves').replaceChildren();setStations([{name:'终点',stop:0}]);metrics();
   }
   function loadRoute(next,label,isDemo) {
-    resetRoute();track=next;demo=isDemo;
+    if(track || isDemo)resetRoute();
+    track=next;demo=isDemo;
     const rows=safeStations(track);
-    $('race').value=isDemo?'青岭越野赛 · 演示':track.name??'';
+    $('race').value=isDemo?'青岭越野赛 · 演示':(value('race')||track.name||'');
     if(isDemo) {
       $('location').value='虚构赛区';$('group').value='体验组';$('target').value='180';
       $('start').value='2026-12-12T23:00';$('zone').value='+08:00';addWave('2026-12-12T23:30');addWave('2026-12-13T00:20');
@@ -176,13 +177,18 @@ export function initWallpaper(root) {
   };
   $('gpx').onchange=async()=>{
     const version=++routeVersion, file=$('gpx').files[0];
-    routeBusy=Boolean(file);resetRoute();refresh();feedback('');
-    if(!file){$('file-status').textContent='尚未载入轨迹';return}
+    routeBusy=Boolean(file);refresh();feedback('');
+    if(!file){resetRoute();$('file-status').textContent='尚未载入轨迹';return}
     $('file-status').textContent='正在读取 '+file.name;
     try {
       const source=await file.text();if(version!==routeVersion)return;
       loadRoute(parseGpx(source),file.name,false);
-    } catch(error){if(version===routeVersion)$('file-status').textContent='GPX 导入失败：'+error.message}
+    } catch(error){
+      if(version===routeVersion) {
+        $('gpx').value='';
+        $('file-status').textContent='GPX 导入失败：'+error.message+(track?' 目前仍使用此前载入的轨迹。':'');
+      }
+    }
     finally{if(version===routeVersion){routeBusy=false;refresh()}}
   };
   for(const id of ['profile','qr']) $(id).onchange=async()=>{

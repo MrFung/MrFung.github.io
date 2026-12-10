@@ -57,9 +57,10 @@ test('canvas preserves dated rows, wave shifts on every row and a highlighted ze
 
 test('import preview splits the real elevation line at track gaps',async()=>{
   const {drawProfilePreview}=await import('../../src/lib/trail-tools/wallpaper/draw.mjs');
-  let starts=0;
-  const ctx=new Proxy({moveTo(){starts++}},{get:(o,k)=>k in o?o[k]:()=>{}});
+  let starts=0; const labels=[];
+  const ctx=new Proxy({moveTo(){starts++},fillText(t){labels.push(t)}},{get:(o,k)=>k in o?o[k]:()=>{}});
   const track={distanceKm:3,points:[0,1,1,3].map((d,i)=>({distanceKm:d,elevationM:i*18,segment:i<2?0:1}))};
-  drawProfilePreview({getContext:()=>ctx},track,[]);
+  drawProfilePreview({getContext:()=>ctx},track,[{distanceKm:1,name:'松溪'},{distanceKm:3,name:'终点'}]);
+  assert.ok(labels.includes('CP1'));
   assert.ok(starts>=4);
 });

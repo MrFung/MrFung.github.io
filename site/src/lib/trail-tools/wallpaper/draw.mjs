@@ -31,7 +31,7 @@ function elevation(ctx,track,stations,ink,text) {
   for(const p of track.points) if(Number.isFinite(p.elevationM)) {
     low=Math.min(low,p.elevationM); high=Math.max(high,p.elevationM);
   }
-  const left=126,right=1360,top=1224,bottom=1410;
+  const left=126,right=1360,top=1255,bottom=1410;
   const px=d=>left+d/track.distanceKm*(right-left);
   const py=e=>high===low?(bottom+top)/2:bottom-(e-low)/(high-low)*(bottom-top);
   ctx.lineWidth=2;
@@ -50,9 +50,14 @@ function elevation(ctx,track,stations,ink,text) {
     } else last=null;
   }
   ctx.stroke();
-  for(const s of stations) {
+  let labelEnd=left+90;
+  for(const [index,s] of stations.entries()) {
     const x=px(s.distanceKm);
     ctx.fillStyle=ink;ctx.fillRect(x-2,bottom+5,4,9);
+    if(x>labelEnd && x<right-170) {
+      text('CP'+(index+1),x-15,bottom+39,22,86);
+      labelEnd=x+90;
+    }
   }
   text('0 km',left,bottom+39,22,180);
   text(track.distanceKm.toFixed(1)+' km',right-144,bottom+39,22,144);
@@ -97,7 +102,7 @@ export function drawWallpaper(canvas, data, pageIndex=0) {
   text(total.toFixed(2)+' km     ↑ '+meters(track?.ascentM)+'     ↓ '+meters(track?.descentM)+'     停留 '+plan.stopTotal+'分',74,1141,38,1290,650);
   text(profile?'导入的赛事海拔图':'GPX 海拔 · 米',52,1206,29,1100,650);
   if(profile)fitImage(ctx,profile,52,1220,1336,228);
-  else if(hasProfile(track))elevation(ctx,track,page.stations,ink,text);
+  else if(hasProfile(track))elevation(ctx,track,plan.stations,ink,text);
   else text('缺少连续海拔记录，请导入赛事海拔图',52,1350,34,1300);
 
   const xs=[52,350,568,785,1097,1388];
