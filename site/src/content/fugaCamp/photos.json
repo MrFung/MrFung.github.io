@@ -9,6 +9,11 @@
       "week": 2,
       "date": "2026-12-05",
       "url": "https://m.alltuu.com/album/367aefc2779703c87b0f64dcd8837d5f/?from=appmessage&menu=live"
+    },
+    {
+      "week": 3,
+      "date": "2026-12-13",
+      "url": "https://m.alltuu.com/album/65c008627e69e1b4ea1d5ef1ce6ae525/?from=appmessage&menu=live"
     }
   ],
   "photos": [
@@ -75,6 +80,58 @@
       "small": "/assets/img/fuga-trail-camp/photos/w2-group-640.webp",
       "smallWidth": 640,
       "large": "/assets/img/fuga-trail-camp/photos/w2-group-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w3-roller",
+      "week": 3,
+      "role": "gallery",
+      "caption": "第三次线下课，大家铺开垫子，用泡沫轴放松。",
+      "alt": "场馆的屋檐下，学员躺在垫子上，借助泡沫轴做放松练习",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w3-roller-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w3-roller-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w3-steps",
+      "week": 3,
+      "role": "gallery",
+      "caption": "雨中训练，队伍沿体育场外的台阶向上跑。",
+      "alt": "从队尾看去，穿着不同颜色跑步装备的学员沿湿漉漉的台阶跑上体育场",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w3-steps-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w3-steps-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w3-finish",
+      "week": 3,
+      "role": "gallery",
+      "caption": "雨里跑完最后一段，大家一起冲过终点。",
+      "alt": "几位跑者并肩冲过黑粉色大坡王训练营终点带，身后是雨中的体育场",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w3-finish-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w3-finish-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w3-group",
+      "week": 3,
+      "role": "gallery",
+      "caption": "12 月 13 日，杭州站和上海站合练，两站学员一起合影。",
+      "alt": "教练和学员在体育场看台下合影，前排举着杭州站和上海站的两条横幅",
+      "width": 2667,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w3-group-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w3-group-1280.webp",
       "largeWidth": 1280
     }
   ]

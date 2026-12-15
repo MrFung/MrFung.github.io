@@ -6,7 +6,7 @@ export const FUGA_CAMP_SUMMARY = '杭州站学员郭清枫整理的课程讲义�
 export const FUGA_TECHNIQUE_PATH = `${FUGA_CAMP_PATH}technique/`;
 
 export const FUGA_TOPICS = [
-  { kind: 'courses', path: `${FUGA_CAMP_PATH}courses/`, title: '课程笔记', description: '三次周会、两节专项课，按章节查阅讲义和课件要点。' },
+  { kind: 'courses', path: `${FUGA_CAMP_PATH}courses/`, title: '课程笔记', description: `共 ${courses.length} 节课，按章节查阅讲义和课件要点。` },
   { kind: 'technique', path: FUGA_TECHNIQUE_PATH, title: '上下山基本功', description: '17 节动作图解，配合 9 个循环 GIF 练习上坡、呼吸和下坡。' },
 ];
 

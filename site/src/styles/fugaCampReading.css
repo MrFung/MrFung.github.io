@@ -109,8 +109,13 @@
 .fuga-table-wrap :where(th, td) { padding: 9px 12px; border-bottom: 1px solid var(--fuga-line); min-width: 5em; }
 .fuga-table-wrap tbody tr:last-child :where(th, td) { border-bottom: 0; }
 .fuga-table-wrap tbody th { font-weight: 640; }
+.fuga-splits { font-variant-numeric: tabular-nums; }
+.fuga-splits :where(thead th, td) { white-space: nowrap; }
 
 @media (max-width: 620px) {
+  .fuga-table-wrap .fuga-splits { font-size: .85rem; }
+  .fuga-splits :where(th, td) { min-width: 0; padding-inline: clamp(3px, 4vw - 10px, 10px); }
+  .fuga-splits tbody th { min-width: 4em; }
   .fuga-with-motion, .fuga-outline ol { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

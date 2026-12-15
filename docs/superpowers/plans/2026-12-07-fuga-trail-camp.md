@@ -4,7 +4,7 @@
 
 **Goal:** 交付可阅读、可跟练的杭州站训练营本地网页预览，并保存精选高清原片。
 
-**Architecture:** 在 `/writing/fuga-trail-camp/` 下生成首页、课程目录、五节课程和动作图解页面。Astro 读取按主题分开的中文资料，套用现有 `BaseLayout`。图片使用响应式 WebP，动作使用校正版 GIF。
+**Architecture:** 在 `/writing/fuga-trail-camp/` 下生成首页、课程目录、六节课程和动作图解页面。Astro 读取按主题分开的中文资料，套用现有 `BaseLayout`。图片使用响应式 WebP，动作使用校正版 GIF。
 
 **Tech Stack:** 现有 Astro 7、原生 HTML/CSS、Playwright、GitHub Pages。
 
@@ -19,8 +19,8 @@
 
 **文件** `site/src/content/fugaCamp/` 和 `site/public/assets/img/fuga-trail-camp/`。
 
-- [x] 从五套讲课资料转出讲义章节和课件要点，把 20 页动作手册编为网页结构化数据。
-- [x] 核对两本喔图相册与本地日期、画面和原片尺寸，精选后保留原片，网页使用 640 与 1280 像素版。
+- [x] 从六套讲课资料转出讲义章节和课件要点，把 20 页动作手册编为网页结构化数据。
+- [x] 核对三本喔图相册与本地日期、画面和原片尺寸，精选后保留原片，网页使用 640 与 1280 像素版。
 - [x] 从动作校正版 ZIP 提取 9 个可循环 GIF 及静态首帧。检查文件名编号和讲义的动作对应关系。
 
 ## 2. 网页和路由

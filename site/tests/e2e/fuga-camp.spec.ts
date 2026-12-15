@@ -37,11 +37,38 @@ test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ pag
   await teaser.click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
   await page.getByRole('link', { name: '课程笔记', exact: true }).click();
-  await expect(page.locator('main .fuga-entries article')).toHaveCount(5);
+  await expect(page.locator('main .fuga-entries article')).toHaveCount(6);
   await page.locator('main .fuga-entries article a').first().click();
   await expect(page.locator('main article section h2').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: '课件内容' })).toBeVisible();
   await expect(page.locator('main iframe, main object, main embed, main video, main a[href$=".pdf"], main a[href$=".mp4"]')).toHaveCount(0);
+});
+
+test('FUGA 比赛计划与策略支持分段查表和展开课件', async ({ page }) => {
+  await page.goto(`${campPath}courses/`);
+  const link = page.getByRole('link', { name: '比赛计划与策略', exact: true });
+  await expect(link).toHaveAttribute('href', `${campPath}courses/race-strategy/`);
+  await link.click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('比赛计划与策略');
+  const outline = page.getByRole('navigation', { name: '课程目录' });
+  await outline.getByRole('link', { name: '用折算距离求基础配速' }).click();
+  await expect(page.getByRole('table', { name: '云丘山课堂配速表' })).toBeVisible();
+  const stations = page.getByRole('table', { name: /云丘山分段计划/ });
+  const times = stations.getByRole('cell', { name: /^\d{1,2}:\d{2}:\d{2}$/ });
+  await expect(times).toHaveCount(19);
+  expect(await times.evaluateAll(cells => cells.every(cell => {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    return range.getClientRects().length === 1;
+  }))).toBe(true);
+  const splits = page.getByRole('table', { name: '温岭课堂简表，分段用时以分钟计' });
+  await expect(splits.getByRole('row').last()).toHaveText('总用时300270307');
+  await outline.getByRole('link', { name: '课件内容' }).click();
+  const slide = page.locator('#course-slides details').filter({ hasText: '温岭黄金海岸' });
+  await slide.locator('summary').click();
+  await expect(slide.locator('ul')).toContainText('合计 307 分钟');
+  await expect(page.locator('main iframe, main object, main embed, main video, main a[href$=".pdf"], main a[href$=".mp4"]')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('FUGA 的九张校正版 GIF 可以开始和停止', async ({ page }) => {
@@ -66,8 +93,19 @@ test('FUGA 首页聚焦课程和动作，现场照片有独立分区', async ({ 
   await expect(topics.getByRole('link')).toHaveCount(2);
   await expect(topics.getByRole('link', { name: '课程笔记', exact: true })).toBeVisible();
   await expect(topics.getByRole('link', { name: '上下山基本功', exact: true })).toBeVisible();
-  await expect(page.getByRole('region', { name: '训练现场' }).locator('figure')).toHaveCount(4);
-  for (const path of ['journal/', 'journal/week-1/', 'journal/week-2/', 'fueling/']) {
+  const gallery = page.getByRole('region', { name: '训练现场' });
+  await expect(gallery.locator('figure')).toHaveCount(8);
+  await expect(gallery.getByRole('link', { name: '2026-12-13' })).toHaveAttribute(
+    'href', 'https://m.alltuu.com/album/65c008627e69e1b4ea1d5ef1ce6ae525/?from=appmessage&menu=live',
+  );
+  const newPhotos = gallery.locator('img[src*="/photos/w3-"]');
+  await expect(newPhotos).toHaveCount(4);
+  for (const photo of await newPhotos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute('alt', /.+/);
+    await expect.poll(() => photo.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  for (const path of ['journal/', 'journal/week-1/', 'journal/week-2/', 'journal/week-3/', 'fueling/']) {
     expect((await page.request.get(`${campPath}${path}`)).status()).toBe(404);
   }
 
