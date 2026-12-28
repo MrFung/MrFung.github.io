@@ -14,6 +14,11 @@
       "week": 3,
       "date": "2026-12-13",
       "url": "https://m.alltuu.com/album/65c008627e69e1b4ea1d5ef1ce6ae525/?from=appmessage&menu=live"
+    },
+    {
+      "week": 4,
+      "date": "2026-12-20",
+      "url": "https://m.alltuu.com/album/2596e16342ebfac3741b3b2d70d9b969/?from=qrCode&menu=live"
     }
   ],
   "photos": [
@@ -132,6 +137,84 @@
       "small": "/assets/img/fuga-trail-camp/photos/w3-group-640.webp",
       "smallWidth": 640,
       "large": "/assets/img/fuga-trail-camp/photos/w3-group-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-group",
+      "week": 4,
+      "role": "gallery",
+      "caption": "12 月 20 日，第四次线下课。西湖群山落了雪，大家在出发前合影。",
+      "alt": "教练和学员在两面黑粉色的训练营旗帜之间列队，身后是覆雪的山林",
+      "width": 4000,
+      "height": 2664,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-group-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-group-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-warmup",
+      "week": 4,
+      "role": "gallery",
+      "caption": "出发前，先在避风的地方一起热身。",
+      "alt": "学员背着越野包，在有顶棚的空地上跟着前排做侧向移动",
+      "width": 4000,
+      "height": 2664,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-warmup-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-warmup-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-forest",
+      "week": 4,
+      "role": "gallery",
+      "caption": "进了雪林，队伍沿着小路走向石阶。",
+      "alt": "橙衣队员走在覆雪的树枝下，前方几位队友正走近台阶",
+      "width": 2662,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-forest-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-forest-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-run",
+      "week": 4,
+      "role": "gallery",
+      "caption": "小路露出一段石板，队友跑了起来。",
+      "alt": "背着浅绿色越野包的学员沿林间小路向前跑，路旁还有积雪",
+      "width": 2662,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-run-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-run-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-turn",
+      "week": 4,
+      "role": "gallery",
+      "caption": "转弯处，前后几位队友收紧了队形。",
+      "alt": "几名队员背对镜头，沿石阶转向右侧的林间小径",
+      "width": 2662,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-turn-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-turn-1280.webp",
+      "largeWidth": 1280
+    },
+    {
+      "id": "w4-poles",
+      "week": 4,
+      "role": "gallery",
+      "caption": "下山时，队友撑着双杖一步步走下石阶。",
+      "alt": "蓝衣学员双手持杖，跟着前面的队友走下积雪的石阶",
+      "width": 2662,
+      "height": 4000,
+      "small": "/assets/img/fuga-trail-camp/photos/w4-poles-640.webp",
+      "smallWidth": 640,
+      "large": "/assets/img/fuga-trail-camp/photos/w4-poles-1280.webp",
       "largeWidth": 1280
     }
   ]

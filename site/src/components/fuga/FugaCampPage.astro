@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../BaseLayout.astro';
+import FugaActivation from './FugaActivation.astro';
 import FugaCourse from './FugaCourse.astro';
 import FugaLanding from './FugaLanding.astro';
 import FugaTechnique from './FugaTechnique.astro';
-import { FUGA_CAMP_PATH, FUGA_COURSES, FUGA_TOPICS } from '../../content/fugaCamp.mjs';
-import { FUELING_CALCULATOR } from '../../content/trailTools.mjs';
+import { FUGA_CAMP_PATH, FUGA_COURSE_GROUPS, FUGA_COURSES, FUGA_TOPICS } from '../../content/fugaCamp.mjs';
+import { FUELING_CALCULATOR, TRAIL_RACE_WALLPAPER } from '../../content/trailTools.mjs';
 import technique from '../../content/fugaCamp/technique.json';
 import gallery from '../../content/fugaCamp/photos.json';
 import { localizedPath } from '../../i18n/languages.mjs';
@@ -19,10 +20,15 @@ const hrefFor = (path: string) => {
 };
 const isHome = page.kind === 'home';
 const isTechnique = page.kind === 'technique';
-const isFuelingCourse = ['nutrition', 'fueling'].includes(page.record?.id);
+const isFuelingCourse = ['nutrition', 'fueling', 'weekly-4'].includes(page.record?.id);
+const isRaceCourse = ['weekly-5', 'weekly-6', 'race-day'].includes(page.record?.id);
+const companion = page.record && FUGA_COURSES.find(item =>
+  item.record.id === page.record.companion || item.record.companion === page.record.id
+);
 const cover = gallery.photos.find(photo => photo.role === 'cover');
 const photos = gallery.photos.filter(photo => photo.role === 'gallery');
 const kicker = page.record?.typeLabel ?? 'FUGA 大坡王训练营';
+const [title, subtitle] = page.title.split(' · ');
 const deck = isTechnique ? technique.summary : page.description;
 ---
 <BaseLayout {locale} routePath={page.path} title={`${page.title} - MrFung`} description={page.description}>
@@ -32,31 +38,44 @@ const deck = isTechnique ? technique.summary : page.description;
         <nav class="fuga-nav" aria-label="训练营专题">
           <a href={hrefFor(FUGA_CAMP_PATH)}>专题首页</a>
           {FUGA_TOPICS.map(topic => (
-            <a href={hrefFor(topic.path)} aria-current={page.path.startsWith(topic.path) ? (page.path === topic.path ? 'page' : 'location') : undefined}>{topic.title}</a>
+            <a href={hrefFor(topic.path)} aria-current={page.path.startsWith(topic.path) ? (page.path === topic.path ? 'page' : 'location') : undefined}>{topic.navTitle ?? topic.title}</a>
           ))}
         </nav>
         <header class="fuga-article-header">
           <p class="fuga-eyebrow">{kicker}</p>
-          <h1>{page.title}</h1>
+          <h1>{title}{subtitle && <span>{subtitle}</span>}</h1>
           <p class="fuga-deck-text">{deck}</p>
           {page.record?.dateLabel && <p class="fuga-source">{page.record.dateLabel}</p>}
           {isFuelingCourse && (
             <a class="fuga-link" href={hrefFor(FUELING_CALCULATOR.path)}>打开补给计算器 <span aria-hidden="true">→</span></a>
           )}
+          {isRaceCourse && (
+            <a class="fuga-link" href={hrefFor(TRAIL_RACE_WALLPAPER.path)}>制作比赛日锁屏路书 <span aria-hidden="true">→</span></a>
+          )}
+          {companion && (
+            <a class="fuga-link" href={hrefFor(companion.path)}>{companion.record.typeLabel} · {companion.title} <span aria-hidden="true">→</span></a>
+          )}
         </header>
         {page.kind === 'courses' && (
-          <div class="fuga-entries">
-            {FUGA_COURSES.map(item => (
+          <nav class="fuga-group-nav" aria-label="课程分类">
+            {FUGA_COURSE_GROUPS.map(group => <a class="fuga-link" href={`#${group.id}`}>{group.title} · {group.courses.length} 节</a>)}
+          </nav>
+        )}
+        {page.kind === 'courses' && FUGA_COURSE_GROUPS.map(group => (
+          <section class="fuga-entries" aria-labelledby={group.id}>
+            <h2 id={group.id}>{group.title}</h2>
+            {group.courses.map(item => (
               <article>
-                <p class="fuga-eyebrow">{item.record.dateLabel}</p>
-                <h2><a href={hrefFor(item.path)}>{item.title}</a></h2>
+                <p class="fuga-eyebrow">{item.record.typeLabel} · {item.record.dateLabel}</p>
+                <h3><a href={hrefFor(item.path)}>{item.title}</a></h3>
                 <p>{item.description}</p>
               </article>
             ))}
-          </div>
-        )}
+          </section>
+        ))}
         {page.kind === 'course' && <FugaCourse record={page.record} />}
         {isTechnique && <FugaTechnique {technique} />}
+        {page.kind === 'activation' && <FugaActivation />}
       </div>
     )}
   </main>

@@ -37,7 +37,7 @@ test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ pag
   await teaser.click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
   await page.getByRole('link', { name: '课程笔记', exact: true }).click();
-  await expect(page.locator('main .fuga-entries article')).toHaveCount(6);
+  await expect(page.locator('main .fuga-entries article')).toHaveCount(10);
   await page.locator('main .fuga-entries article a').first().click();
   await expect(page.locator('main article section h2').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: '课件内容' })).toBeVisible();
@@ -90,16 +90,21 @@ test('FUGA 的九张校正版 GIF 可以开始和停止', async ({ page }) => {
 test('FUGA 首页聚焦课程和动作，现场照片有独立分区', async ({ page }) => {
   await page.goto(campPath);
   const topics = page.getByRole('region', { name: '课程与动作' });
-  await expect(topics.getByRole('link')).toHaveCount(2);
+  await expect(topics.getByRole('link')).toHaveCount(3);
   await expect(topics.getByRole('link', { name: '课程笔记', exact: true })).toBeVisible();
   await expect(topics.getByRole('link', { name: '上下山基本功', exact: true })).toBeVisible();
   const gallery = page.getByRole('region', { name: '训练现场' });
-  await expect(gallery.locator('figure')).toHaveCount(8);
+  await expect(gallery.locator('figure')).toHaveCount(14);
+  await expect(gallery.getByRole('link', { name: '2026-12-20' })).toHaveAttribute(
+    'href', 'https://m.alltuu.com/album/2596e16342ebfac3741b3b2d70d9b969/?from=qrCode&menu=live',
+  );
+  await expect(gallery.locator('img[src*="/photos/w4-"]')).toHaveCount(6);
+  await expect(gallery.locator('#w4-group a')).toHaveAttribute('href', /w4-group-1280\.webp$/);
   await expect(gallery.getByRole('link', { name: '2026-12-13' })).toHaveAttribute(
     'href', 'https://m.alltuu.com/album/65c008627e69e1b4ea1d5ef1ce6ae525/?from=appmessage&menu=live',
   );
-  const newPhotos = gallery.locator('img[src*="/photos/w3-"]');
-  await expect(newPhotos).toHaveCount(4);
+  const newPhotos = gallery.locator('img[src*="/photos/w3-"], img[src*="/photos/w4-"]');
+  await expect(newPhotos).toHaveCount(10);
   for (const photo of await newPhotos.all()) {
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toHaveAttribute('alt', /.+/);
@@ -114,5 +119,49 @@ test('FUGA 首页聚焦课程和动作，现场照片有独立分区', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('main')).toHaveAttribute('dir', 'ltr');
   await expect(page.locator('main table').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('FUGA 周会与录播分组，四节新课各有正文、表格和可展开的课件', async ({ page }) => {
+  for (const [slug, topic, key, slides] of [
+    ['weekly-4', '线上周会', '122 人', 11],
+    ['weekly-5', '线上周会', '37 分 09 秒', 4],
+    ['weekly-6', '线上周会', '138 份', 16],
+    ['race-day', '录播课', '154 份', 18],
+  ] as const) {
+    await page.goto(`${campPath}courses/`);
+    const group = page.getByRole('region', { name: topic, exact: true });
+    const href = `${campPath}courses/${slug}/`;
+    await group.locator(`a[href="${href}"]`).click();
+    await expect(page).toHaveURL(href);
+    const companion = page.locator('.fuga-article-header a[href*="/courses/"]');
+    const related = { 'weekly-4': 'recovery', 'weekly-5': 'race-strategy', 'weekly-6': 'race-day', 'race-day': 'weekly-6' };
+    await expect(companion).toHaveAttribute('href', `${campPath}courses/${related[slug]}/`);
+    await expect(page.locator('main article')).toContainText(key);
+    await expect(page.getByRole('table').first()).toBeVisible();
+    await page.getByRole('navigation', { name: '课程目录' }).getByText('课件内容').click();
+    const deck = page.locator('#course-slides details');
+    await expect(deck).toHaveCount(slides);
+    await deck.last().locator('summary').click();
+    await expect(deck.last().locator('ul')).toBeVisible();
+    await expect(page.locator('main :is(video,iframe,object,embed,a[href$=".pdf"])')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test('FUGA 跑前激活目录可直达 13 个动作，图解按顺序展示', async ({ page }) => {
+  await page.goto(campPath);
+  await page.getByRole('region', { name: '课程与动作' }).getByRole('link', { name: '跑前激活与专项训练' }).click();
+  await expect(page).toHaveURL(`${campPath}activation/`);
+  const index = page.getByRole('navigation', { name: '动作速查' });
+  await expect(index.getByRole('link')).toHaveCount(13);
+  await index.getByRole('link', { name: /前倾小碎步/ }).click();
+  await expect(page.locator('#drill-13')).toBeInViewport();
+  await expect(page.locator('#drill-13')).toContainText('1 至 2 分钟');
+  await expect(page.locator('main figure img')).toHaveCount(13);
+  for (const img of await page.locator('main figure img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(500);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

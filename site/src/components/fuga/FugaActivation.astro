@@ -1,0 +1,51 @@
+---
+import groups from '../../content/fugaCamp/activation.json';
+
+const drills = groups.flatMap(group => group.drills);
+---
+<article class="fuga-technique">
+  <nav id="drill-index" class="fuga-drill-index" aria-label="动作速查">
+    <h2>动作速查</h2>
+    <p>准备一张瑜伽垫，找一面能扶的墙，给侧跨和跳步留足空间。组数按整个环节计算，动作量沿用课堂示范，按当日状态调整。</p>
+    {groups.map(group => (
+      <div class="fuga-drill-group">
+        <h3>{group.id} · {group.title} <small>{group.amount}</small></h3>
+        <ul>
+          {group.drills.map(drill => (
+            <li><a href={`#drill-${drill.number}`}><span>{drill.number}</span>{drill.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  {groups.map(group => group.drills.map(drill => {
+    const next = drills[Number(drill.number)];
+    const image = `/assets/img/fuga-trail-camp/activation/drill-${drill.number}.webp`;
+    return (
+      <section class="fuga-content-block fuga-drill" id={`drill-${drill.number}`}>
+        <div>
+          <p class="fuga-eyebrow">{group.id} · {drill.focus}　{drill.dose}</p>
+          <h2>{drill.number}　{drill.title}</h2>
+          <p>{drill.lead}</p>
+        </div>
+        <figure>
+          <a href={image} aria-label={`查看大图 · ${drill.title}`}>
+            <img src={image} alt={`${drill.title}分解示范，${drill.captions.join('，')}`} width="1322" height="640" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{drill.captions.map(caption => <span>{caption}</span>)}</figcaption>
+          <p class="fuga-source">示范时间　{drill.timing}</p>
+        </figure>
+        <div class="fuga-drill-steps">
+          <ol class="fuga-steps">
+            {drill.steps.map(step => <li><strong>{step.label}</strong> {step.text}</li>)}
+          </ol>
+          <p class="fuga-self-check"><strong>{drill.question}</strong>{drill.check}</p>
+        </div>
+        <div class="fuga-drill-links">
+          <a class="fuga-link" href="#drill-index">返回速查</a>
+          {next && <a class="fuga-link" href={`#drill-${next.number}`}>下一项 · {next.title} <span aria-hidden="true">→</span></a>}
+        </div>
+      </section>
+    );
+  }))}
+</article>

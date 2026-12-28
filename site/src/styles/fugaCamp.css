@@ -112,7 +112,7 @@ body:has(.fuga-camp) > .site-nav {
 .fuga-home-section { padding-top: clamp(26px, 4.5vw, 60px); }
 .fuga-home-section > h2 { margin-bottom: clamp(12px, 2vw, 22px); }
 .fuga-home-section h2 { font-size: clamp(1.55rem, 3vw, 2.28rem); }
-.fuga-topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fuga-topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .fuga-topic, .fuga-entries article {
   display: grid;
   align-content: start;
@@ -150,9 +150,15 @@ body:has(.fuga-camp) > .site-nav {
 .fuga-spotlight-copy { display: grid; gap: 12px; }
 .fuga-spotlight .fuga-motion { width: min(100%, 400px); justify-self: end; }
 .fuga-entries { display: grid; gap: 13px; }
+.fuga-group-nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.fuga-entries > h2 { margin-top: 28px; }
+.fuga-entries h3 { font-size: clamp(1.15rem, 3vw, 1.5rem); }
 .fuga-entries :where(h2, h3) a:hover { color: var(--fuga-accent); text-decoration: underline; }
 .fuga-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); }
 .fuga-photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 58%; border-radius: 8px; }
+.fuga-photo-grid .fuga-wide-photo { grid-column: span 2; }
+.fuga-photo-grid .fuga-wide-photo img { aspect-ratio: auto; }
+.fuga-photo-grid a, .fuga-drill figure a { display: block; cursor: zoom-in; }
 .fuga-photo-grid figcaption { margin-top: 7px; color: var(--fuga-muted); font-size: .85rem; }
 .fuga-photo-credit { display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 16px; }
 

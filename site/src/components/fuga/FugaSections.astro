@@ -8,5 +8,8 @@ const { sections } = Astro.props;
     {section.paragraphs.map((paragraph: string) => <p>{paragraph}</p>)}
     {section.points?.length > 0 && <ul>{section.points.map((point: string) => <li>{point}</li>)}</ul>}
     {section.table && <FugaTable {...section.table} />}
+    {section.reference && (
+      <p class="fuga-source">安全参考　<a href={section.reference.href}>{section.reference.title}</a></p>
+    )}
   </section>
 ))}
