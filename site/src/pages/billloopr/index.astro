@@ -73,6 +73,10 @@ const chineseStore = billlooprMessages['zh-Hans'].product.store;
           <p><a href="/billloopr/privacy/">Read privacy policy</a></p>
         </article>
       </div>
+      <div class="mf-actions">
+        <a class="button primary" href={englishStore.href} aria-describedby="billloopr-store-footer-availability"><span><span lang="zh-Hans">{chineseStore.action}</span> / {englishStore.action}</span></a>
+        <p id="billloopr-store-footer-availability"><small lang="zh-Hans">{chineseStore.availability}</small><br /><small>{englishStore.availability}</small></p>
+      </div>
     </section>
   </main>
 </BaseLayout>

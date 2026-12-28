@@ -208,7 +208,16 @@ const inlineStyles = [
       </div>
       {appKey === 'billloopr' && <div class="mf-hero-copy"><p id="billloopr-store-availability"><small>{billlooprStore.availability}</small></p></div>}
     </Hero>
-    <main><section class="section"><div class="section-heading"><h2>{app.product.heading}</h2><p>{app.product.headingBody}</p></div><div class="feature-grid">{app.product.features.map(([heading, body]) => <article class="feature"><h3>{heading}</h3><p>{body}</p></article>)}</div></section><section class="section"><article class="lang-card"><h3>{app.product.privacyTitle}</h3><p>{app.product.privacyBody}</p><a href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.product.privacyAction}</a></article></section></main>
+    <main>
+      <section class="section"><div class="section-heading"><h2>{app.product.heading}</h2><p>{app.product.headingBody}</p></div><div class="feature-grid">{app.product.features.map(([heading, body]) => <article class="feature"><h3>{heading}</h3><p>{body}</p></article>)}</div></section>
+      <section class="section">
+        <article class="lang-card"><h3>{app.product.privacyTitle}</h3><p>{app.product.privacyBody}</p><a href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.product.privacyAction}</a></article>
+        {appKey === 'billloopr' && <div class="mf-actions">
+          <a class="button primary" href={billlooprStore.href} aria-describedby="billloopr-store-footer-availability">{billlooprStore.action}</a>
+          <p id="billloopr-store-footer-availability"><small>{billlooprStore.availability}</small></p>
+        </div>}
+      </section>
+    </main>
   </>}
   {isPrivacy && <><Hero compact kicker={appName} title={app.privacy.title} copy={app.privacy.effective} /><main class="section"><article class="prose-card content-stack"><p>{app.privacy.intro}</p>{app.privacy.sections.map(([heading, body]) => <section class="callout"><h3>{heading}</h3><p>{body}</p></section>)}<section class="callout"><h3>{app.privacy.contactTitle}</h3><p>{app.privacy.contactBody} <a href="mailto:MrFung1231@icloud.com">MrFung1231@icloud.com</a></p></section></article></main></>}
   {isSupport && <><Hero compact kicker={appName} title={app.support.title} copy={app.support.intro} /><main><section class="section"><article class="contact-card"><h3>{app.support.contactTitle}</h3><p>{app.support.emailLabel}: <a href="mailto:MrFung1231@icloud.com">MrFung1231@icloud.com</a></p><p>{app.support.contactBody}</p></article></section><section class="section"><article class="prose-card"><h3>{app.support.topicsTitle}</h3><ul>{app.support.topics.map((topic) => <li>{topic}</li>)}</ul></article></section><section class="section"><article class="prose-card content-stack"><section class="callout"><h3>{app.support.dataTitle}</h3><p>{app.support.dataBody}</p><a href={localizedPath(locale, `/${appKey}/privacy/`)}>{app.support.privacyAction}</a></section><section class="callout"><h3>{app.support.disclaimerTitle}</h3><p>{app.support.disclaimerBody}</p></section></article></section></main></>}
