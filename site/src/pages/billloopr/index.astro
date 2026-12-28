@@ -1,6 +1,10 @@
 ---
+import { billlooprMessages } from "../../i18n/messages/billloopr.mjs";
 import BaseLayout from "../../components/BaseLayout.astro";
 import Hero from "../../components/Hero.astro";
+
+const englishStore = billlooprMessages.en.product.store;
+const chineseStore = billlooprMessages['zh-Hans'].product.store;
 ---
 <BaseLayout title="BillLoopr - MrFung" description="BillLoopr support and privacy entry in Chinese and English.">
   <Hero
@@ -11,8 +15,12 @@ import Hero from "../../components/Hero.astro";
     en="Billable time tracking, project records, and invoice preparation for independent professionals."
   >
     <div class="mf-actions">
-      <a class="button primary" href="/billloopr/support/">支持 / Support</a>
+      <a class="button primary" href={englishStore.href} aria-describedby="billloopr-store-availability"><span><span lang="zh-Hans">{chineseStore.action}</span> / {englishStore.action}</span></a>
+      <a class="button" href="/billloopr/support/">支持 / Support</a>
       <a class="button" href="/billloopr/privacy/">隐私政策 / Privacy</a>
+    </div>
+    <div class="mf-hero-copy" id="billloopr-store-availability">
+      <p><small lang="zh-Hans">{chineseStore.availability}</small><br /><small>{englishStore.availability}</small></p>
     </div>
   </Hero>
 

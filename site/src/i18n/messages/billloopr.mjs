@@ -1,5 +1,7 @@
 import { applyAppTranslation, billlooprTranslations } from './app-overrides.mjs';
 
+const BILLLOOPR_APP_STORE_URL = 'https://apps.apple.com/app/id6790748632';
+
 export const billlooprMessages = {
   en: {
     meta: { description: 'BillLoopr product, privacy, and support information.' },
@@ -46,4 +48,23 @@ for (const locale of sourceLocales) {
   billlooprMessages[locale].meta.description = description;
   Object.assign(billlooprMessages[locale].product, { kicker, intro, support, privacy });
   applyAppTranslation(billlooprMessages[locale], billlooprTranslations[locale]);
+}
+
+const storeLabels = {
+  en: ['Download on the App Store', 'Availability depends on your Apple Account’s App Store country or region.'],
+  'zh-Hans': ['在 App Store 下载', '能否下载取决于 Apple 账户的 App Store 国家或地区。中国大陆区暂未上架。'],
+  'zh-Hant': ['在 App Store 下載', '能否下載取決於 Apple 帳號的 App Store 國家或地區。目前尚未在中國大陸區上架。'],
+  ja: ['App Store でダウンロード', 'ダウンロードの可否は、Apple Account に設定した App Store の国または地域によって異なります。'],
+  ko: ['App Store에서 다운로드', '다운로드 가능 여부는 Apple 계정에 설정된 App Store 국가 또는 지역에 따라 달라집니다.'],
+  es: ['Descargar en el App Store', 'La disponibilidad depende del país o la región de tu cuenta de Apple en el App Store.'],
+  fr: ['Télécharger sur l’App Store', 'La disponibilité dépend du pays ou de la région de votre compte Apple sur l’App Store.'],
+  de: ['Im App Store laden', 'Die Verfügbarkeit hängt vom Land oder der Region Ihres Apple Accounts im App Store ab.'],
+  'pt-BR': ['Baixar na App Store', 'A disponibilidade depende do país ou da região da sua Conta Apple na App Store.'],
+  it: ['Scarica dall’App Store', 'La disponibilità dipende dal Paese o dalla regione associati al tuo Apple Account sull’App Store.'],
+  ru: ['Загрузить в App Store', 'Доступность зависит от страны или региона вашей учётной записи Apple в App Store.'],
+  ar: ['تنزيل من App Store', 'يعتمد التوفر على البلد أو المنطقة المحددة لحساب Apple في App Store.'],
+};
+
+for (const [locale, [action, availability]] of Object.entries(storeLabels)) {
+  billlooprMessages[locale].product.store = { href: BILLLOOPR_APP_STORE_URL, action, availability };
 }

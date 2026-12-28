@@ -1,5 +1,9 @@
 ---
+import { billlooprMessages } from "../../i18n/messages/billloopr.mjs";
 import BaseLayout from "../../components/BaseLayout.astro";
+
+const englishStore = billlooprMessages.en.product.store;
+const chineseStore = billlooprMessages['zh-Hans'].product.store;
 ---
 <BaseLayout title="应用 / Apps - MrFung" description="MrFung 的应用目录，集中展示应用介绍、隐私政策和支持入口。">
   <header class="page-intro">
@@ -29,6 +33,11 @@ import BaseLayout from "../../components/BaseLayout.astro";
             </div>
           </div>
           <div class="app-link-grid">
+            <a href={englishStore.href}>
+              <strong>{chineseStore.action} / {englishStore.action}</strong>
+              <span lang="zh-Hans">{chineseStore.availability}</span>
+              <span>{englishStore.availability}</span>
+            </a>
             <a href="/billloopr/">
               <strong>产品页 / Product</strong>
               <span>功能介绍和公开入口</span>
