@@ -37,7 +37,7 @@ test('FUGA 从文章目录进入山野专题并读取课程正文', async ({ pag
   await teaser.click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('FUGA 大坡王');
   await page.getByRole('link', { name: '课程笔记', exact: true }).click();
-  await expect(page.locator('main .fuga-entries article')).toHaveCount(10);
+  await expect(page.locator('main .fuga-entries article')).toHaveCount(11);
   await page.locator('main .fuga-entries article a').first().click();
   await expect(page.locator('main article section h2').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: '课件内容' })).toBeVisible();
@@ -147,6 +147,30 @@ test('FUGA 周会与录播分组，四节新课各有正文、表格和可展开
     await expect(page.locator('main :is(video,iframe,object,embed,a[href$=".pdf"])')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test('FUGA 第七次周会可从课程目录跳到四城案例和出站检查表', async ({ page }) => {
+  await page.goto(`${campPath}courses/`);
+  const weekly = page.getByRole('region', { name: '线上周会', exact: true });
+  await expect(weekly.getByRole('article')).toHaveCount(7);
+  await expect(page.getByRole('region', { name: '录播课', exact: true }).getByRole('article')).toHaveCount(4);
+  await weekly.getByRole('link', { name: /^综合答疑/ }).click();
+  await expect(page).toHaveURL(`${campPath}courses/weekly-7/`);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('综合答疑');
+  const outline = page.getByRole('navigation', { name: '课程目录' });
+  await expect(outline.getByRole('link')).toHaveCount(24);
+  for (const city of ['上海', '深圳', '广州', '杭州']) {
+    const link = outline.getByRole('link', { name: new RegExp(`^${city}`) }).first();
+    const target = await link.getAttribute('href');
+    await link.click();
+    await expect(page.locator(`${target} h2`)).toBeInViewport();
+  }
+  await outline.getByRole('link', { name: /手指/ }).click();
+  await expect(page.getByRole('table', { name: '出站前的三项检查' })).toBeVisible();
+  await expect(page.getByRole('table', { name: '三档计划的使用条件' })).toBeVisible();
+  await expect(page.locator('main article')).toContainText('9 分多钟');
+  await expect(page.locator('main :is(#course-slides,video,iframe,object,embed,a[href$=".pdf"])')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('FUGA 跑前激活目录可直达 13 个动作，图解按顺序展示', async ({ page }) => {
